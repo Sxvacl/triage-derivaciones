@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 3780.1,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.7,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Baja de 6 kilos",
+      "dos meses",
+      "sin causa aparente"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.65,
+      "Regular": 0.3,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 806,
+  "tokens_salida": 102
+}

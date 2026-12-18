@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4132.2,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "Soplo cardíaco nuevo",
+      "sin síntomas",
+      "ecocardiograma solicitado"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.65,
+      "Regular": 0.3,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 858,
+  "tokens_salida": 139
+}

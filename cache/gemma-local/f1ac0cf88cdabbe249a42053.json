@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4259.7,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.85,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "dificultad progresiva para tragar",
+      "alimentos sólidos",
+      "desde hace seis semanas"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 875,
+  "tokens_salida": 145
+}

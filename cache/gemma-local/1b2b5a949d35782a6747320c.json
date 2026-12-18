@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4256.3,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "Verrugas en las manos",
+      "sin dolor ni sangrado",
+      "exámenes de laboratorio recientes"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 875,
+  "tokens_salida": 143
+}

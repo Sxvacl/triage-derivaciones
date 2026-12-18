@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4215.2,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Dolor de hombro persistente",
+      "limita el trabajo",
+      "sin mejoría tras seis semanas"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 871,
+  "tokens_salida": 142
+}

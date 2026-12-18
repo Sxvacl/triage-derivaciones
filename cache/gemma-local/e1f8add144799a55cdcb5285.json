@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4200.1,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Sin dolor de pecho",
+      "control de rutina",
+      "antecedente familiar"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 865,
+  "tokens_salida": 135
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4224.3,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Solicita certificado de aptitud para actividad física",
+      "sin síntomas",
+      "exámenes de laboratorio recientes, sin otros hallazgos relevantes"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.05,
+      "Regular": 0.94,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 862,
+  "tokens_salida": 147
+}

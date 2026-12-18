@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4254.0,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Control anual de colesterol elevado",
+      "sin síntomas",
+      "exámenes de laboratorio recientes, sin otros hallazgos relevantes"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 872,
+  "tokens_salida": 143
+}

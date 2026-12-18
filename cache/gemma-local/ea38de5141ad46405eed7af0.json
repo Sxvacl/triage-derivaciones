@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4279.7,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Vómitos con sangre",
+      "dolor abdominal intenso",
+      "desde anoche"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.05,
+      "Urgente": 0.85
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 862,
+  "tokens_salida": 143
+}

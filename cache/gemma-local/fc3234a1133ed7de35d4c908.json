@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4202.2,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Reflujo ocasional",
+      "mejora con la dieta",
+      "sin vómitos ni baja de peso"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.95,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 859,
+  "tokens_salida": 147
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4155.5,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Control de colon irritable estable",
+      "sin sangrado",
+      "Se entregaron indicaciones generales"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 853,
+  "tokens_salida": 137
+}

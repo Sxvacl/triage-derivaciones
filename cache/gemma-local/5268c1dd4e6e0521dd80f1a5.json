@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4328.6,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Mareos con zumbido en el oído izquierdo",
+      "pérdida progresiva de la audición",
+      "derivar a otorrinolaringología"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 867,
+  "tokens_salida": 154
+}

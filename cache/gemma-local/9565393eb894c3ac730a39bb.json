@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 3963.5,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "fiebre de 39 grados",
+      "ampollas en labios y ojos",
+      "manchas rojas que se extienden rápidamente"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.03,
+      "Regular": 0.02,
+      "Urgente": 0.95
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 814,
+  "tokens_salida": 119
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4235.2,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "dolor al pecho tipo opresión",
+      "hace una hora",
+      "sudoroso y con náuseas"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.05,
+      "Urgente": 0.85
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 815,
+  "tokens_salida": 148
+}

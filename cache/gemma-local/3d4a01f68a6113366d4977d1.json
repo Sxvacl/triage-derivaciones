@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4271.0,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Salud mental",
+    "evidencia": [
+      "Estrés laboral leve",
+      "consulta por técnicas de manejo",
+      "sin ideas de hacerse daño"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.15,
+      "Regular": 0.8,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 855,
+  "tokens_salida": 140
+}

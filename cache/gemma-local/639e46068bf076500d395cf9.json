@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4472.0,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Dolor abdominal recurrente",
+      "baja de peso de 4 kg en tres meses",
+      "exámenes de laboratorio recientes, sin otros hallazgos relevantes"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 876,
+  "tokens_salida": 157
+}

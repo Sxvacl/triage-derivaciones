@@ -1,0 +1,23 @@
+{
+  "latencia_ms": 4289.2,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "DT opresivo en reposo",
+      "diaforesis profusa",
+      "HTA",
+      "DM2"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.05,
+      "Urgente": 0.85
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 818,
+  "tokens_salida": 150
+}

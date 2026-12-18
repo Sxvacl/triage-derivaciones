@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4213.8,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Deposiciones negras",
+      "mareos desde hace dos días",
+      "hemoglobina baja"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.7,
+      "Regular": 0.2,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 872,
+  "tokens_salida": 139
+}
