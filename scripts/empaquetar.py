@@ -1,4 +1,4 @@
-"""Crea salidas/triage-derivaciones.zip con lo versionado en HEAD (sin .venv, .git, .env ni cachés locales)."""
+"""Crea salidas/triage-derivaciones.zip con lo versionado en HEAD (sin .venv, .git ni .env)."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def main() -> None:
     mb = DESTINO.stat().st_size / 1e6
     if mb > LIMITE_MB:
         raise SystemExit(f"El ZIP pesa {mb:.1f} MB (> {LIMITE_MB} MB)")
-    print(f"{DESTINO.name}: {len(nombres)} archivos, {mb:.2f} MB")  # noqa: T201 (script de consola)
+    print(f"{DESTINO.name}: {len(nombres)} archivos, {mb:.2f} MB")
 
 
 if __name__ == "__main__":

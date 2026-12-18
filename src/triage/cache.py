@@ -34,4 +34,4 @@ class CacheDisco:
     def escribir(self, clave: str, datos: dict[str, Any]) -> None:
         self._dir.mkdir(parents=True, exist_ok=True)
         texto = json.dumps(datos, ensure_ascii=False, indent=2, sort_keys=True)
-        self._ruta(clave).write_text(texto + "\n", encoding="utf-8")
+        self._ruta(clave).write_text(texto + "\n", encoding="utf-8", newline="\n")

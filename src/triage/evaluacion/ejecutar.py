@@ -258,7 +258,7 @@ def _escribir_reporte(bloques: dict[str, str], principal: str) -> None:
     )
     ruta = RAIZ / "reports" / "resultados.md"
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text("\n".join(partes), encoding="utf-8")
+    ruta.write_text("\n".join(partes), encoding="utf-8", newline="\n")
 
 
 __all__ = ["evaluar"]

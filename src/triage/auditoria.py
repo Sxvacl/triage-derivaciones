@@ -40,5 +40,5 @@ class Auditoria:
             "texto_enviado": texto_enviado,
         }
         self._ruta.parent.mkdir(parents=True, exist_ok=True)
-        with self._ruta.open("a", encoding="utf-8") as f:
+        with self._ruta.open("a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(fila, ensure_ascii=False) + "\n")

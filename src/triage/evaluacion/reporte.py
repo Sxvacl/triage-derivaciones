@@ -222,7 +222,7 @@ def tabla_operacion(por_backend: dict[str, Operacion], precios_fuente: str) -> s
 def escribir_csv(ruta: Path, encabezado: Sequence[str], filas: Sequence[Sequence[object]]) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
     with ruta.open("w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(encabezado)
         w.writerows(filas)
 
@@ -239,5 +239,5 @@ def actualizar_bloques(ruta: Path, bloques: dict[str, str]) -> list[str]:
         if m:
             texto = texto[: m.end(1)] + contenido + texto[m.start(2) :]
             actualizados.append(nombre)
-    ruta.write_text(texto, encoding="utf-8")
+    ruta.write_text(texto, encoding="utf-8", newline="\n")
     return actualizados
