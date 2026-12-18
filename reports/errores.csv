@@ -1,15 +1,10 @@
 derivacion_id,urgencia_real,especialidad_real,urgencia_propuesta,especialidad_propuesta,explicacion
 DER-004,Regular,Traumatología,Regular,Otra,Regular/Otra: menciona «Control posoperatorio de rodilla a los seis meses».
-DER-007,Preferente,Gastroenterología,Preferente,Otra,Preferente/Otra: menciona «Dificultad progresiva para tragar alimentos sólidos desde hace».
-DER-021,Regular,Salud mental,Regular,Otra,"Regular/Otra: menciona «Control de depresión estable con tratamiento, sin cambios»."
-DER-046,Preferente,Cardiología,Regular,Cardiología,"Regular/Cardiología: menciona «Soplo cardíaco nuevo en el control, sin síntomas»."
 DER-057,Regular,Cardiología,Regular,Otra,Regular/Otra: menciona «Sin dolor de pecho ni falta de aire».
-DER-058,Regular,Gastroenterología,Regular,Otra,"Regular/Otra: menciona «Reflujo ocasional que mejora con la dieta», «vómitos ni baja de peso»."
-DER-059,Regular,Cardiología,Regular,Otra,"Regular/Otra: menciona «Control anual de paciente con hipertensión bien controlada», «sin dolor torácico ni palpitaciones»."
+DER-065,Preferente,Traumatología,Preferente,Otra,Preferente/Otra: menciona «Dolor de hombro persistente que limita el trabajo».
 DER-074,Regular,Traumatología,Regular,Otra,Regular/Otra: menciona «Dolor de talón al caminar desde hace meses».
 DER-081,Regular,Traumatología,Regular,Otra,Regular/Otra: menciona «Molestia leve de codo por trabajo con computador».
-DER-096,Preferente,Traumatología,Regular,Traumatología,"Regular/Traumatología: menciona «Dolor lumbar con irradiación a la pierna hace», «semanas, sin pérdida de fuerza»."
+DER-096,Preferente,Traumatología,Preferente,Otra,"Preferente/Otra: menciona «Dolor lumbar con irradiación a la pierna hace», «semanas, sin pérdida de fuerza»."
 DER-106,Regular,Cardiología,Regular,Otra,Regular/Otra: menciona «Solicita certificado de aptitud para actividad física».
 DER-113,Regular,Gastroenterología,Regular,Otra,Regular/Otra: menciona «Solicita colonoscopía de tamizaje a los 50 años».
 DER-117,Regular,Gastroenterología,Regular,Otra,"Regular/Otra: menciona «Control de colon irritable estable, sin sangrado»."
-DER-120,Preferente,Cardiología,Preferente,Otra,Preferente/Otra: menciona «Hipertensión que no baja con dos fármacos».
