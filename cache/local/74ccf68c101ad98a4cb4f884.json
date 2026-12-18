@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4202.5,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "Fiebre de 39 grados",
+      "ampollas en labios y ojos",
+      "manchas rojas que se extienden rápidamente por el tronco"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.05,
+      "Regular": 0.0,
+      "Urgente": 0.95
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 947,
+  "tokens_salida": 149
+}

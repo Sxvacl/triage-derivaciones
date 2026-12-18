@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4215.5,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "control de rutina por antecedente familiar",
+      "Se registran peso y talla en la ficha del centro",
+      "Paciente en control en el centro de salud familiar desde hace varios años"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.95,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1021,
+  "tokens_salida": 149
+}

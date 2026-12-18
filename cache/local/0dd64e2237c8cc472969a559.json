@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4384.7,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Salud mental",
+    "evidencia": [
+      "Refiere ideas de quitarse la vida con un plan definido para esta semana.",
+      "Se conversó con la persona y acepta la derivación.",
+      "Derivación emitida por el equipo de atención primaria tras la evaluación en consulta."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.0,
+      "Urgente": 0.9
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 998,
+  "tokens_salida": 157
+}

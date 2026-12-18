@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4098.8,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Baja de 6 kilos en dos meses sin causa aparente",
+      "sin otros síntomas",
+      "apetito conservado"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.7,
+      "Regular": 0.2,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 936,
+  "tokens_salida": 136
+}

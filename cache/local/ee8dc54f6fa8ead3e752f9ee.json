@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4414.1,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "Lunar que cambió de color y de bordes en los últimos meses, sin sangrado.",
+      "Derivación emitida por el equipo de atención primaria tras la evaluación en consulta.",
+      "Paciente en control en el centro de salud familiar desde hace varios años."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.7,
+      "Regular": 0.2,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1026,
+  "tokens_salida": 164
+}

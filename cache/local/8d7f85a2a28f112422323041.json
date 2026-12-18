@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4103.6,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Control anual de colesterol elevado, sin síntomas",
+      "derivar a medicina interna",
+      "sin otros hallazgos relevantes para esta consulta"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.9,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 995,
+  "tokens_salida": 139
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4155.1,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Estrés laboral leve; consulta por técnicas de manejo",
+      "sin ideas de hacerse daño",
+      "Paciente en control en el centro de salud familiar desde hace varios años"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.9,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 994,
+  "tokens_salida": 144
+}

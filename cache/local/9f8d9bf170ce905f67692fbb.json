@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 4026.6,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.85,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Dolor lumbar con pérdida de fuerza en ambas piernas",
+      "dificultad para controlar la orina desde ayer"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.2,
+      "Regular": 0.0,
+      "Urgente": 0.8
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 1003,
+  "tokens_salida": 136
+}

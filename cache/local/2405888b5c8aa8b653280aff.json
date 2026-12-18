@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4422.7,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.85,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Dolor abdominal recurrente y baja de peso de 4 kg en dos meses",
+      "sin sangrado",
+      "Se adjuntan los exámenes de laboratorio recientes, sin otros hallazgos relevantes para esta consulta"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.15,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1030,
+  "tokens_salida": 160
+}

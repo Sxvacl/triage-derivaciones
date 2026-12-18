@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4242.5,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "Soplo cardíaco nuevo en el control, sin síntomas",
+      "ecocardiograma solicitado",
+      "Derivación emitida por el equipo de atención primaria tras la evaluación en consulta"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 987,
+  "tokens_salida": 152
+}

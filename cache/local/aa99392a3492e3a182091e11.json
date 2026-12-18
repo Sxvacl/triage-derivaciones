@@ -1,0 +1,20 @@
+{
+  "latencia_ms": 3921.5,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Salud mental",
+    "evidencia": [
+      "Crisis de angustia cada semana con temor a salir de casa."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.9,
+      "Regular": 0.05,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 991,
+  "tokens_salida": 126
+}

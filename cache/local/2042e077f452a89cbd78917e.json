@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4206.1,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Control posoperatorio de rodilla a los seis meses",
+      "sin dolor y con buena movilidad",
+      "Derivación emitida por el equipo de atención primaria tras la evaluación en consulta"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.95,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1011,
+  "tokens_salida": 150
+}

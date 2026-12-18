@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4147.5,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Control de depresión estable con tratamiento",
+      "sin cambios recientes",
+      "Se adjuntan los exámenes de laboratorio recientes, sin otros hallazgos relevantes"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.9,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 997,
+  "tokens_salida": 143
+}

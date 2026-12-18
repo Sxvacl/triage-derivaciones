@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4173.5,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.85,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Dolor lumbar con irradiación a la pierna hace seis semanas",
+      "sin pérdida de fuerza",
+      "Se conversó con la persona y acepta la derivación"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 985,
+  "tokens_salida": 145
+}

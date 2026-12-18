@@ -1,0 +1,5 @@
+sistema,urgentes_perdidas,urgentes,sensibilidad_segura,ic_bajo,ic_alto,tasa_revision,acierto_urgencia_decididos,macro_f1_especialidad,costo_error_por_derivacion,usd_por_derivacion
+Regla simple (palabras clave),3,8,0.625,0.306,0.863,0.0,0.6,0.914,1.2,0.0
+Regla + alarmas + política (sin IA / respaldo),0,8,1.0,0.676,1.0,0.075,0.676,0.914,0.438,0.0
+Qwen3 14B local solo,0,8,1.0,0.676,1.0,0.0,0.875,0.735,0.25,0.0
+Qwen3 14B local + política,0,8,1.0,0.676,1.0,0.075,0.946,0.735,0.138,0.0

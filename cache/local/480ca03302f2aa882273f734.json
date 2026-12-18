@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4239.4,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Control anual de paciente con hipertensión bien controlada",
+      "sin dolor torácico ni palpitaciones",
+      "puede asistir a una cita en horario de tarde"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.95,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1000,
+  "tokens_salida": 148
+}

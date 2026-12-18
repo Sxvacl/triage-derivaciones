@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4349.0,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "Lunar que cambió de color y de bordes en los últimos meses",
+      "Se conversó con la persona y acepta la derivación",
+      "Se entregaron indicaciones generales y se explicó el motivo de la derivación"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.8,
+      "Regular": 0.1,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 996,
+  "tokens_salida": 157
+}

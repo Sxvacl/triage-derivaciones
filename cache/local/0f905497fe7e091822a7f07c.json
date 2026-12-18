@@ -1,0 +1,20 @@
+{
+  "latencia_ms": 3839.5,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "vómitos con sangre abundante desde hoy en la mañana"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.05,
+      "Regular": 0.0,
+      "Urgente": 0.95
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 931,
+  "tokens_salida": 122
+}
