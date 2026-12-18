@@ -21,7 +21,8 @@ log = logging.getLogger("triage")
 
 def _cmd_run(args: argparse.Namespace) -> int:
     config = cargar_config()
-    auditoria = Auditoria(Path(args.audit))
+    # Solo se audita cuando hay un modelo que recibe texto; la regla no envía nada a ningún lado.
+    auditoria = Auditoria(None if args.backend in ("regla", "caido") else Path(args.audit))
     auditoria.reiniciar()
     clasificador = crear_clasificador(config, args.backend, auditoria=auditoria, solo_cache=args.solo_cache)
     resultados = procesar_lote(leer_derivaciones(Path(args.input)), construir(config, clasificador))

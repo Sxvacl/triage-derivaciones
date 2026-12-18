@@ -24,7 +24,7 @@ run:
 	$(PY) -m triage run --backend $(BACKEND)
 
 run-regla:
-	$(PY) -m triage run --backend regla --out out/salida_regla.csv --audit audit/regla.jsonl
+	$(PY) -m triage run --backend regla --out out/salida_regla.csv
 
 eval:
 	$(PY) -m triage eval
