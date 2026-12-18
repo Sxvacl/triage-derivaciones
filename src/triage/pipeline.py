@@ -26,7 +26,7 @@ from triage.texto import contar_palabras_utiles
 
 log = logging.getLogger(__name__)
 
-BACKENDS: Final = ("local", "local-gemma", "claude-opus", "claude-haiku", "regla", "caido")
+BACKENDS: Final = ("gemma-local", "qwen-local", "claude-opus", "claude-haiku", "regla", "caido")
 
 
 @dataclass(frozen=True)

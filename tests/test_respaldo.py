@@ -59,7 +59,7 @@ def test_modelo_local_caido_activa_respaldo(config: Config, tmp_path: Path) -> N
         raise urllib.error.URLError("conexión rechazada")
 
     local = OllamaClassifier(
-        cfg=config.settings.ollama["local"],
+        cfg=config.settings.ollama["gemma-local"],
         prompt_sistema="p",
         version_prompt="test",
         cache=CacheDisco(tmp_path),

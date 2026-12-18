@@ -19,22 +19,23 @@ claude:
     reintentos: 1
     precio: {entrada_usd_mtok: 0.10, salida_usd_mtok: 0.50}
 
-# Modelos abiertos locales (Ollama, GPU RTX 3080 Ti 12 GB). "local" es el backend principal.
+# Modelos abiertos locales (Ollama, GPU RTX 3080 Ti 12 GB).
+# "gemma-local" es el principal: se eligió con evidencia frente a Qwen3 (README §6).
 ollama:
-  local:
-    modelo: qwen3:14b
-    url: http://localhost:11434
-    timeout_s: 180
-    num_ctx: 4096
-    semilla: 42
-    pensar: false          # Qwen3 razona por defecto; se apaga para latencia y determinismo
-  local-gemma:
+  gemma-local:
     modelo: gemma3:12b
     url: http://localhost:11434
     timeout_s: 180
     num_ctx: 4096
     semilla: 42
     pensar: null           # Gemma 3 no tiene modo de razonamiento
+  qwen-local:
+    modelo: qwen3:14b
+    url: http://localhost:11434
+    timeout_s: 180
+    num_ctx: 4096
+    semilla: 42
+    pensar: false          # Qwen3 razona por defecto; se apaga para latencia y determinismo
 
 politica:
   umbral_p_urgente: 0.20          # P(Urgente) del modelo ≥ esto y propuesta no Urgente → revisión

@@ -3,7 +3,7 @@
 # Se usa "python -m <herramienta>" en vez de los .exe de .venv/Scripts: funciona igual en
 # Linux/Mac y evita bloqueos de Windows Smart App Control sobre lanzadores sin firma.
 PY := uv run python
-BACKEND ?= local
+BACKEND ?= gemma-local
 
 install:
 	uv sync
