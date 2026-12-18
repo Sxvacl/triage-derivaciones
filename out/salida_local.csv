@@ -1,121 +1,121 @@
 derivacion_id,especialidad,urgencia,explicacion,confianza
-DER-001,Otra,Regular,"Regular/Otra: menciona «Sin dolor de pecho ni falta de aire», «control de rutina por antecedente familiar».",0.90
-DER-002,Otra,Regular,"Regular/Otra: menciona «Derivación desde atención primaria», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.90
-DER-003,Otra,Regular,"Regular/Otra: menciona «consulta por técnicas de manejo, sin ideas de», «Estrés laboral leve».",0.85
-DER-004,Otra,Regular,"Regular/Otra: menciona «Control posoperatorio de rodilla a los seis meses», «Derivación emitida por el equipo de atención primaria».",0.95
-DER-005,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «izquierdo y pérdida progresiva de la audición», «derivar a otorrinolaringología».",0.10
-DER-006,Gastroenterología,Urgente,"Urgente/Gastroenterología: menciona «Vómitos con sangre y dolor abdominal intenso desde», «Se solicita evaluación por el especialista según los».",0.90
-DER-007,Otra,Preferente,"Preferente/Otra: menciona «Dificultad progresiva para tragar alimentos sólidos desde hace», «Derivación emitida por el equipo de atención primaria».",0.70
-DER-008,Otra,Regular,"Regular/Otra: menciona «Control anual de paciente con hipertensión bien controlada», «Se solicita evaluación por el especialista según los».",0.95
-DER-009,Dermatología,Regular,"Regular/Dermatología: menciona «Verrugas en las manos, sin dolor ni sangrado», «Se entregaron indicaciones generales y se explicó el».",0.90
-DER-010,Salud mental,Urgente,"Urgente/Salud mental: menciona «ideas de quitarse la vida con un plan», «Derivación emitida por el equipo de atención primaria».",0.90
-DER-011,Otra,Regular,"Regular/Otra: menciona «control de rutina por antecedente familiar», «Se registran peso y talla en la ficha».",0.95
-DER-012,Salud mental,Regular,"Regular/Salud mental: menciona «Control de depresión estable con tratamiento, sin cambios», «indicación y asiste a sus controles».",0.85
-DER-013,Otra,Regular,"Regular/Otra: menciona «Solicita certificado de aptitud para actividad física, sin», «Toma sus medicamentos habituales según indicación y asiste».",0.95
-DER-014,Dermatología,Regular,"Regular/Dermatología: menciona «Verrugas en las manos, sin dolor ni sangrado», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.90
-DER-015,Traumatología,Urgente,"Urgente/Traumatología: menciona «Fractura expuesta de tibia tras una caída, con», «Se solicita evaluación por el especialista según los».",0.95
-DER-016,Traumatología,Preferente,"Preferente/Traumatología: menciona «Dolor de hombro persistente que limita el trabajo», «Se solicita evaluación por el especialista según los».",0.75
-DER-017,Salud mental,Regular,"Regular/Salud mental: menciona «Control de depresión estable con tratamiento, sin cambios», «La persona prefiere ser contactada por el centro».",0.85
-DER-018,Otra,Regular,"Regular/Otra: menciona «Evaluación de rinitis alérgica estacional», «No tiene alergias conocidas a medicamentos».",0.95
-DER-019,Dermatología,Regular,"Regular/Dermatología: menciona «Control de dermatitis atópica estable con crema, sin», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.95
-DER-020,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «meses con dificultad leve para tragar», «derivar a endocrinología».",0.10
-DER-021,Otra,Regular,"Regular/Otra: menciona «Control de depresión estable con tratamiento, sin cambios», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.90
-DER-022,Dermatología,Regular,"Regular/Dermatología: menciona «Acné leve», «No tiene alergias conocidas a medicamentos».",0.95
-DER-023,Dermatología,Urgente,"Urgente/Dermatología: menciona «alta y ampollas en la boca que empeora», «Se entregaron indicaciones generales y se explicó el».",0.90
-DER-024,Traumatología,Preferente,"Preferente/Traumatología: menciona «Dolor de rodilla derecha con bloqueo al caminar», «la resonancia sugiere lesión de menisco».",0.90
-DER-025,Otra,Regular,"Regular/Otra: menciona «Control de colon irritable estable, sin sangrado», «Se solicita evaluación por el especialista según los».",0.90
+DER-001,Otra,Regular,Regular/Otra: menciona «Sin dolor de pecho ni falta de aire».,0.90
+DER-002,Otra,Regular,Regular/Otra: menciona «Derivación desde atención primaria».,0.90
+DER-003,Otra,Regular,"Regular/Otra: menciona «consulta por técnicas de manejo, sin ideas», «Estrés laboral leve».",0.85
+DER-004,Otra,Regular,Regular/Otra: menciona «Control posoperatorio de rodilla a los seis meses».,0.95
+DER-005,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «izquierdo y pérdida progresiva de la audición».",0.10
+DER-006,Gastroenterología,Urgente,Urgente/Gastroenterología: menciona «Vómitos con sangre y dolor abdominal intenso desde».,0.90
+DER-007,Otra,Preferente,Preferente/Otra: menciona «Dificultad progresiva para tragar alimentos sólidos desde hace».,0.70
+DER-008,Otra,Regular,"Regular/Otra: menciona «Control anual de paciente con hipertensión bien controlada», «sin dolor torácico ni palpitaciones».",0.95
+DER-009,Dermatología,Regular,"Regular/Dermatología: menciona «Verrugas en las manos, sin dolor ni sangrado».",0.90
+DER-010,Salud mental,Urgente,Urgente/Salud mental: menciona «ideas de quitarse la vida con un plan».,0.90
+DER-011,Otra,Regular,"Regular/Otra: menciona «control de rutina por antecedente familiar», «dolor de pecho ni falta de aire».",0.95
+DER-012,Salud mental,Regular,"Regular/Salud mental: menciona «Control de depresión estable con tratamiento, sin cambios».",0.85
+DER-013,Otra,Regular,Regular/Otra: menciona «Solicita certificado de aptitud para actividad física».,0.95
+DER-014,Dermatología,Regular,"Regular/Dermatología: menciona «Verrugas en las manos, sin dolor ni sangrado».",0.90
+DER-015,Traumatología,Urgente,Urgente/Traumatología: menciona «Fractura expuesta de tibia tras una caída».,0.95
+DER-016,Traumatología,Preferente,Preferente/Traumatología: menciona «Dolor de hombro persistente que limita el trabajo».,0.75
+DER-017,Salud mental,Regular,"Regular/Salud mental: menciona «Control de depresión estable con tratamiento, sin cambios».",0.85
+DER-018,Otra,Regular,Regular/Otra: menciona «Evaluación de rinitis alérgica estacional».,0.95
+DER-019,Dermatología,Regular,Regular/Dermatología: menciona «Control de dermatitis atópica estable con crema».,0.95
+DER-020,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «meses con dificultad leve para tragar».",0.10
+DER-021,Otra,Regular,"Regular/Otra: menciona «Control de depresión estable con tratamiento, sin cambios».",0.90
+DER-022,Dermatología,Regular,Regular/Dermatología: menciona «Acné leve».,0.95
+DER-023,Dermatología,Urgente,Urgente/Dermatología: menciona «alta y ampollas en la boca que empeora».,0.90
+DER-024,Traumatología,Preferente,"Preferente/Traumatología: menciona «Dolor de rodilla derecha con bloqueo al caminar», «lesión de menisco».",0.90
+DER-025,Otra,Regular,"Regular/Otra: menciona «Control de colon irritable estable, sin sangrado».",0.90
 DER-026,Cardiología,Urgente,"Urgente/Cardiología: menciona «Desmayo súbito esta mañana con palpitaciones intensas», «antecedente de infarto hace dos años».",0.85
-DER-027,Gastroenterología,Urgente,"Urgente/Gastroenterología: menciona «Deposiciones negras y mareos desde hace dos días», «examen reciente con hemoglobina baja».",0.75
-DER-028,Salud mental,Regular,"Regular/Salud mental: menciona «Estrés laboral leve», «de manejo, sin ideas de hacerse daño».",0.90
-DER-029,Otra,Regular,"Regular/Otra: menciona «Control de colon irritable estable, sin sangrado», «Se solicita evaluación por el especialista según los».",0.90
-DER-030,Salud mental,Preferente,"Preferente/Salud mental: menciona «Ánimo bajo y poco sueño desde hace tres», «daño, con dificultad para trabajar».",0.70
-DER-031,Salud mental,Preferente,"Preferente/Salud mental: menciona «Crisis de angustia cada semana con temor a», «Se solicita evaluación por el especialista según los».",0.90
-DER-032,Otra,Regular,"Regular/Otra: menciona «Estrés laboral leve», «de manejo, sin ideas de hacerse daño».",0.90
-DER-033,Dermatología,Regular,"Regular/Dermatología: menciona «Control de dermatitis atópica estable con crema, sin», «Se entregaron indicaciones generales y se explicó el».",0.95
-DER-034,Gastroenterología,Urgente,"Urgente/Gastroenterología: menciona «Vómitos con sangre y dolor abdominal intenso desde», «Derivación desde atención primaria».",0.90
-DER-035,Traumatología,Urgente,"Urgente/Traumatología: menciona «Fractura expuesta de tibia tras una caída, con», «Se solicita evaluación por el especialista según los».",0.95
-DER-036,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «meses con dificultad leve para tragar», «derivar a endocrinología».",0.10
-DER-037,Traumatología,Preferente,"Preferente/Traumatología: menciona «Dolor de rodilla izquierda con bloqueo al caminar», «la resonancia sugiere lesión de menisco».",0.90
-DER-038,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «izquierdo y pérdida progresiva de la audición», «derivar a otorrinolaringología».",0.10
-DER-039,Gastroenterología,Urgente,"Urgente/Gastroenterología: menciona «Deposiciones negras y mareos desde hace tres días», «examen reciente con hemoglobina baja».",0.80
-DER-040,Cardiología,Urgente,"Urgente/Cardiología: menciona «Paciente con dolor torácico opresivo en reposo desde», «2 horas, con sudoración y náuseas».",0.95
-DER-041,Otra,Regular,"Regular/Otra: menciona «Control posoperatorio de rodilla a los ocho meses», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.95
-DER-042,Dermatología,Revisión humana,"Revisión humana (sugerida Preferente, Dermatología): baja confianza; menciona «extensa que no responde al tratamiento tópico y», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.10
+DER-027,Gastroenterología,Urgente,Urgente/Gastroenterología: menciona «Deposiciones negras y mareos desde hace dos días».,0.75
+DER-028,Salud mental,Regular,Regular/Salud mental: menciona «Estrés laboral leve».,0.90
+DER-029,Otra,Regular,"Regular/Otra: menciona «Control de colon irritable estable, sin sangrado».",0.90
+DER-030,Salud mental,Preferente,Preferente/Salud mental: menciona «Ánimo bajo y poco sueño desde hace tres».,0.70
+DER-031,Salud mental,Preferente,Preferente/Salud mental: menciona «Crisis de angustia cada semana con temor».,0.90
+DER-032,Otra,Regular,Regular/Otra: menciona «Estrés laboral leve».,0.90
+DER-033,Dermatología,Regular,Regular/Dermatología: menciona «Control de dermatitis atópica estable con crema».,0.95
+DER-034,Gastroenterología,Urgente,Urgente/Gastroenterología: menciona «Vómitos con sangre y dolor abdominal intenso desde».,0.90
+DER-035,Traumatología,Urgente,Urgente/Traumatología: menciona «Fractura expuesta de tibia tras una caída».,0.95
+DER-036,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «meses con dificultad leve para tragar».",0.10
+DER-037,Traumatología,Preferente,"Preferente/Traumatología: menciona «Dolor de rodilla izquierda con bloqueo al caminar», «lesión de menisco».",0.90
+DER-038,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «izquierdo y pérdida progresiva de la audición».",0.10
+DER-039,Gastroenterología,Urgente,Urgente/Gastroenterología: menciona «Deposiciones negras y mareos desde hace tres días».,0.80
+DER-040,Cardiología,Urgente,Urgente/Cardiología: menciona «Paciente con dolor torácico opresivo en reposo desde».,0.95
+DER-041,Otra,Regular,Regular/Otra: menciona «Control posoperatorio de rodilla a los ocho meses».,0.95
+DER-042,Dermatología,Revisión humana,"Revisión humana (sugerida Preferente, Dermatología): baja confianza; menciona «extensa que no responde al tratamiento tópico».",0.10
 DER-043,Cardiología,Urgente,"Urgente/Cardiología: menciona «Desmayo súbito esta mañana con palpitaciones intensas», «antecedente de infarto hace dos años».",0.85
-DER-044,Otra,Regular,"Regular/Otra: menciona «Solicita colonoscopía de tamizaje a los 50 años», «Se solicita evaluación por el especialista según los».",0.95
-DER-045,Otra,Regular,"Regular/Otra: menciona «Consulta por miopía y control de la vista», «derivar a oftalmología».",0.95
-DER-046,Cardiología,Regular,"Regular/Cardiología: menciona «Soplo cardíaco nuevo en el control, sin síntomas», «ecocardiograma solicitado».",0.85
-DER-047,Dermatología,Regular,"Regular/Dermatología: menciona «Acné leve», «Se entregaron indicaciones generales y se explicó el».",0.95
-DER-048,Cardiología,Preferente,"Preferente/Cardiología: menciona «Control por palpitaciones frecuentes desde hace cuatro semanas», «electrocardiograma con extrasístoles».",0.80
-DER-049,Traumatología,Regular,"Regular/Traumatología: menciona «Dolor lumbar con irradiación a la pierna hace», «seis semanas, sin pérdida de fuerza».",0.85
-DER-050,Salud mental,Urgente,"Urgente/Salud mental: menciona «ideas de quitarse la vida con un plan», «Cuenta con red de apoyo familiar y puede».",0.90
-DER-051,Gastroenterología,Preferente,"Preferente/Gastroenterología: menciona «recurrente y baja de peso de 4 kg», «tres meses, sin sangrado».",0.75
-DER-052,Otra,Regular,"Regular/Otra: menciona «Control anual de colesterol elevado, sin síntomas», «derivar a medicina interna».",0.90
-DER-053,Gastroenterología,Preferente,"Preferente/Gastroenterología: menciona «Dificultad progresiva para tragar alimentos sólidos desde hace», «Se conversó con la persona y acepta la».",0.75
-DER-054,Gastroenterología,Preferente,"Preferente/Gastroenterología: menciona «recurrente y baja de peso de 4 kg», «dos meses, sin sangrado».",0.75
-DER-055,Traumatología,Regular,"Regular/Traumatología: menciona «Dolor lumbar con irradiación a la pierna hace», «seis semanas, sin pérdida de fuerza».",0.85
-DER-056,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «meses con dificultad leve para tragar», «derivar a endocrinología».",0.10
-DER-057,Otra,Regular,"Regular/Otra: menciona «Sin dolor de pecho ni falta de aire», «control de rutina por antecedente familiar».",0.95
-DER-058,Otra,Regular,"Regular/Otra: menciona «Reflujo ocasional que mejora con la dieta, sin», «Se solicita evaluación por el especialista según los».",0.90
-DER-059,Otra,Regular,"Regular/Otra: menciona «Control anual de paciente con hipertensión bien controlada», «familiar y puede asistir a una cita en».",0.95
-DER-060,Dermatología,Urgente,"Urgente/Dermatología: menciona «alta y ampollas en la boca que empeora», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.90
-DER-061,Dermatología,Preferente,"Preferente/Dermatología: menciona «Lunar que cambió de color y de bordes», «Se conversó con la persona y acepta la».",0.80
-DER-062,Otra,Regular,"Regular/Otra: menciona «Molestia leve de codo por trabajo con computador», «Paciente en control en el centro de salud».",0.90
-DER-063,Otra,Regular,"Regular/Otra: menciona «Control anual de paciente con hipertensión bien controlada», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.95
-DER-064,Otra,Regular,"Regular/Otra: menciona «Solicita certificado de aptitud para actividad física, sin», «Paciente en control en el centro de salud».",0.90
-DER-065,Traumatología,Preferente,"Preferente/Traumatología: menciona «Dolor de hombro persistente que limita el trabajo», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.75
-DER-066,Salud mental,Preferente,Preferente/Salud mental: menciona «Crisis de angustia cada semana con temor a».,0.90
-DER-067,Traumatología,Regular,"Regular/Traumatología: menciona «Esguince de tobillo hace dos semanas, sin deformidad», «Se registran peso y talla en la ficha».",0.85
-DER-068,Gastroenterología,Urgente,"Urgente/Gastroenterología: menciona «Deposiciones negras y mareos desde hace tres días», «examen reciente con hemoglobina baja».",0.80
-DER-069,Traumatología,Urgente,"Urgente/Traumatología: menciona «Fractura expuesta de tibia tras una caída, con», «Se solicita evaluación por el especialista según los».",0.95
-DER-070,Cardiología,Urgente,"Urgente/Cardiología: menciona «Paciente con dolor torácico opresivo en reposo desde», «2 horas, con sudoración y náuseas».",0.95
-DER-071,Salud mental,Preferente,"Preferente/Salud mental: menciona «Ánimo bajo y poco sueño desde hace tres», «daño, con dificultad para trabajar».",0.70
-DER-072,Dermatología,Regular,"Regular/Dermatología: menciona «Control de dermatitis atópica estable con crema, sin», «Se solicita evaluación por el especialista según los».",0.95
-DER-073,Otra,Regular,"Regular/Otra: menciona «Evaluación de rinitis alérgica estacional», «La persona prefiere ser contactada por el centro».",0.90
-DER-074,Otra,Regular,"Regular/Otra: menciona «Dolor de talón al caminar desde hace meses», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.90
-DER-075,Traumatología,Regular,"Regular/Traumatología: menciona «Esguince de tobillo hace dos semanas, sin deformidad», «Se entregaron indicaciones generales y se explicó el».",0.85
-DER-076,Traumatología,Preferente,"Preferente/Traumatología: menciona «Dolor de rodilla izquierda con bloqueo al caminar», «la resonancia sugiere lesión de menisco».",0.90
-DER-077,Cardiología,Urgente,"Urgente/Cardiología: menciona «Paciente con dolor torácico opresivo en reposo desde», «2 horas, con sudoración y náuseas».",0.95
-DER-078,Cardiología,Regular,"Regular/Cardiología: menciona «Soplo cardíaco nuevo en el control, sin síntomas», «ecocardiograma solicitado».",0.85
-DER-079,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «izquierdo y pérdida progresiva de la audición», «derivar a otorrinolaringología».",0.10
-DER-080,Otra,Regular,"Regular/Otra: menciona «Solicita colonoscopía de tamizaje a los 50 años», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.95
-DER-081,Otra,Regular,"Regular/Otra: menciona «Molestia leve de codo por trabajo con computador», «familiar y puede asistir a una cita en».",0.90
+DER-044,Otra,Regular,Regular/Otra: menciona «Solicita colonoscopía de tamizaje a los 50 años».,0.95
+DER-045,Otra,Regular,Regular/Otra: menciona «Consulta por miopía y control de la vista».,0.95
+DER-046,Cardiología,Regular,"Regular/Cardiología: menciona «Soplo cardíaco nuevo en el control, sin síntomas».",0.85
+DER-047,Dermatología,Regular,Regular/Dermatología: menciona «Acné leve».,0.95
+DER-048,Cardiología,Preferente,Preferente/Cardiología: menciona «Control por palpitaciones frecuentes desde hace cuatro semanas».,0.80
+DER-049,Traumatología,Regular,"Regular/Traumatología: menciona «Dolor lumbar con irradiación a la pierna hace», «semanas, sin pérdida de fuerza».",0.85
+DER-050,Salud mental,Urgente,Urgente/Salud mental: menciona «ideas de quitarse la vida con un plan».,0.90
+DER-051,Gastroenterología,Preferente,"Preferente/Gastroenterología: menciona «recurrente y baja de peso de 4 kg», «meses, sin sangrado».",0.75
+DER-052,Otra,Regular,"Regular/Otra: menciona «Control anual de colesterol elevado, sin síntomas».",0.90
+DER-053,Gastroenterología,Preferente,Preferente/Gastroenterología: menciona «Dificultad progresiva para tragar alimentos sólidos desde hace».,0.75
+DER-054,Gastroenterología,Preferente,"Preferente/Gastroenterología: menciona «recurrente y baja de peso de 4 kg», «meses, sin sangrado».",0.75
+DER-055,Traumatología,Regular,"Regular/Traumatología: menciona «Dolor lumbar con irradiación a la pierna hace», «semanas, sin pérdida de fuerza».",0.85
+DER-056,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «meses con dificultad leve para tragar».",0.10
+DER-057,Otra,Regular,Regular/Otra: menciona «Sin dolor de pecho ni falta de aire».,0.95
+DER-058,Otra,Regular,"Regular/Otra: menciona «Reflujo ocasional que mejora con la dieta», «vómitos ni baja de peso».",0.90
+DER-059,Otra,Regular,"Regular/Otra: menciona «Control anual de paciente con hipertensión bien controlada», «sin dolor torácico ni palpitaciones».",0.95
+DER-060,Dermatología,Urgente,Urgente/Dermatología: menciona «alta y ampollas en la boca que empeora».,0.90
+DER-061,Dermatología,Preferente,"Preferente/Dermatología: menciona «Lunar que cambió de color y de bordes», «meses, sin sangrado».",0.80
+DER-062,Otra,Regular,Regular/Otra: menciona «Molestia leve de codo por trabajo con computador».,0.90
+DER-063,Otra,Regular,"Regular/Otra: menciona «Control anual de paciente con hipertensión bien controlada», «sin dolor torácico ni palpitaciones».",0.95
+DER-064,Otra,Regular,Regular/Otra: menciona «Solicita certificado de aptitud para actividad física».,0.90
+DER-065,Traumatología,Preferente,Preferente/Traumatología: menciona «Dolor de hombro persistente que limita el trabajo».,0.75
+DER-066,Salud mental,Preferente,Preferente/Salud mental: menciona «Crisis de angustia cada semana con temor».,0.90
+DER-067,Traumatología,Regular,"Regular/Traumatología: menciona «Esguince de tobillo hace dos semanas, sin deformidad».",0.85
+DER-068,Gastroenterología,Urgente,Urgente/Gastroenterología: menciona «Deposiciones negras y mareos desde hace tres días».,0.80
+DER-069,Traumatología,Urgente,Urgente/Traumatología: menciona «Fractura expuesta de tibia tras una caída».,0.95
+DER-070,Cardiología,Urgente,Urgente/Cardiología: menciona «Paciente con dolor torácico opresivo en reposo desde».,0.95
+DER-071,Salud mental,Preferente,Preferente/Salud mental: menciona «Ánimo bajo y poco sueño desde hace tres».,0.70
+DER-072,Dermatología,Regular,Regular/Dermatología: menciona «Control de dermatitis atópica estable con crema».,0.95
+DER-073,Otra,Regular,Regular/Otra: menciona «Evaluación de rinitis alérgica estacional».,0.90
+DER-074,Otra,Regular,Regular/Otra: menciona «Dolor de talón al caminar desde hace meses».,0.90
+DER-075,Traumatología,Regular,"Regular/Traumatología: menciona «Esguince de tobillo hace dos semanas, sin deformidad».",0.85
+DER-076,Traumatología,Preferente,"Preferente/Traumatología: menciona «Dolor de rodilla izquierda con bloqueo al caminar», «lesión de menisco».",0.90
+DER-077,Cardiología,Urgente,Urgente/Cardiología: menciona «Paciente con dolor torácico opresivo en reposo desde».,0.95
+DER-078,Cardiología,Regular,"Regular/Cardiología: menciona «Soplo cardíaco nuevo en el control, sin síntomas».",0.85
+DER-079,Otra,Revisión humana,"Revisión humana (sugerida Preferente, Otra): baja confianza; menciona «izquierdo y pérdida progresiva de la audición».",0.10
+DER-080,Otra,Regular,Regular/Otra: menciona «Solicita colonoscopía de tamizaje a los 50 años».,0.95
+DER-081,Otra,Regular,Regular/Otra: menciona «Molestia leve de codo por trabajo con computador».,0.90
 DER-082,Cardiología,Urgente,"Urgente/Cardiología: menciona «Desmayo súbito esta mañana con palpitaciones intensas», «antecedente de infarto hace un año».",0.90
-DER-083,Otra,Regular,"Regular/Otra: menciona «Control posoperatorio de rodilla a los ocho meses», «Se registran peso y talla en la ficha».",0.95
+DER-083,Otra,Regular,Regular/Otra: menciona «Control posoperatorio de rodilla a los ocho meses».,0.95
 DER-084,Traumatología,Urgente,"Urgente/Traumatología: menciona «piernas y dificultad para controlar la orina desde», «Dolor lumbar con pérdida de fuerza en ambas».",0.75
-DER-085,Salud mental,Preferente,"Preferente/Salud mental: menciona «Crisis de angustia cada semana con temor a», «Se conversó con la persona y acepta la».",0.90
-DER-086,Gastroenterología,Urgente,"Urgente/Gastroenterología: menciona «Vómitos con sangre y dolor abdominal intenso desde», «Toma sus medicamentos habituales según indicación y asiste».",0.85
-DER-087,Gastroenterología,Preferente,"Preferente/Gastroenterología: menciona «recurrente y baja de peso de 4 kg», «Se solicita evaluación por el especialista según los».",0.75
-DER-088,Dermatología,Revisión humana,"Revisión humana (sugerida Preferente, Dermatología): baja confianza; menciona «extensa que no responde al tratamiento tópico y».",0.10
+DER-085,Salud mental,Preferente,Preferente/Salud mental: menciona «Crisis de angustia cada semana con temor».,0.90
+DER-086,Gastroenterología,Urgente,Urgente/Gastroenterología: menciona «Vómitos con sangre y dolor abdominal intenso desde».,0.85
+DER-087,Gastroenterología,Preferente,"Preferente/Gastroenterología: menciona «recurrente y baja de peso de 4 kg», «meses, sin sangrado».",0.75
+DER-088,Dermatología,Revisión humana,"Revisión humana (sugerida Preferente, Dermatología): baja confianza; menciona «extensa que no responde al tratamiento tópico».",0.10
 DER-089,Traumatología,Urgente,"Urgente/Traumatología: menciona «piernas y dificultad para controlar la orina desde», «Dolor lumbar con pérdida de fuerza en ambas».",0.80
-DER-090,Dermatología,Preferente,"Preferente/Dermatología: menciona «Lunar que cambió de color y de bordes», «Derivación emitida por el equipo de atención primaria».",0.70
-DER-091,Cardiología,Regular,"Regular/Cardiología: menciona «Soplo cardíaco nuevo en el control, sin síntomas», «ecocardiograma solicitado».",0.85
-DER-092,Otra,Preferente,"Preferente/Otra: menciona «Hipertensión que no baja con dos fármacos, con», «Se conversó con la persona y acepta la».",0.80
+DER-090,Dermatología,Preferente,"Preferente/Dermatología: menciona «Lunar que cambió de color y de bordes», «meses, sin sangrado».",0.70
+DER-091,Cardiología,Regular,"Regular/Cardiología: menciona «Soplo cardíaco nuevo en el control, sin síntomas».",0.85
+DER-092,Otra,Preferente,Preferente/Otra: menciona «Hipertensión que no baja con dos fármacos».,0.80
 DER-093,Otra,Regular,Regular/Otra: menciona «Dolor de talón al caminar desde hace meses».,0.85
-DER-094,Dermatología,Regular,"Regular/Dermatología: menciona «Verrugas en las manos, sin dolor ni sangrado», «Se registran peso y talla en la ficha».",0.90
-DER-095,Salud mental,Urgente,"Urgente/Salud mental: menciona «ideas de quitarse la vida con un plan», «Se conversó con la persona y acepta la».",0.90
-DER-096,Traumatología,Regular,"Regular/Traumatología: menciona «Dolor lumbar con irradiación a la pierna hace», «cinco semanas, sin pérdida de fuerza».",0.85
-DER-097,Otra,Regular,"Regular/Otra: menciona «Molestia leve de codo por trabajo con computador», «Se solicita evaluación por el especialista según los».",0.90
+DER-094,Dermatología,Regular,"Regular/Dermatología: menciona «Verrugas en las manos, sin dolor ni sangrado».",0.90
+DER-095,Salud mental,Urgente,Urgente/Salud mental: menciona «ideas de quitarse la vida con un plan».,0.90
+DER-096,Traumatología,Regular,"Regular/Traumatología: menciona «Dolor lumbar con irradiación a la pierna hace», «semanas, sin pérdida de fuerza».",0.85
+DER-097,Otra,Regular,Regular/Otra: menciona «Molestia leve de codo por trabajo con computador».,0.90
 DER-098,Traumatología,Urgente,"Urgente/Traumatología: menciona «piernas y dificultad para controlar la orina desde», «Dolor lumbar con pérdida de fuerza en ambas».",0.80
-DER-099,Otra,Regular,"Regular/Otra: menciona «Reflujo ocasional que mejora con la dieta, sin», «Paciente en control en el centro de salud».",0.90
-DER-100,Cardiología,Preferente,"Preferente/Cardiología: menciona «Control por palpitaciones frecuentes desde hace tres semanas», «electrocardiograma con extrasístoles».",0.70
-DER-101,Otra,Regular,"Regular/Otra: menciona «Dolor de talón al caminar desde hace meses», «evaluar plantillas».",0.85
-DER-102,Otra,Regular,"Regular/Otra: menciona «Control anual de colesterol elevado, sin síntomas», «derivar a medicina interna».",0.90
-DER-103,Salud mental,Preferente,"Preferente/Salud mental: menciona «Ánimo bajo y poco sueño desde hace dos», «daño, con dificultad para trabajar».",0.70
-DER-104,Dermatología,Revisión humana,"Revisión humana (sugerida Preferente, Dermatología): baja confianza; menciona «extensa que no responde al tratamiento tópico y», «Se solicita evaluación por el especialista según los».",0.10
-DER-105,Gastroenterología,Preferente,"Preferente/Gastroenterología: menciona «Hipertensión que no baja con dos fármacos, con», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.30
-DER-106,Otra,Regular,"Regular/Otra: menciona «Solicita certificado de aptitud para actividad física, sin», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.95
-DER-107,Traumatología,Preferente,"Preferente/Traumatología: menciona «Dolor de hombro persistente que limita el trabajo», «Se solicita evaluación por el especialista según los».",0.75
-DER-108,Dermatología,Regular,"Regular/Dermatología: menciona «Acné leve», «Derivación emitida por el equipo de atención primaria».",0.95
-DER-109,Dermatología,Preferente,"Preferente/Dermatología: menciona «Lunar que cambió de color y de bordes», «últimos meses, sin sangrado».",0.70
-DER-110,Otra,Preferente,"Preferente/Otra: menciona «Dificultad progresiva para tragar alimentos sólidos desde hace», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.75
-DER-111,Otra,Regular,"Regular/Otra: menciona «Derivación desde atención primaria», «Se registran peso y talla en la ficha».",0.95
-DER-112,Otra,Regular,"Regular/Otra: menciona «Control anual de colesterol elevado, sin síntomas», «derivar a medicina interna».",0.95
-DER-113,Otra,Regular,"Regular/Otra: menciona «Solicita colonoscopía de tamizaje a los 50 años», «Paciente en control en el centro de salud».",0.95
-DER-114,Otra,Regular,"Regular/Otra: menciona «Derivación desde atención primaria», «Se adjuntan los exámenes de laboratorio recientes, sin».",0.95
-DER-115,Cardiología,Preferente,"Preferente/Cardiología: menciona «Control por palpitaciones frecuentes desde hace cuatro semanas», «electrocardiograma con extrasístoles».",0.80
-DER-116,Otra,Regular,"Regular/Otra: menciona «Reflujo ocasional que mejora con la dieta, sin», «familiar y puede asistir a una cita en».",0.90
-DER-117,Otra,Regular,"Regular/Otra: menciona «Control de colon irritable estable, sin sangrado», «Toma sus medicamentos habituales según indicación y asiste».",0.90
-DER-118,Dermatología,Urgente,"Urgente/Dermatología: menciona «alta y ampollas en la boca que empeora», «laboratorio recientes, sin otros hallazgos relevantes para esta».",0.90
-DER-119,Traumatología,Regular,"Regular/Traumatología: menciona «Esguince de tobillo hace dos semanas, sin deformidad», «Toma sus medicamentos habituales según indicación y asiste».",0.85
-DER-120,Otra,Preferente,"Preferente/Otra: menciona «Hipertensión que no baja con dos fármacos, con», «Se solicita evaluación por el especialista según los».",0.70
+DER-099,Otra,Regular,"Regular/Otra: menciona «Reflujo ocasional que mejora con la dieta», «vómitos ni baja de peso».",0.90
+DER-100,Cardiología,Preferente,Preferente/Cardiología: menciona «Control por palpitaciones frecuentes desde hace tres semanas».,0.70
+DER-101,Otra,Regular,Regular/Otra: menciona «Dolor de talón al caminar desde hace meses».,0.85
+DER-102,Otra,Regular,"Regular/Otra: menciona «Control anual de colesterol elevado, sin síntomas».",0.90
+DER-103,Salud mental,Preferente,Preferente/Salud mental: menciona «Ánimo bajo y poco sueño desde hace dos».,0.70
+DER-104,Dermatología,Revisión humana,"Revisión humana (sugerida Preferente, Dermatología): baja confianza; menciona «extensa que no responde al tratamiento tópico».",0.10
+DER-105,Gastroenterología,Preferente,Preferente/Gastroenterología: menciona «Hipertensión que no baja con dos fármacos».,0.30
+DER-106,Otra,Regular,Regular/Otra: menciona «Solicita certificado de aptitud para actividad física».,0.95
+DER-107,Traumatología,Preferente,Preferente/Traumatología: menciona «Dolor de hombro persistente que limita el trabajo».,0.75
+DER-108,Dermatología,Regular,Regular/Dermatología: menciona «Acné leve».,0.95
+DER-109,Dermatología,Preferente,"Preferente/Dermatología: menciona «Lunar que cambió de color y de bordes», «meses, sin sangrado».",0.70
+DER-110,Otra,Preferente,Preferente/Otra: menciona «Dificultad progresiva para tragar alimentos sólidos desde hace».,0.75
+DER-111,Otra,Regular,Regular/Otra: menciona «Derivación desde atención primaria».,0.95
+DER-112,Otra,Regular,"Regular/Otra: menciona «Control anual de colesterol elevado, sin síntomas».",0.95
+DER-113,Otra,Regular,Regular/Otra: menciona «Solicita colonoscopía de tamizaje a los 50 años».,0.95
+DER-114,Otra,Regular,Regular/Otra: menciona «Derivación desde atención primaria».,0.95
+DER-115,Cardiología,Preferente,Preferente/Cardiología: menciona «Control por palpitaciones frecuentes desde hace cuatro semanas».,0.80
+DER-116,Otra,Regular,"Regular/Otra: menciona «Reflujo ocasional que mejora con la dieta», «vómitos ni baja de peso».",0.90
+DER-117,Otra,Regular,"Regular/Otra: menciona «Control de colon irritable estable, sin sangrado».",0.90
+DER-118,Dermatología,Urgente,Urgente/Dermatología: menciona «alta y ampollas en la boca que empeora».,0.90
+DER-119,Traumatología,Regular,"Regular/Traumatología: menciona «Esguince de tobillo hace dos semanas, sin deformidad».",0.85
+DER-120,Otra,Preferente,Preferente/Otra: menciona «Hipertensión que no baja con dos fármacos».,0.70
