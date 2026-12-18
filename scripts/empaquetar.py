@@ -19,7 +19,9 @@ def main() -> None:
     )
     with zipfile.ZipFile(DESTINO) as z:
         nombres = z.namelist()
-    prohibidos = [n for n in nombres if any(p in n for p in (".venv/", ".git/", "/.env", "__pycache__"))]
+    prohibidos = [
+        n for n in nombres if n.endswith("/.env") or any(p in n for p in ("/.venv/", "/.git/", "__pycache__"))
+    ]
     if prohibidos:
         raise SystemExit(f"El ZIP contiene archivos que no deben ir: {prohibidos[:5]}")
     mb = DESTINO.stat().st_size / 1e6
