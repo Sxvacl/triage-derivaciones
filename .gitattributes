@@ -1,4 +1,6 @@
-# Los archivos entregados se versionan byte a byte (CRLF incluido).
+# En .gitattributes gana la ÚLTIMA regla que calza: primero la general, después las excepciones.
+* text=auto eol=lf
+# Los archivos entregados y la salida oficial se versionan byte a byte (CRLF incluido).
 data/** -text
 out/*.csv -text
-* text=auto eol=lf
+*.png binary
