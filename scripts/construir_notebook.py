@@ -93,7 +93,9 @@ for texto in ejemplos:
         "md",
         """## 4. LLM + política de seguridad
 
-El sistema principal se arma desde la caché (Claude Opus 5.5 si está disponible; si no, el siguiente).""",
+El sistema principal (Gemma 3 12B local, elegido frente a Qwen3 14B) se arma desde la caché. DER-027 muestra la
+política en acción: el modelo la propone Preferente, el detector de alarmas ve «deposiciones negras» y la manda a
+revisión humana.""",
     ),
     (
         "code",
@@ -107,8 +109,9 @@ componentes = construir(config, clasificador)
 resultados = {r.propuesta.derivacion_id: r for r in procesar_lote(list(derivaciones.values()), componentes)}
 print("Sistema principal:", principal)
 for der_id in ("DER-027", "DER-050", "DER-058", "DER-109"):
-    p = resultados[der_id].propuesta
-    print(f"{der_id} → {p.urgencia} / {p.especialidad} (conf {p.confianza:.2f})\\n   {p.explicacion}")""",
+    r = resultados[der_id]
+    p, c = r.propuesta, r.clasificacion
+    print(f"{der_id} modelo: {c.urgencia}/{c.especialidad} → componente: {p.urgencia}/{p.especialidad}\\n   {p.explicacion}")""",
     ),
     (
         "md",
@@ -169,7 +172,10 @@ for e in errores[:6]:
 
 - La **seguridad no depende del modelo**: el detector de alarmas y una política que nunca baja la urgencia garantizan
   0 urgentes perdidas incluso con el peor clasificador o con el servicio caído (ver `tests/test_seguridad.py`).
-- El **LLM aporta** lo que las reglas no ven (paráfrasis, errores de tipeo, abreviaturas) y la especialidad.
+- El **LLM aporta** lo que las reglas no ven (paráfrasis, errores de tipeo, abreviaturas). Corre local en una GPU de
+  consumo: costo US$0 y ningún texto sale del equipo. Gemma 3 12B se eligió con evidencia frente a Qwen3 14B.
+- El punto débil es la **especialidad** ("Otra" para controles y dolor musculoesquelético crónico); el README §7
+  propone el cambio y mide su efecto.
 - Con 40 casos etiquetados, los intervalos son anchos: el siguiente paso es acumular decisiones reales de la gestora
   para recalibrar umbrales.""",
     ),
