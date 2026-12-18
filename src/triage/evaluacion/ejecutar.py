@@ -17,7 +17,7 @@ from triage.pipeline import Resultado, construir, crear_clasificador, procesar_l
 
 log = logging.getLogger(__name__)
 
-PREFERENCIA_PRINCIPAL = ("claude-opus", "claude-haiku", "local")
+PREFERENCIA_PRINCIPAL = ("local", "local-gemma", "claude-opus", "claude-haiku")
 
 
 @dataclass(frozen=True)

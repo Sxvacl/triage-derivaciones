@@ -26,7 +26,7 @@ from triage.texto import contar_palabras_utiles
 
 log = logging.getLogger(__name__)
 
-BACKENDS: Final = ("claude-opus", "claude-haiku", "local", "regla", "caido")
+BACKENDS: Final = ("local", "local-gemma", "claude-opus", "claude-haiku", "regla", "caido")
 
 
 @dataclass(frozen=True)
@@ -62,12 +62,13 @@ def crear_clasificador(
             cliente=cliente_claude,
             solo_cache=solo_cache,
         )
-    if backend == "local":
+    if backend in s.ollama:
         return OllamaClassifier(
-            cfg=s.ollama,
+            nombre=backend,
+            cfg=s.ollama[backend],
             prompt_sistema=prompt_sistema(config),
             version_prompt=s.version_prompt,
-            cache=CacheDisco(dir_cache / "local"),
+            cache=CacheDisco(dir_cache / backend),
             auditoria=auditoria,
             solo_cache=solo_cache,
         )

@@ -16,6 +16,7 @@ NOMBRES = {
     "claude-opus": "Claude Opus 5.5",
     "claude-haiku": "Claude Haiku 5.5",
     "local": "Qwen3 14B local",
+    "local-gemma": "Gemma 3 12B local",
 }
 
 

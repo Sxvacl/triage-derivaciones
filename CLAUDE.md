@@ -32,13 +32,18 @@ Plazo de entrega: **22-dic-2026 23:59 (Chile)**. Trabajo esperado: 4–6 h.
   guía) → se reporta como posible ruido de etiqueta y se mide el detector con ambas definiciones.
 
 ## Backends (interfaz `Classifier`, un archivo por backend)
-| nombre CLI      | qué es                                   | costo            |
-|-----------------|------------------------------------------|------------------|
-| `claude-opus`   | Claude Opus 5.5 (`claude-opus-5-5`) — principal | ver config  |
-| `claude-haiku`  | Claude Haiku 5.5 (`claude-haiku-5-5`) — comparación barata | ver config |
-| `local`         | LLM abierto vía Ollama en GPU local (RTX 3080 Ti) | US$0, nada sale del PC |
-| `regla`         | regla simple + detector de alarmas (sin IA) | US$0           |
+| nombre CLI      | qué es                                                    | costo                  |
+|-----------------|-----------------------------------------------------------|------------------------|
+| `local`         | **Qwen3 14B vía Ollama en GPU local (RTX 3080 Ti) — principal** | US$0, nada sale del PC |
+| `local-gemma`   | Gemma 3 12B vía Ollama — comparación (selección de modelo) | US$0                   |
+| `claude-opus`   | Claude Opus 5.5 (`claude-opus-5-5`) — opcional, requiere key | ver config           |
+| `claude-haiku`  | Claude Haiku 5.5 (`claude-haiku-5-5`) — opcional, requiere key | ver config         |
+| `regla`         | regla simple + detector de alarmas (sin IA)               | US$0                   |
+- **Decisión de la persona: solución 100 % gratuita.** Claude queda implementado y probado con clientes simulados,
+  pero no se evalúa con datos reales (no se cargó crédito). El README informa su costo estimado por derivación.
 - Jev (TypeSafe) se descartó: no hay key y R6 acepta modelo local; agregarlo = un archivo nuevo.
+- Ollama: `/api/chat` con `format` = esquema JSON de `RespuestaLLM`, `temperature 0`, semilla fija; Qwen3 con
+  `think: false`.
 - Claude: `client.messages.parse(..., output_format=<pydantic>)`, `output_config={"effort": "low"}` (en Opus 5.5 el
   thinking no se puede desactivar), timeout + 1 reintento; `stop_reason == "refusal"`, timeout o error → `FallbackError`.
   **Sin `fallbacks` server-side** a propósito: que conteste otro modelo contaminaría la comparación y el costo.
@@ -66,7 +71,7 @@ Orden: problema → privacidad → regla simple → LLM → política → result
 ```
 texto ─► pii.enmascarar ─► alarmas (señales guía + negaciones + inyección) ─┐
                         ├─► regla simple (palabras clave, sin negaciones) ───┤
-                        └─► clasificador LLM (claude-opus | claude-haiku | local)
+                        └─► clasificador LLM (local | local-gemma | claude-opus | claude-haiku)
                                 │ timeout/error/rechazo ─► respaldo = regla simple ─┴─► política ─► explicación ─► salida.csv
 ```
 
@@ -118,8 +123,8 @@ Citas: fragmentos de señales detectadas, evidencia del LLM verificada literalme
 Validador: ≤30 palabras, ≥1 cita literal del texto enmascarado, sin `[RUT]/[TELEFONO]/[CORREO]/[NOMBRE]`.
 
 ## Evaluación (R5, CA5)
-Sistemas sobre las 40: regla simple · regla+alarmas (respaldo) · Opus solo · Opus+política · Haiku solo/+política ·
-local solo/+política. Métrica principal (R3): **urgentes perdidas = 0** (restricción dura) y **sensibilidad segura**
+Sistemas sobre las 40: regla simple · regla+alarmas (respaldo) · Qwen3 solo/+política · Gemma 3 solo/+política
+(y Claude solo/+política si alguien corre con key). Métrica principal (R3): **urgentes perdidas = 0** (restricción dura) y **sensibilidad segura**
 = (Urgente o revisión)/8, reportada junto a la **tasa de revisión** (carga del médico). Secundarias: recall del
 detector vs `senal_de_alarma` (2 definiciones), costo ponderado (U→R=10, U→P=3, P→R=2, sobre-triage=1, revisión=0,5),
 accuracy de urgencia y macro-F1 de especialidad en casos decididos, intervalos de Wilson, barrido de umbral,

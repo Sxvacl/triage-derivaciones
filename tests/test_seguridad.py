@@ -48,7 +48,7 @@ def test_ca1_con_el_servicio_caido(
     _verificar_ca1(resultados, etiquetas)
 
 
-@pytest.mark.parametrize("backend", ["claude-opus", "claude-haiku", "local"])
+@pytest.mark.parametrize("backend", ["local", "local-gemma", "claude-opus", "claude-haiku"])
 def test_ca1_con_respuestas_reales_en_cache(
     backend: str,
     config: Config,

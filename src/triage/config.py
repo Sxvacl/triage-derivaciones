@@ -73,7 +73,7 @@ class Settings(_Base):
     version_prompt: str
     precios_fuente: str
     claude: dict[str, BackendClaude]
-    ollama: BackendOllama
+    ollama: dict[str, BackendOllama]
     politica: Politica
     explicacion: ExplicacionCfg
     costos_error: CostosError

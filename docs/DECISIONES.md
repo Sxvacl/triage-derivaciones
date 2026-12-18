@@ -27,8 +27,9 @@ Formato: decisión · por qué · quién la tomó (P = persona, IA = propuesta d
 | Decisión | Por qué | Quién |
 |---|---|---|
 | No usar Jev (TypeSafe) | Era una idea del borrador inicial; no hay API key, el registro estaba en pausa y R6 acepta modelo local | P |
-| Claude como LLM principal, con US$5 de crédito: **Opus 5.5** principal y **Haiku 5.5** como comparación barata | La persona prefirió pagar tokens a depender solo de un modelo local; Haiku permite elegir modelo con evidencia (acierto vs costo) | P (Opus por defecto: IA) |
-| Sumar un **LLM local (Qwen3 14B vía Ollama)** en paralelo | La persona tiene una RTX 3080 Ti (12 GB): costo US$0 y ningún texto sale del equipo; demuestra "funciona sin servicios pagados" con IA | P |
+| Sumar un **LLM local (Qwen3 14B vía Ollama)** | La persona tiene una RTX 3080 Ti (12 GB): costo US$0 y ningún texto sale del equipo | P |
+| **Solución 100 % gratuita: el modelo local es el principal**; Claude (Opus 5.5 / Haiku 5.5) queda implementado y probado con simulaciones, pero no se evalúa con datos reales | Primero se planificó cargar US$5 en Claude; al ver los resultados del modelo local (0 urgentes perdidas, 26/26 seguros en el set adversarial) la persona prefirió no pagar | P |
+| Comparar con un **segundo modelo local (Gemma 3 12B)** | Cubre la "selección de modelo con evidencia" sin costo; el punto débil de Qwen3 era la especialidad | P (propuesta: IA) |
 | Regla simple ingenua separada del detector de alarmas | La regla es el comparador honesto de R5 y el respaldo de R6; el detector (guía + negaciones) es parte del componente y sostiene la seguridad aunque el modelo falle | IA |
 | La política usa P(Urgente) además de la confianza | Un modelo puede proponer "Preferente" con 25 % de probabilidad de Urgente: eso debe ir a revisión | IA |
 | Sin `fallbacks` server-side de Anthropic | Si otro modelo contesta tras un rechazo, se contamina la comparación y el costo; un rechazo se trata como caída → respaldo | IA |

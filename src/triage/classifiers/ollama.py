@@ -32,8 +32,6 @@ def _post_http(url: str, cuerpo: bytes, timeout: float) -> bytes:
 class OllamaClassifier:
     """Clasifica con un LLM local vía la API de Ollama (/api/chat con salida estructurada)."""
 
-    nombre = "local"
-
     def __init__(
         self,
         *,
@@ -42,10 +40,12 @@ class OllamaClassifier:
         version_prompt: str,
         cache: CacheDisco,
         auditoria: Auditoria,
+        nombre: str = "local",
         url: str | None = None,
         transporte: Transporte | None = None,
         solo_cache: bool = False,
     ) -> None:
+        self.nombre = nombre
         self._cfg = cfg
         self._prompt = prompt_sistema
         self._version = version_prompt
