@@ -10,8 +10,10 @@ from triage.config import RAIZ, Config, cargar_config
 from triage.datos import leer_derivaciones, leer_etiquetas
 from triage.evaluacion import analisis as an
 from triage.evaluacion import graficos, reporte
+from triage.evaluacion import validacion as val
 from triage.evaluacion.adversarial import evaluar_adversarial, leer_adversarial
 from triage.evaluacion.metricas import Resumen, matriz
+from triage.evaluacion.validacion import leer_validacion
 from triage.modelos import ESPECIALIDADES, URGENCIAS, Etiqueta
 from triage.pipeline import Resultado, construir, crear_clasificador, procesar_lote
 
@@ -26,11 +28,13 @@ class Corrida:
     nombre: str
     resultados: list[Resultado]
     adversarial: list[Resultado]
+    validacion: list[Resultado]
 
 
 def _correr(config: Config, backend: str, solo_cache: bool) -> Corrida | None:
     derivs = leer_derivaciones(RAIZ / "data" / "derivaciones.csv")
     adv = leer_adversarial(RAIZ / "eval" / "adversarial.csv")
+    val, _ = leer_validacion(RAIZ / "eval" / "validacion_especialidad.csv")
     auditoria = Auditoria(None if backend == "regla" else RAIZ / "audit" / f"eval_{backend}.jsonl")
     auditoria.reiniciar()
     comp = construir(config, crear_clasificador(config, backend, auditoria=auditoria, solo_cache=solo_cache))
@@ -43,6 +47,56 @@ def _correr(config: Config, backend: str, solo_cache: bool) -> Corrida | None:
         reporte.NOMBRES.get(backend, backend),
         resultados,
         procesar_lote([a.derivacion for a in adv], comp),
+        procesar_lote(val, comp),
+    )
+
+
+def _resultados_version(
+    config: Config, c: Corrida, version: str, etiquetas: dict[str, Etiqueta]
+) -> tuple[list[Resultado], list[Resultado]]:
+    """(40 etiquetadas, validación) con otra versión del prompt; usa la caché si existe."""
+    if version == config.settings.version_prompt:
+        return c.resultados, c.validacion
+    derivs = [d for d in leer_derivaciones(RAIZ / "data" / "derivaciones.csv") if d.id in etiquetas]
+    val_derivs, _ = leer_validacion(RAIZ / "eval" / "validacion_especialidad.csv")
+    clasif = crear_clasificador(config, c.backend, auditoria=Auditoria(None), version_prompt=version)
+    comp = construir(config, clasif)
+    return procesar_lote(derivs, comp), procesar_lote(val_derivs, comp)
+
+
+def _bloque_ajuste(corridas: list[Corrida], etiquetas: dict[str, Etiqueta], config: Config) -> str:
+    """Prompt v1/v2 × ajuste de especialidad, en las 40 (a posteriori) y en el set nuevo (honesto)."""
+    pol, costos = config.settings.politica, config.settings.costos_error
+    _, et_val = leer_validacion(RAIZ / "eval" / "validacion_especialidad.csv")
+    filas = []
+    detalle = []
+    for c in corridas:
+        if c.backend == "regla":
+            filas.append(
+                val.fila_ajuste(
+                    "Regla + alarmas + política",
+                    (c.resultados, etiquetas),
+                    (c.validacion, et_val),
+                    pol,
+                    costos,
+                )
+            )
+            continue
+        for version in sorted(config.prompts):
+            res40, res_val = _resultados_version(config, c, version, etiquetas)
+            for activo in (False, True):
+                nombre = f"{c.nombre} · prompt {version}" + (" + ajuste con la regla" if activo else "")
+                p = val.con_ajuste(pol, activo)
+                filas.append(val.fila_ajuste(nombre, (res40, etiquetas), (res_val, et_val), p, costos))
+                fallos = val.fallos_especialidad(an.casos_con_politica(res_val, et_val, p))
+                detalle.append(f"- {nombre}: {', '.join(fallos) or 'ninguno'}")
+    estado = "activado" if pol.especialidad_por_regla_si_otra else "desactivado"
+    return (
+        val.tabla_ajuste(filas)
+        + f"\n\nConfiguración vigente: prompt **{config.settings.version_prompt}**, ajuste con la regla "
+        + f"(`especialidad_por_regla_si_otra`) **{estado}**.\n\n"
+        + "Errores de especialidad en el set de validación nuevo:\n\n"
+        + "\n".join(detalle)
     )
 
 
@@ -218,6 +272,7 @@ def evaluar(backends: list[str], solo_cache: bool) -> None:
     bloques = {
         "TLDR": _tabla_principal(corridas, etiquetas, config),
         **_bloque_principal(principal, etiquetas, config),
+        "AJUSTE": _bloque_ajuste(corridas, etiquetas, config),
         "CALIBRACION": reporte.tabla_calibracion(calib) if calib else "_Sin backends LLM evaluados._",
         "ALARMAS": reporte.tabla_alarmas(an.recall_alarmas(corridas[0].resultados, etiquetas)),
         "CONSISTENCIA": (
@@ -253,6 +308,7 @@ def _escribir_reporte(bloques: dict[str, str], principal: str) -> None:
         "ERRORES": f"Errores por tipo · {principal} + política",
         "ADVERSARIAL": "Set adversarial propio",
         "OPERACION": "Latencia y costo",
+        "AJUSTE": "Ajuste fino sin entrenar: especialidad (40 etiquetadas vs validación nueva)",
     }
     partes = ["# Resultados (generado por `make eval`, no editar a mano)\n"]
     partes += [f"## {titulos[k]}\n\n{v}\n" for k, v in bloques.items()]

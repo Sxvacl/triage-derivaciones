@@ -18,7 +18,7 @@ from triage.classifiers.simulado import ClasificadorCaido
 from triage.config import RAIZ, Config
 from triage.errores import ConfigError, FallbackError, PIIError
 from triage.explicacion import explicar
-from triage.modelos import Clasificacion, Derivacion, Propuesta, ResultadoAlarmas
+from triage.modelos import Clasificacion, Derivacion, Propuesta, ResultadoAlarmas, ResultadoRegla
 from triage.pii import enmascarar
 from triage.politica import decidir
 from triage.regla_simple import ReglaSimple
@@ -46,17 +46,22 @@ def crear_clasificador(
     dir_cache: Path | None = None,
     solo_cache: bool = False,
     cliente_claude: Any | None = None,
+    version_prompt: str | None = None,
 ) -> Classifier:
-    """Fábrica de backends: agregar uno nuevo = un archivo + una rama aquí."""
+    """Fábrica de backends: agregar uno nuevo = un archivo + una rama aquí.
+
+    `version_prompt` permite evaluar otra versión del prompt sin cambiar la configuración.
+    """
     s = config.settings
     dir_cache = dir_cache or RAIZ / "cache"
+    version = version_prompt or s.version_prompt
     regla = ReglaClassifier(ReglaSimple(config.regla), s.politica.confianza_regla)
     if backend in s.claude:
         return ClaudeClassifier(
             nombre=backend,
             cfg=s.claude[backend],
-            prompt_sistema=prompt_sistema(config),
-            version_prompt=s.version_prompt,
+            prompt_sistema=prompt_sistema(config, version),
+            version_prompt=version,
             cache=CacheDisco(dir_cache / backend),
             auditoria=auditoria,
             cliente=cliente_claude,
@@ -66,8 +71,8 @@ def crear_clasificador(
         return OllamaClassifier(
             nombre=backend,
             cfg=s.ollama[backend],
-            prompt_sistema=prompt_sistema(config),
-            version_prompt=s.version_prompt,
+            prompt_sistema=prompt_sistema(config, version),
+            version_prompt=version,
             cache=CacheDisco(dir_cache / backend),
             auditoria=auditoria,
             solo_cache=solo_cache,
@@ -99,6 +104,7 @@ class Resultado:
     alarmas: ResultadoAlarmas
     clasificacion: Clasificacion
     texto_suficiente: bool
+    regla: ResultadoRegla
 
 
 def procesar(d: Derivacion, c: Componentes) -> Resultado:
@@ -119,7 +125,14 @@ def procesar(d: Derivacion, c: Componentes) -> Resultado:
             log.warning("Respaldo en %s: %s", d.id, e)
             clasif = c.respaldo.clasificar(texto, d.id)
             respaldo, error = True, str(e)
-    decision = decidir(alarmas, clasif, respaldo=respaldo, texto_suficiente=suficiente, cfg=pol)
+    decision = decidir(
+        alarmas,
+        clasif,
+        respaldo=respaldo,
+        texto_suficiente=suficiente,
+        cfg=pol,
+        especialidad_regla=regla.especialidad,
+    )
     propuesta = Propuesta(
         derivacion_id=d.id,
         especialidad=decision.especialidad,
@@ -145,7 +158,7 @@ def procesar(d: Derivacion, c: Componentes) -> Resultado:
         especialidad_modelo=clasif.especialidad,
         p_urgente_modelo=clasif.p_urgente if clasif.probabilistica else None,
     )
-    return Resultado(propuesta, texto, alarmas, clasif, suficiente)
+    return Resultado(propuesta, texto, alarmas, clasif, suficiente, regla)
 
 
 def procesar_lote(derivaciones: list[Derivacion], c: Componentes) -> list[Resultado]:

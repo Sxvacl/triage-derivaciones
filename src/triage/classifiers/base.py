@@ -38,9 +38,10 @@ class RespuestaLLM(BaseModel):
     probabilidades_urgencia: ProbabilidadesUrgencia
 
 
-def prompt_sistema(config: Config) -> str:
-    """Prompt del clasificador con la guía de urgencia insertada tal cual."""
-    return config.prompt_plantilla.replace("{guia}", config.guia.strip())
+def prompt_sistema(config: Config, version: str | None = None) -> str:
+    """Prompt del clasificador (versión configurada u otra) con la guía de urgencia insertada tal cual."""
+    plantilla = config.prompts[version] if version else config.prompt_plantilla
+    return plantilla.replace("{guia}", config.guia.strip())
 
 
 def mensaje_usuario(texto: str) -> str:

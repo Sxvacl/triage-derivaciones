@@ -66,6 +66,7 @@ def casos_con_politica(
             respaldo=r.propuesta.respaldo,
             texto_suficiente=r.texto_suficiente,
             cfg=politica,
+            especialidad_regla=r.regla.especialidad,
         )
         casos.append(_caso(r, etiquetas[r.propuesta.derivacion_id], d))
     return casos

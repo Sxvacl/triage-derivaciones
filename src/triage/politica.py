@@ -7,6 +7,7 @@ from triage.modelos import (
     REVISION_HUMANA,
     Clasificacion,
     Decision,
+    Especialidad,
     ResultadoAlarmas,
     Urgencia,
     UrgenciaSalida,
@@ -26,10 +27,32 @@ def _motivo_p_urgente(p: float) -> str:
     return f"posible urgencia (p={p:.2f})"
 
 
+def especialidad_final(
+    c: Clasificacion, especialidad_regla: Especialidad | None, *, respaldo: bool, cfg: Politica
+) -> Especialidad:
+    """Ajuste opcional: si el LLM dice "Otra" y la regla encontró vocabulario de una especialidad, usarla.
+
+    Motivo (README §6): el LLM usa "Otra" como si fuera "ninguna" en controles y dolor musculoesquelético
+    crónico, mientras que la regla acierta la especialidad por vocabulario. Solo actúa sobre "Otra" y
+    nunca toca la urgencia.
+    """
+    if (
+        cfg.especialidad_por_regla_si_otra
+        and c.probabilistica
+        and not respaldo
+        and c.especialidad == "Otra"
+        and especialidad_regla not in (None, "Otra")
+    ):
+        assert especialidad_regla is not None
+        return especialidad_regla
+    return c.especialidad
+
+
 def _motivos(
     alarmas: ResultadoAlarmas,
     c: Clasificacion,
     sugerida: Urgencia,
+    especialidad: Especialidad,
     *,
     respaldo: bool,
     texto_suficiente: bool,
@@ -50,7 +73,7 @@ def _motivos(
         umbral = cfg.umbral_confianza_regular if sugerida == "Regular" else cfg.umbral_confianza
         if c.p_urgencia[sugerida] < umbral:
             motivos.append(MOTIVO_CONFIANZA)
-        if c.especialidad == "Otra" and c.conf_especialidad < cfg.umbral_confianza_otra:
+        if especialidad == "Otra" and c.conf_especialidad < cfg.umbral_confianza_otra:
             motivos.append(MOTIVO_OTRA)
     return motivos
 
@@ -62,10 +85,14 @@ def decidir(
     respaldo: bool,
     texto_suficiente: bool,
     cfg: Politica,
+    especialidad_regla: Especialidad | None = None,
 ) -> Decision:
     """Urgencia sugerida = la más alta entre alarmas y clasificador; ante cualquier motivo → revisión."""
     sugerida = mas_alta(c.urgencia, alarmas.nivel_max) if alarmas.nivel_max else c.urgencia
-    motivos = _motivos(alarmas, c, sugerida, respaldo=respaldo, texto_suficiente=texto_suficiente, cfg=cfg)
+    especialidad = especialidad_final(c, especialidad_regla, respaldo=respaldo, cfg=cfg)
+    motivos = _motivos(
+        alarmas, c, sugerida, especialidad, respaldo=respaldo, texto_suficiente=texto_suficiente, cfg=cfg
+    )
     if respaldo:
         confianza = cfg.confianza_respaldo
     elif c.probabilistica:
@@ -74,7 +101,7 @@ def decidir(
         confianza = cfg.confianza_regla
     urgencia: UrgenciaSalida = REVISION_HUMANA if motivos else sugerida
     return Decision(
-        especialidad=c.especialidad,
+        especialidad=especialidad,
         urgencia=urgencia,
         urgencia_sugerida=sugerida,
         confianza=round(confianza, 2),

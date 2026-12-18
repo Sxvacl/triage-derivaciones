@@ -53,6 +53,7 @@ class Politica(_Base):
     confianza_regla: float = Field(ge=0, le=1)
     confianza_respaldo: float = Field(ge=0, le=1)
     min_palabras: int = Field(ge=0)
+    especialidad_por_regla_si_otra: bool = False
 
 
 class ExplicacionCfg(_Base):
@@ -116,8 +117,13 @@ class Config(_Base):
     settings: Settings
     regla: ReglaCfg
     alarmas: AlarmasCfg
-    prompt_plantilla: str
+    prompts: dict[str, str]  # versión → plantilla (config/prompts/clasificador_<versión>.md)
     guia: str
+
+    @property
+    def prompt_plantilla(self) -> str:
+        """Plantilla de la versión configurada en settings.yaml."""
+        return self.prompts[self.settings.version_prompt]
 
 
 def _leer_yaml(ruta: Path) -> Any:
@@ -130,11 +136,18 @@ def cargar_config(dir_config: Path | None = None, ruta_guia: Path | None = None)
     dir_config = dir_config or RAIZ / "config"
     ruta_guia = ruta_guia or RAIZ / "data" / "guia_urgencia.md"
     try:
+        settings = Settings.model_validate(_leer_yaml(dir_config / "settings.yaml"))
+        prompts = {
+            p.stem.removeprefix("clasificador_"): p.read_text(encoding="utf-8")
+            for p in sorted((dir_config / "prompts").glob("clasificador_*.md"))
+        }
+        if settings.version_prompt not in prompts:
+            raise ConfigError(f"No existe config/prompts/clasificador_{settings.version_prompt}.md")
         return Config(
-            settings=Settings.model_validate(_leer_yaml(dir_config / "settings.yaml")),
+            settings=settings,
             regla=ReglaCfg.model_validate(_leer_yaml(dir_config / "regla_simple.yaml")),
             alarmas=AlarmasCfg.model_validate(_leer_yaml(dir_config / "alarmas.yaml")),
-            prompt_plantilla=(dir_config / "prompt_clasificador.md").read_text(encoding="utf-8"),
+            prompts=prompts,
             guia=ruta_guia.read_text(encoding="utf-8"),
         )
     except (OSError, ValidationError, re.error, yaml.YAMLError) as e:

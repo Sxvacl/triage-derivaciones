@@ -45,6 +45,9 @@ politica:
   confianza_regla: 0.50           # confianza informada cuando decide la regla (backend regla)
   confianza_respaldo: 0.30        # confianza informada cuando la IA no respondió
   min_palabras: 8                 # menos palabras útiles (sin datos enmascarados) → texto insuficiente
+  # Ajuste fino sin entrenar (README §6): si el LLM dice "Otra" y la regla simple encontró vocabulario de
+  # una especialidad, se usa esa especialidad. La urgencia no se toca.
+  especialidad_por_regla_si_otra: false
 
 explicacion:
   max_palabras: 30
