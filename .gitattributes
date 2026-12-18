@@ -1,0 +1,4 @@
+# Los archivos entregados se versionan byte a byte (CRLF incluido).
+data/** -text
+out/*.csv -text
+* text=auto eol=lf

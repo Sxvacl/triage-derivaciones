@@ -1,0 +1,24 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run python -m ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run python -m ruff format
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: uv run python -m mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: no-env
+        name: impedir commit de .env
+        entry: .env no se versiona
+        language: fail
+        files: ^\.env$
