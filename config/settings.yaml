@@ -1,0 +1,50 @@
+# Parámetros del componente. Nada de esto vive en el código.
+version_prompt: v1
+
+precios_fuente: "https://platform.claude.com/docs/en/about-claude/pricing (consultado 2026-12-18)"
+
+claude:
+  claude-opus:
+    modelo: claude-opus-5-5
+    esfuerzo: low          # Opus 5.5 no permite desactivar thinking; low minimiza tokens de razonamiento
+    max_tokens: 2048
+    timeout_s: 60
+    reintentos: 1
+    precio: {entrada_usd_mtok: 4.00, salida_usd_mtok: 20.00}
+  claude-haiku:
+    modelo: claude-haiku-5-5
+    esfuerzo: low
+    max_tokens: 2048
+    timeout_s: 60
+    reintentos: 1
+    precio: {entrada_usd_mtok: 0.10, salida_usd_mtok: 0.50}
+
+ollama:
+  modelo: qwen3:14b
+  url: http://localhost:11434
+  timeout_s: 180
+  num_ctx: 4096
+  semilla: 42
+  pensar: false
+
+politica:
+  umbral_p_urgente: 0.20          # P(Urgente) del modelo ≥ esto y propuesta no Urgente → revisión
+  umbral_confianza: 0.60          # confianza mínima en la urgencia propuesta
+  umbral_confianza_regular: 0.70  # más exigente cuando la propuesta es Regular (error grave posible)
+  umbral_confianza_otra: 0.50     # especialidad "Otra" con menos confianza → revisión
+  confianza_regla: 0.50           # confianza informada cuando decide la regla (backend regla)
+  confianza_respaldo: 0.30        # confianza informada cuando la IA no respondió
+  min_palabras: 8                 # menos palabras útiles (sin datos enmascarados) → texto insuficiente
+
+explicacion:
+  max_palabras: 30
+  max_palabras_cita: 8
+  max_citas: 2
+
+# Costo de cada tipo de resultado para el "costo ponderado de error" (justificación en README §5)
+costos_error:
+  urgente_a_regular: 10
+  urgente_a_preferente: 3
+  preferente_a_regular: 2
+  sobre_triage: 1
+  revision_humana: 0.5
