@@ -16,7 +16,7 @@ from triage.modelos import (
 
 MOTIVO_TEXTO = "texto vacío o insuficiente"
 MOTIVO_INYECCION = "texto con instrucciones al sistema"
-MOTIVO_ALARMA = "señal de alarma no confirmada por el modelo"
+MOTIVO_ALARMA = "señal de alarma no confirmada por el clasificador"
 MOTIVO_MODELO_ALARMA = "el modelo ve alarma pero no la marca urgente"
 MOTIVO_CONFIANZA = "baja confianza"
 MOTIVO_OTRA = "especialidad incierta"

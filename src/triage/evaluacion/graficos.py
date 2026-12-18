@@ -108,17 +108,18 @@ def barrido(
     ax.axvline(elegido, color=EJE, linestyle="--", linewidth=1)
     ax.annotate(
         f"elegido: {elegido:.2f}",
-        (elegido, 100),
-        xytext=(4, -10),
+        (elegido, 55),
+        xytext=(5, 0),
         textcoords="offset points",
         fontsize=9,
         color=TINTA_2,
+        va="center",
     )
     ax.set_ylim(0, 105)
     ax.set_xlabel("Umbral de P(Urgente) para enviar a revisión")
     ax.set_ylabel("%")
     ax.set_title(titulo, loc="left", fontsize=11, color=TINTA)
-    ax.legend(frameon=False, loc="lower right", fontsize=9)
+    ax.legend(frameon=False, loc="center right", fontsize=9)
     _guardar(fig, ruta)
 
 
@@ -137,7 +138,7 @@ def calibracion(por_backend: dict[str, list[TramoCalibracion]], ruta: Path) -> N
             ax.annotate(
                 f"n={t.n}",
                 (t.confianza_media, t.acierto),
-                xytext=(5, -11),
+                xytext=(8, 6),
                 textcoords="offset points",
                 fontsize=8,
                 color=TINTA_2,

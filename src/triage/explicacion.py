@@ -60,16 +60,18 @@ def _ubicar(texto: str, cita: str) -> int | None:
 
 def _candidatos(
     texto: str, alarmas: ResultadoAlarmas, regla: ResultadoRegla, clasif: Clasificacion
-) -> list[int]:
-    """Posiciones con contenido clínico, por relevancia: alarmas, evidencia del modelo, palabras clave.
+) -> list[tuple[int, bool]]:
+    """(posición, es_vocabulario_clinico) por relevancia: alarmas, evidencia del modelo, palabras clave.
 
-    Las palabras clave de urgencia Regular (p. ej. "control") se omiten: suelen caer en texto administrativo.
+    La evidencia del modelo puede caer en texto administrativo, por eso solo puede ser la PRIMERA cita;
+    las siguientes deben venir de una alarma o de una palabra clave. Las palabras clave de urgencia
+    Regular (p. ej. "control") se omiten: suelen caer en texto administrativo.
     """
-    posiciones = [s.inicio for s in sorted(alarmas.senales, key=lambda s: s.nivel != "Urgente")]
-    posiciones += [p for e in clasif.evidencia if (p := _ubicar(texto, e)) is not None]
+    posiciones = [(s.inicio, True) for s in sorted(alarmas.senales, key=lambda s: s.nivel != "Urgente")]
+    posiciones += [(p, False) for e in clasif.evidencia if (p := _ubicar(texto, e)) is not None]
     if regla.urgencia != "Regular":
-        posiciones += [c.inicio for c in regla.coincidencias_urgencia]
-    posiciones += [c.inicio for c in regla.coincidencias_especialidad]
+        posiciones += [(c.inicio, True) for c in regla.coincidencias_urgencia]
+    posiciones += [(c.inicio, True) for c in regla.coincidencias_especialidad]
     return posiciones
 
 
@@ -84,7 +86,9 @@ def citas(
 ) -> list[str]:
     """Fragmentos literales del texto, sin repetir zonas; hasta `max_citas`, al menos uno si hay texto."""
     elegidas: list[tuple[int, int]] = []
-    for pos in _candidatos(texto, alarmas, regla, clasif):
+    for pos, clinico in _candidatos(texto, alarmas, regla, clasif):
+        if elegidas and not clinico:
+            continue
         v = _ventana(texto, pos, cfg.max_palabras_cita)
         if v and all(v[1] <= a or v[0] >= b for a, b in elegidas):
             elegidas.append(v)

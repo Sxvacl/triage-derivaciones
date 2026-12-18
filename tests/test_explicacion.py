@@ -48,7 +48,7 @@ def test_explicacion_de_revision_incluye_el_motivo(
     p = procesar_lote([der_027], componentes_con(falso))[0].propuesta
     assert p.urgencia == "Revisión humana"
     assert "sugerida Urgente" in p.explicacion
-    assert "señal de alarma no confirmada" in p.explicacion
+    assert "señal de alarma no confirmada por el clasificador" in p.explicacion
     assert "«Deposiciones negras" in p.explicacion
 
 
