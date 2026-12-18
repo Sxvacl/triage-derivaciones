@@ -2,14 +2,14 @@
 
 ## Comparación de sistemas (40 etiquetadas)
 
-| Sistema | Urgentes perdidas (U→R) | Sensibilidad segura [IC95] | % a revisión | Acierto urgencia en decididos [IC95] | Macro-F1 especialidad | Costo de error / deriv. | US$ / deriv. |
+| Sistema | Urgentes perdidas (U→R) | Urgentes a salvo (Urgente o revisión) [IC95 %] | A revisión humana | Urgencia correcta en casos decididos [IC95 %] | Especialidad correcta · macro-F1 | Ambas correctas | Costo de error / deriv. |
 |---|---|---|---|---|---|---|---|
-| Regla simple (palabras clave) | **3** / 8 | 62 % [31–86] | 0 % | 60 % [45–74] | 0.91 | 1.20 | 0.00000 |
-| **Regla + alarmas + política (sin IA / respaldo)** | **0** / 8 | 100 % [68–100] | 8 % | 68 % [51–80] | 0.91 | 0.44 | 0.00000 |
-| Gemma 3 12B local solo | **0** / 8 | 88 % [53–98] | 0 % | 98 % [87–100] | 0.81 | 0.07 | 0.00000 |
-| **Gemma 3 12B local + política** | **0** / 8 | 100 % [68–100] | 2 % | 100 % [91–100] | 0.81 | 0.01 | 0.00000 |
-| Qwen3 14B local solo | **0** / 8 | 100 % [68–100] | 0 % | 88 % [74–95] | 0.74 | 0.25 | 0.00000 |
-| **Qwen3 14B local + política** | **0** / 8 | 100 % [68–100] | 8 % | 95 % [82–99] | 0.74 | 0.14 | 0.00000 |
+| Regla simple (palabras clave) | **3**/8 | 5/8 [31–86] | 0/40 (0.0 %) | 24/40 (60.0 %) [45–74] | 37/40 (92.5 %) · F1 0.91 | 22/40 (55.0 %) | 1.20 |
+| **Regla + alarmas + política (sin IA / respaldo)** | **0**/8 | 8/8 [68–100] | 3/40 (7.5 %) | 25/37 (67.6 %) [51–80] | 37/40 (92.5 %) · F1 0.91 | 23/40 (57.5 %) | 0.44 |
+| Gemma 3 12B local solo | **0**/8 | 7/8 [53–98] | 0/40 (0.0 %) | 39/40 (97.5 %) [87–100] | 31/40 (77.5 %) · F1 0.81 | 30/40 (75.0 %) | 0.07 |
+| **Gemma 3 12B local + política** | **0**/8 | 8/8 [68–100] | 1/40 (2.5 %) | 39/39 (100.0 %) [91–100] | 31/40 (77.5 %) · F1 0.81 | 30/40 (75.0 %) | 0.01 |
+| Qwen3 14B local solo | **0**/8 | 8/8 [68–100] | 0/40 (0.0 %) | 35/40 (87.5 %) [74–95] | 28/40 (70.0 %) · F1 0.74 | 23/40 (57.5 %) | 0.25 |
+| **Qwen3 14B local + política** | **0**/8 | 8/8 [68–100] | 3/40 (7.5 %) | 35/37 (94.6 %) [82–99] | 28/40 (70.0 %) · F1 0.74 | 23/40 (57.5 %) | 0.14 |
 
 ## ¿De dónde viene la seguridad? · Gemma 3 12B local
 
@@ -33,9 +33,9 @@
 | 0.50 | 0 | 2 % | 100 % | 0.5 |
 | sin umbral | 0 | 2 % | 100 % | 0.5 |
 
-Punto de menor costo con 0 urgentes perdidas (sobre las 40): P(Urgente) ≥ 0.10 y confianza mínima 0.00 → 2 % a revisión. Configurado en `settings.yaml`: umbral_p_urgente=0.20, umbral_confianza=0.60 (Regular: 0.70).
+Punto de menor costo con 0 urgentes perdidas (sobre las 40): P(Urgente) ≥ 0.10 y confianza mínima 0.00 → 1/40 (2.5 %) a revisión. Configurado en `settings.yaml`: umbral_p_urgente=0.20, umbral_confianza=0.60 (Regular: 0.70).
 
-**Validación cruzada (leave-one-out)**, eligiendo el umbral sin mirar el caso evaluado: 0 urgentes perdidas, 2 % a revisión, acierto en decididos 100 %. Umbrales más elegidos: p≥0.10/conf<0.00 ×40.
+**Validación cruzada (leave-one-out)**, eligiendo el umbral sin mirar el caso evaluado: 0 urgentes perdidas, 1/40 (2.5 %) a revisión, urgencia correcta en decididos 39/39 (100.0 %). Umbrales más elegidos: p≥0.10/conf<0.00 ×40.
 
 ## Errores por tipo · Gemma 3 12B local + política
 

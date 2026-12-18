@@ -31,7 +31,7 @@ class Corrida:
 def _correr(config: Config, backend: str, solo_cache: bool) -> Corrida | None:
     derivs = leer_derivaciones(RAIZ / "data" / "derivaciones.csv")
     adv = leer_adversarial(RAIZ / "eval" / "adversarial.csv")
-    auditoria = Auditoria(RAIZ / "audit" / f"eval_{backend}.jsonl")
+    auditoria = Auditoria(None if backend == "regla" else RAIZ / "audit" / f"eval_{backend}.jsonl")
     auditoria.reiniciar()
     comp = construir(config, crear_clasificador(config, backend, auditoria=auditoria, solo_cache=solo_cache))
     resultados = procesar_lote(derivs, comp)
@@ -81,7 +81,9 @@ def _tabla_principal(corridas: list[Corrida], etiquetas: dict[str, Etiqueta], co
             "ic_alto",
             "tasa_revision",
             "acierto_urgencia_decididos",
+            "acierto_especialidad",
             "macro_f1_especialidad",
+            "ambas_correctas",
             "costo_error_por_derivacion",
             "usd_por_derivacion",
         ),
@@ -95,14 +97,16 @@ def _tabla_principal(corridas: list[Corrida], etiquetas: dict[str, Etiqueta], co
                 round(r.ic_sensibilidad[1], 3),
                 round(r.tasa_revision, 3),
                 round(r.acc_urgencia_decididos, 3),
+                round(r.acc_especialidad, 3),
                 round(r.macro_f1_especialidad, 3),
+                round(r.ambas_correctas / r.n, 3),
                 round(r.costo_por_derivacion, 3),
                 usd.get(r.sistema, 0.0),
             )
             for r in resumenes
         ],
     )
-    return reporte.tabla_sistemas(resumenes, usd)
+    return reporte.tabla_sistemas(resumenes)
 
 
 def _bloque_principal(p: Corrida, etiquetas: dict[str, Etiqueta], config: Config) -> dict[str, str]:
@@ -180,11 +184,11 @@ def _bloque_principal(p: Corrida, etiquetas: dict[str, Etiqueta], config: Config
             reporte.tabla_barrido(puntos, elegido.umbral_confianza)
             + f"\n\nPunto de menor costo con 0 urgentes perdidas (sobre las 40): P(Urgente) ≥ "
             f"{elegido.umbral_p_urgente:.2f} y confianza mínima {elegido.umbral_confianza:.2f} → "
-            f"{reporte.pct(elegido.resumen.tasa_revision)} a revisión. "
+            f"{reporte.frac(elegido.resumen.revisiones, elegido.resumen.n)} a revisión. "
             f"Configurado en `settings.yaml`: {configurado}.\n\n"
             "**Validación cruzada (leave-one-out)**, eligiendo el umbral sin mirar el caso evaluado: "
-            f"{cv.urgentes_perdidas} urgentes perdidas, {reporte.pct(cv.tasa_revision)} a revisión, "
-            f"acierto en decididos {reporte.pct(cv.acc_urgencia_decididos)}. "
+            f"{cv.urgentes_perdidas} urgentes perdidas, {reporte.frac(cv.revisiones, cv.n)} a revisión, "
+            f"urgencia correcta en decididos {reporte.frac(cv.aciertos_urgencia_decididos, cv.decididos)}. "
             f"Umbrales más elegidos: {elegidos_txt}."
         ),
         "ERRORES": (

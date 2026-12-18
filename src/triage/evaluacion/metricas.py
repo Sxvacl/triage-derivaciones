@@ -43,6 +43,9 @@ class Resumen:
     acc_especialidad: float
     macro_f1_especialidad: float
     costo_ponderado: float
+    aciertos_urgencia_decididos: int = 0
+    aciertos_especialidad: int = 0
+    ambas_correctas: int = 0
 
     @property
     def costo_por_derivacion(self) -> float:
@@ -110,6 +113,10 @@ def resumir(sistema: str, casos: list[Caso], costos: CostosError, clases_esp: It
         acc_especialidad=sum(c.esp_pred == c.esp_real for c in casos) / len(casos) if casos else 0.0,
         macro_f1_especialidad=macro_f1([c.esp_real for c in casos], [c.esp_pred for c in casos], clases_esp),
         costo_ponderado=sum(costo_caso(c, costos) for c in casos),
+        aciertos_urgencia_decididos=aciertos,
+        aciertos_especialidad=sum(c.esp_pred == c.esp_real for c in casos),
+        # Acierto completo: especialidad y urgencia final iguales a la etiqueta (una revisión no es acierto).
+        ambas_correctas=sum(c.esp_pred == c.esp_real and c.urg_pred == c.urg_real for c in casos),
     )
 
 

@@ -24,6 +24,11 @@ def pct(x: float) -> str:
     return f"{100 * x:.0f} %"
 
 
+def frac(k: int, n: int) -> str:
+    """Conteo y porcentaje con un decimal: con n = 40 el conteo es más honesto que el porcentaje solo."""
+    return f"{k}/{n} ({100 * k / n:.1f} %)" if n else "–"
+
+
 def ic(par: tuple[float, float]) -> str:
     return f"[{100 * par[0]:.0f}–{100 * par[1]:.0f}]"
 
@@ -34,17 +39,18 @@ def tabla(encabezado: Sequence[str], filas: Sequence[Sequence[object]]) -> str:
     return "\n".join(lineas)
 
 
-def tabla_sistemas(resumenes: Sequence[Resumen], costo_usd: dict[str, float]) -> str:
+def tabla_sistemas(resumenes: Sequence[Resumen]) -> str:
+    """Tabla principal. Columnas en orden de prioridad (R3): seguridad, carga, acierto, costo de error."""
     filas = [
         (
             f"**{r.sistema}**" if "política" in r.sistema else r.sistema,
-            f"**{r.urgentes_perdidas}** / {r.urgentes}",
-            f"{pct(r.sensibilidad_segura)} {ic(r.ic_sensibilidad)}",
-            pct(r.tasa_revision),
-            f"{pct(r.acc_urgencia_decididos)} {ic(r.ic_acc_urgencia)}",
-            f"{r.macro_f1_especialidad:.2f}",
+            f"**{r.urgentes_perdidas}**/{r.urgentes}",
+            f"{round(r.sensibilidad_segura * r.urgentes)}/{r.urgentes} {ic(r.ic_sensibilidad)}",
+            frac(r.revisiones, r.n),
+            f"{frac(r.aciertos_urgencia_decididos, r.decididos)} {ic(r.ic_acc_urgencia)}",
+            f"{frac(r.aciertos_especialidad, r.n)} · F1 {r.macro_f1_especialidad:.2f}",
+            frac(r.ambas_correctas, r.n),
             f"{r.costo_por_derivacion:.2f}",
-            f"{costo_usd.get(r.sistema, 0.0):.5f}",
         )
         for r in resumenes
     ]
@@ -52,12 +58,12 @@ def tabla_sistemas(resumenes: Sequence[Resumen], costo_usd: dict[str, float]) ->
         (
             "Sistema",
             "Urgentes perdidas (U→R)",
-            "Sensibilidad segura [IC95]",
-            "% a revisión",
-            "Acierto urgencia en decididos [IC95]",
-            "Macro-F1 especialidad",
+            "Urgentes a salvo (Urgente o revisión) [IC95 %]",
+            "A revisión humana",
+            "Urgencia correcta en casos decididos [IC95 %]",
+            "Especialidad correcta · macro-F1",
+            "Ambas correctas",
             "Costo de error / deriv.",
-            "US$ / deriv.",
         ),
         filas,
     )
