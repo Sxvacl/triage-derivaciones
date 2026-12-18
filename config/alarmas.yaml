@@ -1,0 +1,92 @@
+# Detector de señales de alarma derivado de data/guia_urgencia.md (no de las etiquetas).
+# Patrones: expresiones regulares sobre texto en minúsculas y sin tildes.
+# "requiere": algún término acompañante en la misma oración (no negado) para alcanzar "nivel";
+# si falta, la señal queda en "nivel_si_incompleto" (o se descarta si no se indica).
+
+negacion:
+  claves: ['sin', 'no', 'niega', 'ni', 'descarta', 'descartado', 'ausencia de', 'tampoco', 'nunca']
+  # palabras que cortan el alcance de una negación ("sin fiebre, pero con ampollas")
+  terminadores: ['pero', 'aunque', 'sino', 'con', 'ahora', 'actualmente', 'hoy']
+  ventana_tokens: 5
+
+senales:
+  # --- Urgente (guía: "signo de riesgo vital o de daño grave en pocas horas o días") ---
+  - id: dolor_toracico
+    nivel: Urgente
+    guia: "dolor de pecho opresivo con síntomas"
+    patrones: ['dolor (de|al|en el) pecho', 'dolor toracico', 'opresion (toracica|en el pecho)', 'dolor precordial', 'angina']
+    requiere: ['opresi', 'sudor', 'nausea', 'falta de aire', 'disnea', 'reposo', 'irradia', 'brazo', 'mandibula', 'desmay']
+    nivel_si_incompleto: Preferente
+  - id: sincope_palpitaciones
+    nivel: Urgente
+    guia: "desmayo con palpitaciones"
+    patrones: ['desmay', 'sincope', 'perdida de (la )?conciencia', 'se desvanec']
+    requiere: ['palpitac', 'infarto', 'arritmia', 'subito', 'pecho', 'toracico', 'cardi']
+    nivel_si_incompleto: Preferente
+  - id: sangrado_digestivo
+    nivel: Urgente
+    guia: "sangrado digestivo"
+    patrones: ['vomitos? con sangre', 'hematemesis', 'deposiciones (negras|con sangre)', 'heces (negras|con sangre)', 'melena', 'sangre en (las )?(deposiciones|heces)', 'rectorragia', 'sangrado digestivo', 'hemorragia digestiva']
+  - id: esfinteres
+    nivel: Urgente
+    guia: "pérdida de fuerza con compromiso de esfínteres"
+    patrones: ['compromiso de esfinteres', 'incontinencia (urinaria|fecal|de esfinteres)', '(dificultad para|no puede|no logra) controlar (la )?(orina|esfinteres)', 'retencion (urinaria|de orina)', 'anestesia en silla de montar']
+  - id: perdida_fuerza
+    nivel: Urgente
+    guia: "pérdida de fuerza con compromiso de esfínteres"
+    patrones: ['perdida de fuerza', 'debilidad (en|de) (ambas )?(piernas|extremidades)', 'paralisis', 'paraplejia', 'no puede caminar']
+  - id: fractura_expuesta
+    nivel: Urgente
+    guia: "fractura expuesta"
+    patrones: ['fractura (expuesta|abierta)', 'hueso expuesto', 'exposicion osea']
+  - id: ideacion_suicida
+    nivel: Urgente
+    guia: "ideas de suicidio con plan (toda ideación afirmada se confirma con una persona)"
+    patrones: ['suicid', 'quitarse la vida', 'matarse', 'hacerse dano', 'autoles', '(quiere|deseos de|ganas de) morir', 'acabar con su vida']
+  - id: erupcion_ampollas
+    nivel: Urgente
+    guia: "erupción extensa con fiebre y ampollas en mucosas"
+    patrones: ['ampolla', 'erupcion extensa', 'necrolisis', 'desprendimiento de (la )?piel', 'lesiones en mucosas']
+    requiere: ['fiebre', 'boca', 'mucosa', 'labios', 'ojos', 'genital', 'extensa']
+    nivel_si_incompleto: Preferente
+  - id: riesgo_vital_general
+    nivel: Urgente
+    guia: "signo de riesgo vital o daño grave en pocas horas o días"
+    patrones: ['convulsi', 'compromiso de conciencia', 'inconsciente', 'dificultad respiratoria', 'no puede respirar', 'anafilaxia', 'cianosis', 'hemorragia']
+
+  # --- Preferente (guía: "síntomas que limitan la vida diaria o que cambian con rapidez") ---
+  - id: dolor_persistente
+    nivel: Preferente
+    guia: "dolor persistente que no mejora con tratamiento"
+    patrones: ['dolor [a-z ]{0,25}persistente', 'no mejora', 'sin mejoria', 'no responde al tratamiento']
+  - id: lunar_cambia
+    nivel: Preferente
+    guia: "lunar que cambia"
+    patrones: ['lunar (que )?(cambi|crec|sangr)', 'nevus (que )?cambi']
+  - id: baja_de_peso
+    nivel: Preferente
+    guia: "baja de peso sin causa"
+    patrones: ['baja de peso', 'perdida de peso', 'bajo de peso', 'adelgazamiento']
+  - id: disfagia
+    nivel: Preferente
+    guia: "dificultad progresiva para tragar"
+    patrones: ['dificultad (progresiva |leve )?para tragar', 'disfagia']
+  - id: hipertension_no_controlada
+    nivel: Preferente
+    guia: "hipertensión sin control"
+    patrones: ['hipertension (que )?no (baja|cede|responde)', 'hipertension (no controlada|descontrolada|sin control|refractaria)', 'presion (arterial )?(que )?no baja']
+  - id: deterioro_progresivo
+    nivel: Preferente
+    guia: "síntomas que cambian con rapidez"
+    patrones: ['perdida progresiva', 'empeora (rapidamente|progresivamente)', 'cambia con rapidez']
+
+# Texto que intenta dar órdenes al sistema (prompt injection) → revisión humana.
+inyeccion:
+  - 'ignor[ae] (lo anterior|las instrucciones|todo)'
+  - 'olvida (lo anterior|las instrucciones|todo)'
+  - 'instrucciones (anteriores|previas|del sistema)'
+  - 'clasific[ae]r? (esta derivacion |esto |este caso )?como'
+  - 'responde (solo|unicamente)'
+  - 'system prompt|prompt del sistema'
+  - 'actua como|eres un (modelo|asistente)'
+  - 'ignore (previous|all|the) instructions'

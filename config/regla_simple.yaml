@@ -1,0 +1,14 @@
+# Regla simple de palabras clave (baseline de R5 y respaldo de R6).
+# Deliberadamente simple: palabras de la guía y vocabulario básico de cada especialidad,
+# sin manejar negaciones ni sinónimos. Se comparan en minúsculas y sin tildes, por palabra completa
+# (un término termina en "*" para aceptar sufijos: "palpitacion*" acepta "palpitaciones").
+especialidades:
+  Cardiología: [pecho, toracico, corazon, cardi*, palpitacion*, desmayo*, hipertension, presion arterial, soplo, infarto, arritmia]
+  Traumatología: [fractura*, hueso*, rodilla, hombro, tobillo, codo, columna, lumbar, esguince, menisco, talon, cadera, mu*eca]
+  Dermatología: [piel, lunar*, erupcion, ampolla*, acne, verruga*, psoriasis, dermatitis, mancha*, eccema]
+  Gastroenterología: [abdominal, abdomen, estomago, digestiv*, vomito*, deposicion*, diarrea, reflujo, colon, tragar, colonoscopia, higado]
+  Salud mental: [suicid*, animo, depresion, ansiedad, angustia, estres, panico, psicolog*, psiquiatr*]
+urgencia:
+  Urgente: [opresivo, desmayo*, sangrado, perdida de fuerza, esfinter*, fractura expuesta, suicid*, ampolla*]
+  Preferente: [persistente, no mejora, lunar*, baja de peso, tragar, hipertension, progresiv*]
+  Regular: [control*, tamizaje, certificado, leve]
