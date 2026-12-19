@@ -174,8 +174,10 @@ for e in errores[:6]:
   0 urgentes perdidas incluso con el peor clasificador o con el servicio caído (ver `tests/test_seguridad.py`).
 - El **LLM aporta** lo que las reglas no ven (paráfrasis, errores de tipeo, abreviaturas). Corre local en una GPU de
   consumo: costo US$0 y ningún texto sale del equipo. Gemma 3 12B se eligió con evidencia frente a Qwen3 14B.
-- El punto débil es la **especialidad** ("Otra" para controles y dolor musculoesquelético crónico); el README §7
-  propone el cambio y mide su efecto.
+- La **especialidad** mejoró sin entrenar: un prompt v2 validado en 30 derivaciones nuevas (24/30 → 30/30). Lo que
+  parecía una mejora mayor (combinar LLM y regla) resultó sobreajuste y se descartó (README §6).
+- El error que se analiza en detalle es DER-046 (soplo nuevo Preferente → Regular), un efecto secundario del propio
+  prompt v2; el README §7 explica la causa y el cambio propuesto.
 - Con 40 casos etiquetados, los intervalos son anchos: el siguiente paso es acumular decisiones reales de la gestora
   para recalibrar umbrales.""",
     ),

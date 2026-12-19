@@ -49,7 +49,7 @@ Plazo de entrega: **22-dic-2026 23:59 (Chile)**. Trabajo esperado: 4–6 h.
   **Sin `fallbacks` server-side** a propósito: que conteste otro modelo contaminaría la comparación y el costo.
 - Claude no entrega logprobs: el modelo devuelve probabilidades por nivel de urgencia **autodeclaradas**; medir si son
   confiables es parte de la evaluación (calibración).
-- Mismo prompt para todos los LLM (`config/prompt_clasificador.md`, versionado). La guía se inserta tal cual desde
+- Mismo prompt para todos los LLM (`config/prompts/clasificador_<versión>.md`; vigente: v2). La guía se inserta tal cual desde
   `data/guia_urgencia.md`. El texto de la derivación va delimitado y el prompt dice que es dato, no instrucciones.
 - Precios en `config/settings.yaml` con fuente y fecha (https://platform.claude.com/docs/en/about-claude/pricing).
 
@@ -97,9 +97,10 @@ src/triage/
   pipeline.py · __main__.py   CLI: python -m triage run|eval
   evaluacion/            métricas, sistemas, barrido, calibración, consistencia, adversarial, reporte
 eval/adversarial.csv     set propio (no oficial): typos, abreviaturas, negaciones, vacío, solo PII, inyección
+eval/validacion_especialidad.csv  30 derivaciones nuevas para validar cambios de especialidad (versionado ANTES de evaluar)
 tests/                   test_pii (CA2), test_seguridad (CA1), test_explicacion (CA3), test_respaldo (CA4),
                          test_casos_borde, + unitarios por módulo
-config/                  settings.yaml, regla_simple.yaml, alarmas.yaml, prompt_clasificador.md
+config/                  settings.yaml, regla_simple.yaml, alarmas.yaml, prompts/clasificador_v1.md y v2.md
 notebooks/demo.ipynb · reports/ · out/salida.csv (+ salida_detallada.csv) · audit/ · cache/
 docs/DECISIONES.md · README.md · Makefile · pyproject.toml · .pre-commit-config.yaml · .env.example
 ```
