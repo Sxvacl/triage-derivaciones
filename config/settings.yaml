@@ -1,5 +1,5 @@
 # Parámetros del componente. Nada de esto vive en el código.
-version_prompt: v1
+version_prompt: v2   # v2 elegido con el set de validación nuevo (README §6); v1 se conserva para comparar
 
 precios_fuente: "https://platform.claude.com/docs/en/about-claude/pricing (consultado 2026-12-18)"
 
