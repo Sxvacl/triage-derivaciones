@@ -8,7 +8,14 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from triage.evaluacion.adversarial import ResultadoAdversarial
-from triage.evaluacion.analisis import Consistencia, Operacion, PuntoBarrido, RecallAlarmas, TramoCalibracion
+from triage.evaluacion.analisis import (
+    Consistencia,
+    Operacion,
+    PuntoBarrido,
+    RecallAlarmas,
+    TiempoEtapa,
+    TramoCalibracion,
+)
 from triage.evaluacion.metricas import Caso, Resumen
 
 NOMBRES = {
@@ -224,6 +231,28 @@ def tabla_operacion(por_backend: dict[str, Operacion], precios_fuente: str) -> s
         )
         + f"\n\nPrecios: {precios_fuente}. El modelo local cuesta US$0 en API (corre en una RTX 3080 Ti)."
     )
+
+
+def _ms(x: float) -> str:
+    return f"{x / 1000:.2f} s" if x >= 1000 else f"{x:.2f} ms"
+
+
+def tabla_tiempos(por_sistema: dict[str, tuple[list[TiempoEtapa], TiempoEtapa]], n: int) -> str:
+    """Desglose por etapa + rendimiento con un solo proceso (y una GPU para el LLM)."""
+    partes = []
+    for nombre, (etapas, total) in por_sistema.items():
+        filas = [(e.etapa, _ms(e.p50_ms), _ms(e.p95_ms), _ms(e.max_ms)) for e in etapas]
+        filas.append((f"**{total.etapa}**", f"**{_ms(total.p50_ms)}**", _ms(total.p95_ms), _ms(total.max_ms)))
+        por_hora = 3_600_000 / total.p50_ms if total.p50_ms else 0
+        lote_s = n * total.p50_ms / 1000
+        lote = f"{lote_s / 60:.1f} min" if lote_s >= 60 else f"{lote_s:.2f} s"
+        partes.append(
+            f"**{nombre}**\n\n"
+            + tabla(("Etapa", "p50", "p95", "máx."), filas)
+            + f"\n\nRendimiento secuencial: ~{por_hora:,.0f}".replace(",", ".")
+            + f" derivaciones por hora; las {n} en ~{lote}."
+        )
+    return "\n\n".join(partes)
 
 
 def escribir_csv(ruta: Path, encabezado: Sequence[str], filas: Sequence[Sequence[object]]) -> None:

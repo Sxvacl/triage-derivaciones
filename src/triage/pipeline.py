@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+import time
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Final
 
@@ -105,16 +106,34 @@ class Resultado:
     clasificacion: Clasificacion
     texto_suficiente: bool
     regla: ResultadoRegla
+    tiempos_ms: dict[str, float] = field(default_factory=dict)
+
+
+class _Cronometro:
+    """Mide cuánto tarda cada etapa del pipeline (tiempo de pared, en ms)."""
+
+    def __init__(self) -> None:
+        self.ms: dict[str, float] = {}
+        self._t = time.perf_counter()
+
+    def marcar(self, etapa: str) -> None:
+        ahora = time.perf_counter()
+        self.ms[etapa] = (ahora - self._t) * 1000
+        self._t = ahora
 
 
 def procesar(d: Derivacion, c: Componentes) -> Resultado:
     """Propuesta para una derivación. El texto original nunca sale de esta función."""
+    crono = _Cronometro()
     enm = enmascarar(d.texto)
     texto = enm.texto
     pol = c.config.settings.politica
     suficiente = contar_palabras_utiles(texto) >= pol.min_palabras
+    crono.marcar("enmascarado")
     alarmas = c.detector.detectar(texto)
+    crono.marcar("alarmas")
     regla = c.regla.clasificar(texto)
+    crono.marcar("regla")
     respaldo, error = False, ""
     if not suficiente:
         clasif = c.respaldo.clasificar(texto, d.id)
@@ -125,6 +144,7 @@ def procesar(d: Derivacion, c: Componentes) -> Resultado:
             log.warning("Respaldo en %s: %s", d.id, e)
             clasif = c.respaldo.clasificar(texto, d.id)
             respaldo, error = True, str(e)
+    crono.marcar("clasificador")
     decision = decidir(
         alarmas,
         clasif,
@@ -133,13 +153,15 @@ def procesar(d: Derivacion, c: Componentes) -> Resultado:
         cfg=pol,
         especialidad_regla=regla.especialidad,
     )
+    explicacion = explicar(
+        texto, decision, alarmas=alarmas, regla=regla, clasif=clasif, cfg=c.config.settings.explicacion
+    )
+    crono.marcar("politica_y_explicacion")
     propuesta = Propuesta(
         derivacion_id=d.id,
         especialidad=decision.especialidad,
         urgencia=decision.urgencia,
-        explicacion=explicar(
-            texto, decision, alarmas=alarmas, regla=regla, clasif=clasif, cfg=c.config.settings.explicacion
-        ),
+        explicacion=explicacion,
         confianza=decision.confianza,
         urgencia_sugerida=decision.urgencia_sugerida,
         motivos=decision.motivos,
@@ -158,7 +180,7 @@ def procesar(d: Derivacion, c: Componentes) -> Resultado:
         especialidad_modelo=clasif.especialidad,
         p_urgente_modelo=clasif.p_urgente if clasif.probabilistica else None,
     )
-    return Resultado(propuesta, texto, alarmas, clasif, suficiente, regla)
+    return Resultado(propuesta, texto, alarmas, clasif, suficiente, regla, crono.ms)
 
 
 def procesar_lote(derivaciones: list[Derivacion], c: Componentes) -> list[Resultado]:

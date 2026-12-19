@@ -324,6 +324,53 @@ def errores_por_tipo(casos: list[Caso]) -> dict[tuple[str, str], tuple[int, int]
     return out
 
 
+ETAPAS_DETERMINISTAS = (
+    ("enmascarado", "Enmascarado de datos personales"),
+    ("alarmas", "Detector de alarmas"),
+    ("regla", "Regla simple"),
+    ("politica_y_explicacion", "Política de seguridad + explicación"),
+)
+
+
+@dataclass(frozen=True, slots=True)
+class TiempoEtapa:
+    etapa: str
+    p50_ms: float
+    p95_ms: float
+    max_ms: float
+
+
+def _tiempo(etapa: str, valores: list[float]) -> TiempoEtapa:
+    return TiempoEtapa(etapa, percentil(valores, 50), percentil(valores, 95), max(valores, default=0.0))
+
+
+def tiempos(resultados: Sequence[Resultado], nombre_modelo: str) -> tuple[list[TiempoEtapa], TiempoEtapa]:
+    """Tiempo por etapa y total por derivación.
+
+    Las etapas deterministas se miden en esta corrida. La inferencia del LLM es la latencia medida cuando se
+    generó la respuesta (en una corrida desde caché, la llamada en sí no ocurre).
+    """
+    etapas = [
+        _tiempo(nombre, [r.tiempos_ms.get(clave, 0.0) for r in resultados])
+        for clave, nombre in ETAPAS_DETERMINISTAS
+    ]
+    con_modelo = [r for r in resultados if r.clasificacion.latencia_ms > 0]
+    if con_modelo:
+        etapas.insert(
+            3,
+            _tiempo(
+                f"Inferencia del LLM ({nombre_modelo})", [r.clasificacion.latencia_ms for r in con_modelo]
+            ),
+        )
+
+    def total(r: Resultado) -> float:
+        base = sum(r.tiempos_ms.get(clave, 0.0) for clave, _ in ETAPAS_DETERMINISTAS)
+        modelo = r.clasificacion.latencia_ms or r.tiempos_ms.get("clasificador", 0.0)
+        return base + modelo
+
+    return etapas, _tiempo("Total por derivación", [total(r) for r in resultados])
+
+
 @dataclass(frozen=True, slots=True)
 class Operacion:
     llamadas: int

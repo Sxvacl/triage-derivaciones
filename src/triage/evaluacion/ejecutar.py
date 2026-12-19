@@ -291,6 +291,15 @@ def evaluar(backends: list[str], solo_cache: bool) -> None:
         "OPERACION": reporte.tabla_operacion(
             {c.nombre: an.operacion(c.resultados) for c in llm}, config.settings.precios_fuente
         ),
+        "TIEMPOS": reporte.tabla_tiempos(
+            {
+                f"{c.nombre} + política" if c.backend != "regla" else "Regla + alarmas + política (sin IA)": (
+                    an.tiempos(c.resultados, c.nombre)
+                )
+                for c in ([principal] if principal.backend != "regla" else []) + [corridas[0]]
+            },
+            len(corridas[0].resultados),
+        ),
     }
     _escribir_reporte(bloques, principal.nombre)
     actualizados = reporte.actualizar_bloques(RAIZ / "README.md", bloques)
@@ -309,6 +318,7 @@ def _escribir_reporte(bloques: dict[str, str], principal: str) -> None:
         "ADVERSARIAL": "Set adversarial propio",
         "OPERACION": "Latencia y costo",
         "AJUSTE": "Ajuste fino sin entrenar: especialidad (40 etiquetadas vs validación nueva)",
+        "TIEMPOS": "Tiempos por etapa y rendimiento",
     }
     partes = ["# Resultados (generado por `make eval`, no editar a mano)\n"]
     partes += [f"## {titulos[k]}\n\n{v}\n" for k, v in bloques.items()]
