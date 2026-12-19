@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4254.8,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Solicita certificado de aptitud para actividad física, sin síntomas.",
+      "Paciente en control en el centro de salud familiar desde hace varios años.",
+      "Toma sus medicamentos habituales según indicación y asiste a sus controles."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.2,
+      "Regular": 0.8,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1095,
+  "tokens_salida": 156
+}

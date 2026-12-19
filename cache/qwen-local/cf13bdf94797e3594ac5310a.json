@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4336.8,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "Lunar que cambió de color y de bordes en los últimos meses",
+      "Cuenta con red de apoyo familiar y puede asistir a una cita en horario de tarde",
+      "Paciente en control en el centro de salud familiar desde hace varios años"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.8,
+      "Regular": 0.1,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1079,
+  "tokens_salida": 163
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 3995.8,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Seguimiento de pólipos de colon resecados hace tres años",
+      "corresponde colonoscopía de control",
+      "Sin síntomas digestivos"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.0,
+      "Regular": 1.0,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 948,
+  "tokens_salida": 140
+}

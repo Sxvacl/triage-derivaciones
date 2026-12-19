@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4236.4,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.3,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Hipertensión que no baja con dos fármacos",
+      "cifras de 170/100 en los últimos controles",
+      "Se adjuntan los exámenes de laboratorio recientes"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.7,
+      "Regular": 0.2,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1114,
+  "tokens_salida": 157
+}

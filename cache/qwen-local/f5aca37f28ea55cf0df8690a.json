@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4198.2,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "Desmayo súbito esta mañana con palpitaciones intensas",
+      "antecedente de infarto hace dos años",
+      "Se solicita evaluación por el especialista según los criterios de la red"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.0,
+      "Urgente": 0.9
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 1083,
+  "tokens_salida": 151
+}

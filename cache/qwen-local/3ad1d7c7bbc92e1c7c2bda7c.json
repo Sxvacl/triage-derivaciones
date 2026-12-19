@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4408.6,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Evaluación de rinitis alérgica estacional; derivar a inmunología.",
+      "Se entregaron indicaciones generales y se explicó el motivo de la derivación.",
+      "Toma sus medicamentos habituales según indicación y asiste a sus controles."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1080,
+  "tokens_salida": 167
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4178.3,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.85,
+    "especialidad": "Salud mental",
+    "evidencia": [
+      "Ánimo bajo y poco sueño desde hace tres meses",
+      "dificultad para trabajar",
+      "Se registran peso y talla en la ficha del centro"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.15,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1120,
+  "tokens_salida": 146
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 3918.2,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Control anual de asma bien controlada",
+      "sin crisis en el último año",
+      "solicita renovación de receta"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.9,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1011,
+  "tokens_salida": 132
+}

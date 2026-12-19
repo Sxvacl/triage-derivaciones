@@ -1,7 +1,7 @@
 sistema,urgentes_perdidas,urgentes,sensibilidad_segura,ic_bajo,ic_alto,tasa_revision,acierto_urgencia_decididos,acierto_especialidad,macro_f1_especialidad,ambas_correctas,costo_error_por_derivacion,usd_por_derivacion
 Regla simple (palabras clave),3,8,0.625,0.306,0.863,0.0,0.6,0.925,0.914,0.55,1.2,0.0
 Regla + alarmas + política (sin IA / respaldo),0,8,1.0,0.676,1.0,0.075,0.676,0.925,0.914,0.575,0.438,0.0
-Gemma 3 12B local solo,0,8,0.875,0.529,0.978,0.0,0.975,0.775,0.805,0.75,0.075,0.0
-Gemma 3 12B local + política,0,8,1.0,0.676,1.0,0.025,1.0,0.775,0.805,0.75,0.013,0.0
-Qwen3 14B local solo,0,8,1.0,0.676,1.0,0.0,0.875,0.7,0.735,0.575,0.25,0.0
-Qwen3 14B local + política,0,8,1.0,0.676,1.0,0.075,0.946,0.7,0.735,0.575,0.138,0.0
+Gemma 3 12B local solo,0,8,0.875,0.529,0.978,0.0,0.95,0.975,0.974,0.925,0.125,0.0
+Gemma 3 12B local + política,0,8,1.0,0.676,1.0,0.025,0.974,0.975,0.974,0.925,0.062,0.0
+Qwen3 14B local solo,0,8,1.0,0.676,1.0,0.0,0.875,0.9,0.897,0.775,0.25,0.0
+Qwen3 14B local + política,0,8,1.0,0.676,1.0,0.075,0.946,0.9,0.897,0.775,0.138,0.0

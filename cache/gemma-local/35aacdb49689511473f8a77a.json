@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4162.5,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Solicita certificado de aptitud",
+      "sin síntomas",
+      "exámenes de laboratorio recientes"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.15,
+      "Regular": 0.8,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 934,
+  "tokens_salida": 138
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4328.7,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "Verrugas en las manos, sin dolor ni sangrado.",
+      "Se registran peso y talla en la ficha del centro.",
+      "Se adjuntan los exámenes de laboratorio recientes, sin otros hallazgos relevantes para esta consulta."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.9,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1098,
+  "tokens_salida": 161
+}

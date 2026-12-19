@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4356.5,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Salud mental",
+    "evidencia": [
+      "dificultades de atención",
+      "evaluación por sospecha",
+      "déficit atencional"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.15,
+      "Regular": 0.8,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 892,
+  "tokens_salida": 146
+}

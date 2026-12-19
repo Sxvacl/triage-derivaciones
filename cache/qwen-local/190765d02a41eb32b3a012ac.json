@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3963.5,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Sangre en la orina sin dolor desde hace dos semanas",
+      "derivar a urología"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.9,
+      "Regular": 0.05,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1026,
+  "tokens_salida": 132
+}

@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3962.7,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Control de prótesis de cadera al año de la cirugía",
+      "camina sin dolor y sin cojera"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.95,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 955,
+  "tokens_salida": 134
+}

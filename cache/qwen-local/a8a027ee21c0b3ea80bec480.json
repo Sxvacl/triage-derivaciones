@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4257.8,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Hipertensión que no baja con dos fármacos",
+      "cifras de 170/100 en los últimos controles",
+      "Se registran peso y talla en la ficha del centro"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.7,
+      "Regular": 0.2,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1090,
+  "tokens_salida": 154
+}

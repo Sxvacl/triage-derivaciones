@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4168.3,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Escoliosis leve",
+      "seguimiento anual",
+      "sin progresión de la curva"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.95,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 818,
+  "tokens_salida": 137
+}

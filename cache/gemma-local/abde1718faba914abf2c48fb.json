@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4219.7,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "dificultad progresiva para tragar",
+      "bocio multinodular grande",
+      "derivar a cirugía de cabeza y cuello"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 827,
+  "tokens_salida": 149
+}

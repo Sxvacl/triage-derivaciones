@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3787.9,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "crushing chest pain",
+      "heavy sweating since 30 minutes"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.05,
+      "Regular": 0.0,
+      "Urgente": 0.95
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 1007,
+  "tokens_salida": 121
+}

@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 4098.2,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Dolor de rodilla izquierda con bloqueo al caminar desde hace un mes tras una torsión",
+      "la resonancia sugiere lesión de menisco"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.9,
+      "Regular": 0.05,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1067,
+  "tokens_salida": 144
+}

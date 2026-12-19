@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4038.8,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Caída de cabello en placas redondas en el cuero cabelludo",
+      "sin otros síntomas",
+      "Paciente en control en el centro de salud familiar"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.9,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 956,
+  "tokens_salida": 142
+}

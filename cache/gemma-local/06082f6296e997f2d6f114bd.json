@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4276.2,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "Dolor de pexo opresibo",
+      "sudoracion",
+      "falta de aire"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.05,
+      "Urgente": 0.85
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 882,
+  "tokens_salida": 144
+}

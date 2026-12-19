@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3868.1,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "dificultades de atención en el colegio",
+      "sospecha de déficit atencional"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.0,
+      "Regular": 1.0,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1032,
+  "tokens_salida": 126
+}

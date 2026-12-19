@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4543.3,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "Hipertensión que no baja con dos fármacos",
+      "cifras de 170/100 en los últimos controles",
+      "exámenes de laboratorio recientes"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 960,
+  "tokens_salida": 159
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4099.4,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Salud mental",
+    "evidencia": [
+      "Estrés laboral leve; consulta por técnicas de manejo",
+      "sin ideas de hacerse daño",
+      "Se conversó con la persona y acepta la derivación"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1090,
+  "tokens_salida": 145
+}

@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3921.7,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Control de hepatitis C tratada hace dos años",
+      "carga viral indetectable y pruebas hepáticas normales"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.95,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1028,
+  "tokens_salida": 134
+}

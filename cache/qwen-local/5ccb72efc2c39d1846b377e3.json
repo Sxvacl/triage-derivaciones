@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4148.9,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "Evaluación cardiovascular previa a cirugía programada de vesícula",
+      "sin síntomas cardíacos",
+      "Se adjuntan los exámenes recientes"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1030,
+  "tokens_salida": 146
+}

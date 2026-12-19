@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4372.7,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "palpitaciones frecuentes desde hace tres semanas",
+      "electrocardiograma con extrasístoles",
+      "asiste a sus controles"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 953,
+  "tokens_salida": 148
+}

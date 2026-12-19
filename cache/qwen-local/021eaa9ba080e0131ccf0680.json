@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4307.8,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.85,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas.",
+      "Derivación desde atención primaria.",
+      "Se entregaron indicaciones generales y se explicó el motivo de la derivación."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1083,
+  "tokens_salida": 159
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4061.0,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Escoliosis leve en adolescente",
+      "control de seguimiento anual sin progresión de la curva",
+      "Paciente en control en el centro de salud familiar"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.0,
+      "Regular": 1.0,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 949,
+  "tokens_salida": 140
+}

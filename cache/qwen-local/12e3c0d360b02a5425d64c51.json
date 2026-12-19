@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3887.0,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "Fibrilación auricular conocida en tratamiento anticoagulante",
+      "control anual estable"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 950,
+  "tokens_salida": 128
+}

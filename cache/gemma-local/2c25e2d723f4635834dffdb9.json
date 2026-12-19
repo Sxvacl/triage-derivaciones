@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4218.5,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "Erupción extensa",
+      "fiebre alta",
+      "ampollas en la boca"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.01,
+      "Urgente": 0.95
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 943,
+  "tokens_salida": 141
+}

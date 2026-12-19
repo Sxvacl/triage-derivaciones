@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4088.7,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Vómitos con sangre y dolor abdominal intenso desde anoche.",
+      "Derivación desde atención primaria.",
+      "Se registran peso y talla en la ficha del centro."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.0,
+      "Urgente": 0.9
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 1060,
+  "tokens_salida": 147
+}

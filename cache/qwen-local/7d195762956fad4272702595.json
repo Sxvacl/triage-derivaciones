@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4107.1,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Rotura de ligamento cruzado anterior en resonancia",
+      "lesión deportiva hace dos meses",
+      "la rodilla se le va al bajar escaleras"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.95,
+      "Regular": 0.0,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1037,
+  "tokens_salida": 144
+}

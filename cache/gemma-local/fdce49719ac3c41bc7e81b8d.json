@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4407.5,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Esguince de tobillo hace dos semanas",
+      "camina con apoyo y mejora",
+      "puede asistir a una cita en horario de tarde"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 948,
+  "tokens_salida": 151
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4370.0,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Diarrea crónica de tres meses",
+      "baja de peso de 5 kg",
+      "sin causa aparente"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 892,
+  "tokens_salida": 149
+}

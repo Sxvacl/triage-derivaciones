@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4166.7,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "Mancha en la mejilla",
+      "creció en dos meses",
+      "sangra al roce"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.7,
+      "Regular": 0.2,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 815,
+  "tokens_salida": 140
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4277.0,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Control de hepatitis C tratada",
+      "carga viral indetectable",
+      "pruebas hepáticas normales"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 891,
+  "tokens_salida": 145
+}

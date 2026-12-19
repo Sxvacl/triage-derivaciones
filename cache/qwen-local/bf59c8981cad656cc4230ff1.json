@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3870.9,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "Uña del pie engrosada y amarilla desde hace un año",
+      "compatible con hongos"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.9,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1027,
+  "tokens_salida": 128
+}

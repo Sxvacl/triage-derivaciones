@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4346.4,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Dolor lumbar con irradiación a la pierna",
+      "hace seis semanas",
+      "sin pérdida de fuerza"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 924,
+  "tokens_salida": 147
+}

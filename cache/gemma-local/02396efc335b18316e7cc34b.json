@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4125.8,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "asma estable",
+      "sin crisis en el último año",
+      "derivar a broncopulmonar"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.05,
+      "Regular": 0.9,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 825,
+  "tokens_salida": 141
+}

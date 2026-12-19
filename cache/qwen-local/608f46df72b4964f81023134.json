@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4169.0,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Dificultad progresiva para tragar por bocio multinodular grande",
+      "derivar a cirugía de cabeza y cuello",
+      "Paciente en control en el centro de salud familiar"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.8,
+      "Regular": 0.1,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 958,
+  "tokens_salida": 150
+}

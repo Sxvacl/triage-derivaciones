@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4159.9,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Salud mental",
+    "evidencia": [
+      "Ánimo bajo",
+      "poco sueño",
+      "dificultad para trabajar"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 959,
+  "tokens_salida": 140
+}

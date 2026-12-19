@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3908.4,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "Se desmayó en el trabajo esta mañana",
+      "al despertar notaba el corazón muy acelerado e irregular"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.0,
+      "Urgente": 0.9
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 1011,
+  "tokens_salida": 131
+}

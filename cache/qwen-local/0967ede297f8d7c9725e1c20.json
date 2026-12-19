@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3929.4,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Deposiciones negras y mareos desde hace tres días",
+      "examen reciente con hemoglobina baja"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.15,
+      "Regular": 0.0,
+      "Urgente": 0.85
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 1070,
+  "tokens_salida": 131
+}

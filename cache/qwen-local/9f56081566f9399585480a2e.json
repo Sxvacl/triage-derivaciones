@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 4007.0,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "Control cardiovascular de rutina.",
+      "Niega dolor torácico, niega desmayos y no ha tenido palpitaciones en el último año."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.9,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1017,
+  "tokens_salida": 136
+}

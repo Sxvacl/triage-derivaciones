@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 3903.9,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Salud mental",
+    "evidencia": [
+      "Control de depresión estable con tratamiento",
+      "sin cambios recientes",
+      "asiste a sus controles"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.95,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1059,
+  "tokens_salida": 132
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4165.5,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "dolor cervical leve",
+      "por postura en el trabajo",
+      "sin adormecimiento de brazos"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 893,
+  "tokens_salida": 142
+}

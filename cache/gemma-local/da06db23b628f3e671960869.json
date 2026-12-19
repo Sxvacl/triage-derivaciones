@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 3872.0,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Disminución de la visión de cerca",
+      "adulto de 50 años",
+      "control oftalmológico"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.15,
+      "Regular": 0.8,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 821,
+  "tokens_salida": 109
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4218.3,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "psoriasis extensa",
+      "no responde al tratamiento tópico",
+      "afecta las manos y el trabajo"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 917,
+  "tokens_salida": 144
+}

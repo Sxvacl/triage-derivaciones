@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4084.8,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Lumbago intenso desde ayer",
+      "ahora no siente bien las piernas",
+      "se orinó sin darse cuenta en la noche"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.15,
+      "Regular": 0.0,
+      "Urgente": 0.85
+    },
+    "senal_de_alarma_afirmada": true,
+    "urgencia": "Urgente"
+  },
+  "tokens_entrada": 1017,
+  "tokens_salida": 141
+}

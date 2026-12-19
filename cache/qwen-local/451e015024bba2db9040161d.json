@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 3885.5,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Control de enfermedad celíaca con dieta sin gluten",
+      "asintomática",
+      "Cuenta con red de apoyo familiar"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.0,
+      "Regular": 1.0,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 942,
+  "tokens_salida": 133
+}

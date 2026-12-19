@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4232.8,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Cefalea tensional crónica",
+      "buena respuesta a analgésicos",
+      "en control en el centro de salud familiar"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.05,
+      "Regular": 0.95,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 826,
+  "tokens_salida": 145
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4120.7,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Dolor de talón al caminar desde hace meses",
+      "evaluar plantillas",
+      "Se solicita evaluación por el especialista según los criterios de la red"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1104,
+  "tokens_salida": 143
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4302.5,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Salud mental",
+    "evidencia": [
+      "Control de depresión estable",
+      "sin cambios recientes",
+      "exámenes de laboratorio recientes"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.09,
+      "Regular": 0.9,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 930,
+  "tokens_salida": 140
+}

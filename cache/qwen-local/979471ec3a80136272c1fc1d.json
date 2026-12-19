@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 3913.0,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Consumo problemático de alcohol que afecta su trabajo",
+      "quiere iniciar tratamiento",
+      "sin ideas de hacerse daño"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.15,
+      "Regular": 0.8,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 949,
+  "tokens_salida": 133
+}

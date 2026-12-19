@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 4088.5,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.8,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Insomnio de seis meses sin respuesta a medidas de higiene del sueño ni a tratamiento indicado.",
+      "Se conversó con la persona y acepta la derivación."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.7,
+      "Regular": 0.2,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1030,
+  "tokens_salida": 142
+}

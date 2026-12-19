@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 4014.1,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Acidez y ardor frecuentes que no mejoran tras ocho semanas de omeprazol",
+      "Toma sus medicamentos habituales según indicación"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.8,
+      "Regular": 0.1,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 950,
+  "tokens_salida": 142
+}

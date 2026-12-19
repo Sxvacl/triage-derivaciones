@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3955.0,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Disminución de la visión de cerca en adulto de 50 años",
+      "control oftalmológico"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.95,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1028,
+  "tokens_salida": 131
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4353.0,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "Control anual de paciente con hipertensión",
+      "bien controlada",
+      "sin dolor torácico ni palpitaciones"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 958,
+  "tokens_salida": 145
+}

@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 4006.0,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Dermatología",
+    "evidencia": [
+      "Caída de cabello en placas redondas en el cuero cabelludo desde hace tres meses",
+      "Paciente en control en el centro de salud familiar"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.9,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1034,
+  "tokens_salida": 140
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 11417.2,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Dolor de cadera derecha al caminar desde hace cuatro meses",
+      "radiografía con artrosis moderada",
+      "sin respuesta a analgésicos"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.8,
+      "Regular": 0.1,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 958,
+  "tokens_salida": 140
+}

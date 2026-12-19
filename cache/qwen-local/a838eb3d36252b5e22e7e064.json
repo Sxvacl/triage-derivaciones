@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 4214.4,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Dificultad progresiva para tragar alimentos sólidos desde hace seis semanas.",
+      "Se adjuntan los exámenes de laboratorio recientes, sin otros hallazgos relevantes para esta consulta."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.8,
+      "Regular": 0.1,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1077,
+  "tokens_salida": 153
+}

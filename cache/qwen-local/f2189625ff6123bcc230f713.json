@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4540.4,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.85,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas.",
+      "Se adjuntan los exámenes de laboratorio recientes, sin otros hallazgos relevantes para esta consulta.",
+      "Paciente en control en el centro de salud familiar desde hace varios años."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.85,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1112,
+  "tokens_salida": 175
+}

@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4385.7,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Molestia leve de codo",
+      "mejora con reposo",
+      "puede asistir a una cita en horario de tarde"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.95,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 934,
+  "tokens_salida": 149
+}

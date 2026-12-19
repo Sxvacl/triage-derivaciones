@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4269.5,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Control de prótesis de cadera",
+      "camina sin dolor",
+      "Se conversó con la persona"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.04,
+      "Regular": 0.95,
+      "Urgente": 0.01
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 825,
+  "tokens_salida": 143
+}

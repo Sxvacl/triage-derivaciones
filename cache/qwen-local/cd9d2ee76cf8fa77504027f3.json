@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4180.9,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Gastroenterología",
+    "evidencia": [
+      "Control de colon irritable estable, sin sangrado.",
+      "Se solicita evaluación por el especialista según los criterios de la red.",
+      "Vive con su familia y trabaja en jornada completa."
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.1,
+      "Regular": 0.9,
+      "Urgente": 0.0
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1067,
+  "tokens_salida": 149
+}

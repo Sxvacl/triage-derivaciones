@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 8646.1,
+  "modelo": "gemma3:12b",
+  "respuesta": {
+    "confianza_especialidad": 0.95,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "dolor de cadera derecha al caminar",
+      "artrosis moderada",
+      "sin respuesta a analgésicos"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.2,
+      "Urgente": 0.05
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 828,
+  "tokens_salida": 147
+}

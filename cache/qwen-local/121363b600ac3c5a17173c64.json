@@ -1,0 +1,22 @@
+{
+  "latencia_ms": 4303.0,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.85,
+    "especialidad": "Traumatología",
+    "evidencia": [
+      "Dolor de hombro persistente que limita el trabajo",
+      "sin mejoría tras ocho semanas de kinesiología",
+      "Se solicita evaluación por el especialista según los criterios de la red"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.75,
+      "Regular": 0.15,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1119,
+  "tokens_salida": 156
+}

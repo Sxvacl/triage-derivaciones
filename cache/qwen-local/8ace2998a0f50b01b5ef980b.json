@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3892.3,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.6,
+    "especialidad": "Otra",
+    "evidencia": [
+      "Paciente refiere molestias varias desde hace un tiempo",
+      "se solicita evaluación por especialista para orientación"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.2,
+      "Regular": 0.7,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Regular"
+  },
+  "tokens_entrada": 1010,
+  "tokens_salida": 128
+}

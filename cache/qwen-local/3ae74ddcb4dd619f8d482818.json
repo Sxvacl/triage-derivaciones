@@ -1,0 +1,21 @@
+{
+  "latencia_ms": 3940.9,
+  "modelo": "qwen3:14b",
+  "respuesta": {
+    "confianza_especialidad": 0.9,
+    "especialidad": "Cardiología",
+    "evidencia": [
+      "Control por palpitaciones frecuentes desde hace tres semanas",
+      "electrocardiograma con extrasístoles"
+    ],
+    "probabilidades_urgencia": {
+      "Preferente": 0.8,
+      "Regular": 0.1,
+      "Urgente": 0.1
+    },
+    "senal_de_alarma_afirmada": false,
+    "urgencia": "Preferente"
+  },
+  "tokens_entrada": 1104,
+  "tokens_salida": 130
+}
