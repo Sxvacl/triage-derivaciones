@@ -10,6 +10,7 @@ from pathlib import Path
 from triage.evaluacion.adversarial import ResultadoAdversarial
 from triage.evaluacion.analisis import (
     Consistencia,
+    FilaErrores,
     Operacion,
     PuntoBarrido,
     RecallAlarmas,
@@ -140,9 +141,12 @@ def tabla_alarmas(recalls: Sequence[RecallAlarmas]) -> str:
     )
 
 
-def tabla_errores_por_tipo(por_tipo: dict[tuple[str, str], tuple[int, int]]) -> str:
-    filas = [(esp, urg, f"{e}/{t}") for (esp, urg), (e, t) in sorted(por_tipo.items()) if t]
-    return tabla(("Especialidad (etiqueta)", "Urgencia (etiqueta)", "Errores / casos"), filas)
+def tabla_errores_por_tipo(sistemas: Sequence[str], filas: Sequence[FilaErrores]) -> str:
+    """Errores de cada sistema por tipo de derivación (especialidad y urgencia de la etiqueta)."""
+    return tabla(
+        ("Tipo de derivación (etiqueta)", "Casos", *sistemas),
+        [(f"{f.dimension}: {f.valor}", f.casos, *f.errores) for f in filas],
+    )
 
 
 def tabla_errores(casos: Sequence[Caso], explicaciones: dict[str, str]) -> str:

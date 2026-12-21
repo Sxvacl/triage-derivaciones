@@ -38,4 +38,4 @@ jobs:
       - name: Las métricas del README se reproducen desde la caché
         run: |
           uv run python -m triage eval --solo-cache
-          git diff --exit-code -- reports/tabla_sistemas.csv reports/barrido.csv reports/errores.csv
+          git diff --exit-code -- reports/*.csv

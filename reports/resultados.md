@@ -37,32 +37,26 @@ Punto de menor costo con 0 urgentes perdidas (sobre las 40): P(Urgente) ≥ 0.10
 
 **Validación cruzada (leave-one-out)**, eligiendo el umbral sin mirar el caso evaluado: 0 urgentes perdidas, 1/40 (2.5 %) a revisión, urgencia correcta en decididos 38/39 (97.4 %). Umbrales más elegidos: p≥0.10/conf<0.00 ×40.
 
-## Errores por tipo · Gemma 3 12B local + política
-
-| Especialidad (etiqueta) | Urgencia (etiqueta) | Errores / casos |
-|---|---|---|
-| Cardiología | Preferente | 1/3 |
-| Cardiología | Regular | 1/3 |
-| Cardiología | Urgente | 0/2 |
-| Dermatología | Preferente | 0/2 |
-| Dermatología | Regular | 0/3 |
-| Dermatología | Urgente | 0/1 |
-| Gastroenterología | Preferente | 0/2 |
-| Gastroenterología | Regular | 0/3 |
-| Gastroenterología | Urgente | 0/2 |
-| Otra | Preferente | 0/2 |
-| Otra | Regular | 0/3 |
-| Salud mental | Preferente | 0/2 |
-| Salud mental | Regular | 0/2 |
-| Salud mental | Urgente | 0/1 |
-| Traumatología | Preferente | 0/3 |
-| Traumatología | Regular | 0/4 |
-| Traumatología | Urgente | 0/2 |
+## Errores del sistema principal · Gemma 3 12B local + política
 
 | Derivación | Etiqueta | Propuesta | Explicación del sistema |
 |---|---|---|---|
 | DER-046 | Preferente / Cardiología | Regular / Cardiología | Regular/Cardiología: menciona «Soplo cardíaco nuevo en el control, sin síntomas». |
 | DER-106 | Regular / Cardiología | Regular / Otra | Regular/Otra: menciona «Solicita certificado de aptitud para actividad física». |
+
+## Errores por tipo de derivación (40 etiquetadas)
+
+| Tipo de derivación (etiqueta) | Casos | Regla simple | Regla + alarmas + política | Gemma 3 12B local + política | Qwen3 14B local + política |
+|---|---|---|---|---|---|
+| Especialidad: Cardiología | 8 | 4 | 4 | 2 | 5 |
+| Especialidad: Traumatología | 9 | 2 | 2 | 0 | 1 |
+| Especialidad: Dermatología | 6 | 3 | 2 | 0 | 0 |
+| Especialidad: Gastroenterología | 7 | 5 | 3 | 0 | 0 |
+| Especialidad: Salud mental | 5 | 3 | 3 | 0 | 0 |
+| Especialidad: Otra | 5 | 1 | 1 | 0 | 0 |
+| Urgencia: Urgente | 8 | 3 | 1 | 0 | 0 |
+| Urgencia: Preferente | 14 | 10 | 9 | 1 | 3 |
+| Urgencia: Regular | 18 | 5 | 5 | 1 | 3 |
 
 ## Ajuste fino sin entrenar: especialidad (40 etiquetadas vs validación nueva)
 
@@ -176,11 +170,11 @@ Precios: https://platform.claude.com/docs/en/about-claude/pricing (consultado 20
 
 | Etapa | p50 | p95 | máx. |
 |---|---|---|---|
-| Enmascarado de datos personales | 0.12 ms | 0.21 ms | 0.28 ms |
-| Detector de alarmas | 0.45 ms | 0.66 ms | 0.89 ms |
-| Regla simple | 0.45 ms | 0.60 ms | 0.88 ms |
+| Enmascarado de datos personales | 0.12 ms | 0.18 ms | 0.24 ms |
+| Detector de alarmas | 0.44 ms | 0.58 ms | 0.94 ms |
+| Regla simple | 0.44 ms | 0.58 ms | 0.77 ms |
 | Inferencia del LLM (Gemma 3 12B local) | 4.30 s | 4.44 s | 11.93 s |
-| Política de seguridad + explicación | 0.08 ms | 0.20 ms | 0.23 ms |
+| Política de seguridad + explicación | 0.08 ms | 0.17 ms | 0.28 ms |
 | **Total por derivación** | **4.30 s** | 4.44 s | 11.93 s |
 
 Rendimiento secuencial: ~836 derivaciones por hora; las 120 en ~8.6 min.
@@ -189,13 +183,13 @@ Rendimiento secuencial: ~836 derivaciones por hora; las 120 en ~8.6 min.
 
 | Etapa | p50 | p95 | máx. |
 |---|---|---|---|
-| Enmascarado de datos personales | 0.12 ms | 0.17 ms | 0.22 ms |
-| Detector de alarmas | 0.42 ms | 0.59 ms | 0.79 ms |
-| Regla simple | 0.42 ms | 0.59 ms | 0.77 ms |
-| Política de seguridad + explicación | 0.05 ms | 0.10 ms | 0.14 ms |
-| **Total por derivación** | **1.46 ms** | 1.93 ms | 2.22 ms |
+| Enmascarado de datos personales | 0.12 ms | 0.16 ms | 0.20 ms |
+| Detector de alarmas | 0.42 ms | 0.60 ms | 0.77 ms |
+| Regla simple | 0.42 ms | 0.58 ms | 0.95 ms |
+| Política de seguridad + explicación | 0.05 ms | 0.10 ms | 0.24 ms |
+| **Total por derivación** | **1.45 ms** | 1.92 ms | 2.79 ms |
 
-Rendimiento secuencial: ~2.466.936 derivaciones por hora; las 120 en ~0.18 s.
+Rendimiento secuencial: ~2.486.961 derivaciones por hora; las 120 en ~0.17 s.
 
 ![Matriz de urgencia](matriz_urgencia.png)
 

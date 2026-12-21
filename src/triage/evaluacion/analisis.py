@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from triage.config import CostosError, Politica
 from triage.evaluacion.metricas import Caso, Resumen, percentil, resumir
-from triage.modelos import ESPECIALIDADES, Decision, Etiqueta, ResultadoAlarmas
+from triage.modelos import ESPECIALIDADES, URGENCIAS, Decision, Etiqueta, ResultadoAlarmas
 from triage.pipeline import Resultado
 from triage.politica import decidir
 from triage.texto import normalizar
@@ -314,14 +314,36 @@ def errores(casos: list[Caso]) -> list[Caso]:
     return [c for c in casos if (not c.revision and c.urg_pred != c.urg_real) or c.esp_pred != c.esp_real]
 
 
-def errores_por_tipo(casos: list[Caso]) -> dict[tuple[str, str], tuple[int, int]]:
-    """(especialidad real, urgencia real) → (errores, total)."""
-    out: dict[tuple[str, str], tuple[int, int]] = {}
-    malos = {c.id for c in errores(casos)}
-    for c in casos:
-        e, t = out.get((c.esp_real, c.urg_real), (0, 0))
-        out[(c.esp_real, c.urg_real)] = (e + (c.id in malos), t + 1)
-    return out
+@dataclass(frozen=True, slots=True)
+class FilaErrores:
+    dimension: str
+    valor: str
+    casos: int
+    errores: tuple[int, ...]  # uno por sistema, en el orden recibido
+
+
+def _esp_real(c: Caso) -> str:
+    return c.esp_real
+
+
+def _urg_real(c: Caso) -> str:
+    return c.urg_real
+
+
+def errores_por_tipo(por_sistema: dict[str, list[Caso]]) -> list[FilaErrores]:
+    """Errores de cada sistema agrupados por la especialidad y por la urgencia de la etiqueta."""
+    filas = []
+    for dimension, clave, valores in (
+        ("Especialidad", _esp_real, ESPECIALIDADES),
+        ("Urgencia", _urg_real, URGENCIAS),
+    ):
+        for v in valores:
+            grupos = [[c for c in casos if clave(c) == v] for casos in por_sistema.values()]
+            if grupos and grupos[0]:
+                filas.append(
+                    FilaErrores(dimension, v, len(grupos[0]), tuple(len(errores(g)) for g in grupos))
+                )
+    return filas
 
 
 ETAPAS_DETERMINISTAS = (

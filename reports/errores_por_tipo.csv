@@ -1,0 +1,10 @@
+dimension,valor,casos,Regla simple,Regla + alarmas + política,Gemma 3 12B local + política,Qwen3 14B local + política
+Especialidad,Cardiología,8,4,4,2,5
+Especialidad,Traumatología,9,2,2,0,1
+Especialidad,Dermatología,6,3,2,0,0
+Especialidad,Gastroenterología,7,5,3,0,0
+Especialidad,Salud mental,5,3,3,0,0
+Especialidad,Otra,5,1,1,0,0
+Urgencia,Urgente,8,3,1,0,0
+Urgencia,Preferente,14,10,9,1,3
+Urgencia,Regular,18,5,5,1,3

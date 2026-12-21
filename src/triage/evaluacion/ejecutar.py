@@ -244,12 +244,24 @@ def _bloque_principal(p: Corrida, etiquetas: dict[str, Etiqueta], config: Config
             f"urgencia correcta en decididos {reporte.frac(cv.aciertos_urgencia_decididos, cv.decididos)}. "
             f"Umbrales más elegidos: {elegidos_txt}."
         ),
-        "ERRORES": (
-            reporte.tabla_errores_por_tipo(an.errores_por_tipo(final))
-            + "\n\n"
-            + reporte.tabla_errores(malos, explic)
-        ),
+        "ERRORES": reporte.tabla_errores(malos, explic),
     }
+
+
+def _bloque_errores_por_tipo(regla: Corrida, llm: list[Corrida], etiquetas: dict[str, Etiqueta]) -> str:
+    """Suma del enunciado: análisis de errores por tipo de derivación, comparando sistemas."""
+    por_sistema = {
+        "Regla simple": an.casos_crudos(regla.resultados, etiquetas),
+        "Regla + alarmas + política": an.casos_final(regla.resultados, etiquetas),
+        **{f"{c.nombre} + política": an.casos_final(c.resultados, etiquetas) for c in llm},
+    }
+    filas = an.errores_por_tipo(por_sistema)
+    reporte.escribir_csv(
+        RAIZ / "reports" / "errores_por_tipo.csv",
+        ("dimension", "valor", "casos", *por_sistema),
+        [(f.dimension, f.valor, f.casos, *f.errores) for f in filas],
+    )
+    return reporte.tabla_errores_por_tipo(list(por_sistema), filas)
 
 
 def evaluar(backends: list[str], solo_cache: bool) -> None:
@@ -271,6 +283,7 @@ def evaluar(backends: list[str], solo_cache: bool) -> None:
     bloques = {
         "TLDR": _tabla_principal(corridas, etiquetas, config),
         **_bloque_principal(principal, etiquetas, config),
+        "ERRORES_TIPO": _bloque_errores_por_tipo(corridas[0], llm, etiquetas),
         **_bloque_ajuste(corridas, etiquetas, config),
         "CALIBRACION": reporte.tabla_calibracion(calib) if calib else "_Sin backends LLM evaluados._",
         "ALARMAS": reporte.tabla_alarmas(an.recall_alarmas(corridas[0].resultados, etiquetas)),
@@ -310,7 +323,8 @@ def _escribir_reporte(bloques: dict[str, str], principal: str) -> None:
         "CALIBRACION": "Calibración de la confianza de cada modelo",
         "ALARMAS": "Detector de alarmas vs columna `senal_de_alarma`",
         "CONSISTENCIA": "Consistencia en las 80 sin etiqueta",
-        "ERRORES": f"Errores por tipo · {principal} + política",
+        "ERRORES": f"Errores del sistema principal · {principal} + política",
+        "ERRORES_TIPO": "Errores por tipo de derivación (40 etiquetadas)",
         "ADVERSARIAL": "Set adversarial propio",
         "ADVERSARIAL_DETALLE": f"Set adversarial · detalle por caso ({principal} + política)",
         "OPERACION": "Latencia y costo",
