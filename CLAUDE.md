@@ -93,5 +93,4 @@ texto → `pii` → `alarmas` + `regla_simple` + clasificador LLM → `politica`
 | `notebooks/eda.ipynb` | Los datos y las decisiones que generaron |
 | `notebooks/demo.ipynb` | El componente; solo presenta, con texto enmascarado |
 
-Fuera del repo (`../`): `triage-derivaciones.zip` y `FORMULARIO_ENTREGA.md`. Error analizado: DER-046
-(`docs/EVALUACION.md` §5) y `clasificar` en vivo.
+Fuera del repo (`../`): `triage-derivaciones.zip`, generado con `make zip`.
