@@ -1,0 +1,41 @@
+# Compuerta de calidad en cada push: lint, tipos, tests de los criterios de aceptación y
+# reproducibilidad (la salida entregada y las métricas se regeneran idénticas desde cache/, sin GPU ni key).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+
+      - name: Dependencias fijadas (uv.lock)
+        run: uv sync --locked
+
+      - name: Lint y tipos (ruff + mypy --strict)
+        run: make lint
+
+      - name: Tests CA1–CA4, casos borde y unitarios (sin llamadas reales)
+        run: make test
+
+      - name: out/salida.csv se reproduce byte a byte desde la caché
+        run: |
+          uv run python -m triage run --solo-cache \
+            --out "$RUNNER_TEMP/salida.csv" --audit "$RUNNER_TEMP/audit.jsonl"
+          cmp out/salida.csv "$RUNNER_TEMP/salida.csv"
+
+      - name: Las métricas del README se reproducen desde la caché
+        run: |
+          uv run python -m triage eval --solo-cache
+          git diff --exit-code -- reports/tabla_sistemas.csv reports/barrido.csv reports/errores.csv
