@@ -31,7 +31,7 @@ eval:
 
 notebook:
 	$(PY) scripts/construir_notebook.py
-	$(PY) scripts/ejecutar_notebook.py notebooks/demo.ipynb
+	$(PY) scripts/ejecutar_notebook.py notebooks/eda.ipynb notebooks/demo.ipynb
 
 all: lint test run eval notebook
 

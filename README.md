@@ -8,7 +8,8 @@ ante la duda, la derivación va a **Revisión humana** con el motivo a la vista.
 
 **Si tienes 2 minutos:** §1. **Si tienes 10:** §1, §6 ("Ajuste fino sin entrenar") y §7 (errores). El detalle completo
 de cada tabla está en [`reports/resultados.md`](reports/resultados.md) y la historia del desarrollo en
-[`docs/DECISIONES.md`](docs/DECISIONES.md).
+[`docs/DECISIONES.md`](docs/DECISIONES.md). Los datos que entregó UC CHRISTUS se exploran en
+[`notebooks/eda.ipynb`](notebooks/eda.ipynb), y el componente se muestra en [`notebooks/demo.ipynb`](notebooks/demo.ipynb).
 
 ## 1. TL;DR
 
@@ -78,7 +79,7 @@ Sin `make`: `uv run python -m pytest`, `uv run python -m triage eval`, etc.
 
 **Entregables generados:** `out/salida.csv` (formato exacto de `formato_salida.md`, 120 filas),
 `out/salida_detallada.csv` (urgencia sugerida, motivos, respaldo, latencia, costo), `reports/resultados.md`,
-`audit/enviado_a_modelo.jsonl` y `notebooks/demo.ipynb` (ejecutado).
+`audit/enviado_a_modelo.jsonl` y los notebooks ejecutados `notebooks/eda.ipynb` y `notebooks/demo.ipynb`.
 
 ## 3. Arquitectura
 
@@ -110,7 +111,7 @@ triage-derivaciones/
 ├── reports/               resultados.md, tablas CSV y gráficos (generados por make eval)
 ├── audit/                 lo que recibió cada modelo, texto ya enmascarado
 ├── cache/                 respuestas de los modelos (reproducibilidad sin GPU)
-├── notebooks/demo.ipynb   demo ejecutada (solo importa desde src/triage)
+├── notebooks/             eda.ipynb (los datos de entrada) y demo.ipynb (el componente), ejecutados
 ├── docs/                  DECISIONES.md (quién decidió qué)
 ├── .github/workflows/     CI: lint, tipos, tests y reproducción de la salida desde la caché
 └── CLAUDE.md              instrucciones con que se guió al asistente de IA
@@ -177,6 +178,8 @@ R3 dice que el error más grave es Urgente → Regular y que la revisión humana
 administrativo barajado y pequeños cambios como "seis/ocho semanas"), y cada frase aparece **una sola vez** entre las
 40 etiquetadas. Hay 40 casos independientes, no 120; las 80 sin etiqueta sirven para medir **consistencia**
 (¿las tres variantes reciben la misma propuesta?), y la generalización se mide con un **set adversarial propio**.
+El 80 % de las palabras es relleno administrativo; el detalle de este y los demás hallazgos sobre los datos, con la
+decisión que generó cada uno, está en el EDA (`notebooks/eda.ipynb`).
 
 ## 6. Resultados
 
@@ -417,11 +420,11 @@ El **máximo** de la inferencia corresponde al **arranque en frío**: la primera
 
 | Etapa | p50 | p95 | máx. |
 |---|---|---|---|
-| Enmascarado de datos personales | 0.12 ms | 0.18 ms | 0.24 ms |
-| Detector de alarmas | 0.44 ms | 0.58 ms | 0.94 ms |
-| Regla simple | 0.44 ms | 0.58 ms | 0.77 ms |
+| Enmascarado de datos personales | 0.13 ms | 0.19 ms | 0.31 ms |
+| Detector de alarmas | 0.47 ms | 0.64 ms | 0.77 ms |
+| Regla simple | 0.47 ms | 0.69 ms | 0.84 ms |
 | Inferencia del LLM (Gemma 3 12B local) | 4.30 s | 4.44 s | 11.93 s |
-| Política de seguridad + explicación | 0.08 ms | 0.17 ms | 0.28 ms |
+| Política de seguridad + explicación | 0.09 ms | 0.20 ms | 0.43 ms |
 | **Total por derivación** | **4.30 s** | 4.44 s | 11.93 s |
 
 Rendimiento secuencial: ~836 derivaciones por hora; las 120 en ~8.6 min.
@@ -430,13 +433,13 @@ Rendimiento secuencial: ~836 derivaciones por hora; las 120 en ~8.6 min.
 
 | Etapa | p50 | p95 | máx. |
 |---|---|---|---|
-| Enmascarado de datos personales | 0.12 ms | 0.16 ms | 0.20 ms |
-| Detector de alarmas | 0.42 ms | 0.60 ms | 0.77 ms |
-| Regla simple | 0.42 ms | 0.58 ms | 0.95 ms |
-| Política de seguridad + explicación | 0.05 ms | 0.10 ms | 0.24 ms |
-| **Total por derivación** | **1.45 ms** | 1.92 ms | 2.79 ms |
+| Enmascarado de datos personales | 0.12 ms | 0.18 ms | 0.25 ms |
+| Detector de alarmas | 0.43 ms | 0.68 ms | 0.93 ms |
+| Regla simple | 0.43 ms | 0.67 ms | 1.00 ms |
+| Política de seguridad + explicación | 0.05 ms | 0.11 ms | 0.14 ms |
+| **Total por derivación** | **1.48 ms** | 2.16 ms | 3.16 ms |
 
-Rendimiento secuencial: ~2.486.961 derivaciones por hora; las 120 en ~0.17 s.
+Rendimiento secuencial: ~2.429.560 derivaciones por hora; las 120 en ~0.18 s.
 <!-- /AUTO:TIEMPOS -->
 
 Lectura: todo lo determinista (enmascarado, alarmas, regla, política y explicación) toma milisegundos; el costo de

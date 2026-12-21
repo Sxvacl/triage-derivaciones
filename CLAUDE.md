@@ -70,8 +70,9 @@ pydantic); datos tipados de punta a punta (`Derivacion`, `Propuesta`, ...); sin 
 aceptación, sin llamadas reales (clientes mockeados); excepciones propias (`FallbackError`, `PIIError`), nunca
 `except:` vacío; `logging` (no `print`) y jamás se loguea texto sin enmascarar; salidas determinísticas.
 **Secretos**: `ANTHROPIC_API_KEY` solo en `.env` (ignorado); `.env.example` versionado.
-**Notebook**: `notebooks/demo.ipynb` solo presenta (importa de `src/triage`), se ejecuta completo antes de entregar.
-Orden: problema → privacidad → regla simple → alarmas → LLM + política → casos límite (vacíos, ambiguos, inyección)
+**Notebooks**: `notebooks/eda.ipynb` (los datos de UC CHRISTUS: hallazgo → decisión) y `notebooks/demo.ipynb` solo
+presentan (importan de `src/triage`, solo muestran texto enmascarado) y se ejecutan completos antes de entregar.
+Orden del demo: problema → privacidad → regla simple → alarmas → LLM + política → casos límite (vacíos, ambiguos, inyección)
 → caída del servicio → resultados (conteos) → errores por tipo → conclusiones. Texto mínimo: el detalle va en el README.
 **Git**: commits chicos (conventional commits). README y resultados se regeneran desde el código.
 **CI**: `.github/workflows/ci.yml` corre `make lint`, `make test` y verifica que `out/salida.csv` y `reports/*.csv` se
@@ -112,7 +113,7 @@ eval/validacion_especialidad.csv  30 derivaciones nuevas para validar cambios de
 tests/                   test_pii (CA2), test_seguridad (CA1), test_explicacion (CA3), test_respaldo (CA4),
                          test_casos_borde, + unitarios por módulo
 config/                  settings.yaml, regla_simple.yaml, alarmas.yaml, prompts/clasificador_v1.md y v2.md
-notebooks/demo.ipynb · reports/ · out/salida.csv (+ salida_detallada.csv) · audit/ · cache/
+notebooks/eda.ipynb + demo.ipynb · reports/ · out/salida.csv (+ salida_detallada.csv) · audit/ · cache/
 docs/DECISIONES.md · README.md · Makefile · pyproject.toml · .pre-commit-config.yaml · .env.example
 .github/workflows/ci.yml  lint + tipos + tests + reproducción de out/salida.csv y reports/*.csv desde cache/
 ```

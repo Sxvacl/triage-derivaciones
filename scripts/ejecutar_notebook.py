@@ -21,4 +21,5 @@ def main(ruta: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    for ruta in sys.argv[1:]:
+        main(Path(ruta))
