@@ -279,7 +279,9 @@ def evaluar(backends: list[str], solo_cache: bool) -> None:
         c.nombre if c.backend != "regla" else "Regla + alarmas": evaluar_adversarial(adv_casos, c.adversarial)
         for c in corridas
     }
-    grupos = an.grupos_por_frase_clinica(corridas[0].resultados)
+    grupos = an.grupos_por_frase_clinica(
+        {r.propuesta.derivacion_id: r.texto_enmascarado for r in corridas[0].resultados}
+    )
     bloques = {
         "TLDR": _tabla_principal(corridas, etiquetas, config),
         **_bloque_principal(principal, etiquetas, config),

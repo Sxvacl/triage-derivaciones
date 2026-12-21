@@ -194,24 +194,34 @@ def calibracion(resultados: Sequence[Resultado], etiquetas: dict[str, Etiqueta])
 _NUMEROS = re.compile(r"\b(\d+|un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\b")
 
 
-def _oraciones(texto: str) -> list[str]:
+def oraciones(texto: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.;])\s+", texto) if s.strip()]
 
 
-def grupos_por_frase_clinica(resultados: Sequence[Resultado], min_frecuencia: int = 6) -> list[list[str]]:
-    """Agrupa derivaciones que comparten la misma frase clínica, SIN usar etiquetas.
+def relleno_administrativo(textos: dict[str, str], min_frecuencia: int = 6) -> set[str]:
+    """Oraciones que se repiten en muchas derivaciones: plantilla administrativa, no información clínica."""
+    frecuencia = Counter(o for t in textos.values() for o in set(oraciones(t)))
+    return {o for o, n in frecuencia.items() if n >= min_frecuencia}
 
-    Las oraciones que se repiten en muchas derivaciones son relleno administrativo; lo que queda,
-    sin números ni lateralidad, identifica la frase clínica. Se agrupa por similitud de Jaccard.
+
+def frase_clinica(textos: dict[str, str], min_frecuencia: int = 6) -> dict[str, str]:
+    """Cada texto (ya enmascarado) sin el relleno ni las oraciones con datos personales."""
+    relleno = relleno_administrativo(textos, min_frecuencia)
+    return {
+        i: " ".join(o for o in oraciones(t) if o not in relleno and "[" not in o) for i, t in textos.items()
+    }
+
+
+def grupos_por_frase_clinica(textos: dict[str, str], min_frecuencia: int = 6) -> list[list[str]]:
+    """Agrupa derivaciones (id → texto enmascarado) que comparten la misma frase clínica, SIN usar etiquetas.
+
+    Se quita el relleno administrativo; lo que queda, sin números ni lateralidad, identifica la frase
+    clínica. Se agrupa por similitud de Jaccard.
     """
-    frecuencia = Counter(o for r in resultados for o in set(_oraciones(r.texto_enmascarado)))
     nucleos: dict[str, set[str]] = {}
-    for r in resultados:
-        clinico = " ".join(
-            o for o in _oraciones(r.texto_enmascarado) if frecuencia[o] < min_frecuencia and "[" not in o
-        )
+    for i, clinico in frase_clinica(textos, min_frecuencia).items():
         limpio = _NUMEROS.sub(" ", normalizar(clinico)).replace("derecha", "").replace("izquierda", "")
-        nucleos[r.propuesta.derivacion_id] = set(re.findall(r"\w+", limpio))
+        nucleos[i] = set(re.findall(r"\w+", limpio))
     ids = list(nucleos)
     padre = {i: i for i in ids}
 

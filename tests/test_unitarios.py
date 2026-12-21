@@ -9,12 +9,12 @@ from typing import Any
 import pytest
 
 from tests.conftest import ClasificadorFalso, clasificacion_fija
-from triage.classifiers.regla import ReglaClassifier
 from triage.config import Config
 from triage.datos import COLUMNAS_SALIDA, escribir_salida
-from triage.evaluacion.analisis import grupos_por_frase_clinica
+from triage.evaluacion.analisis import frase_clinica, grupos_por_frase_clinica
 from triage.evaluacion.metricas import Caso, costo_caso, macro_f1, wilson
 from triage.modelos import Derivacion, Etiqueta, Propuesta
+from triage.pii import enmascarar
 from triage.pipeline import Componentes, procesar_lote
 from triage.regla_simple import ReglaSimple
 from triage.texto import esta_negado, normalizar
@@ -69,16 +69,22 @@ def test_macro_f1() -> None:
 
 
 def test_grupos_por_frase_clinica_recupera_las_40_plantillas(
-    derivaciones: list[Derivacion],
-    etiquetas: dict[str, Etiqueta],
-    config: Config,
-    componentes_con: Callable[[Any], Componentes],
+    derivaciones: list[Derivacion], etiquetas: dict[str, Etiqueta]
 ) -> None:
-    regla = ReglaClassifier(ReglaSimple(config.regla), 0.5)
-    resultados = procesar_lote(derivaciones, componentes_con(regla))
-    grupos = grupos_por_frase_clinica(resultados)
+    textos = {d.id: enmascarar(d.texto).texto for d in derivaciones}
+    grupos = grupos_por_frase_clinica(textos)
     assert len(grupos) == 40
     assert all(sum(i in etiquetas for i in g) == 1 for g in grupos)  # verificación, no se usa para agrupar
+    assert all(len(g) == 3 for g in grupos)  # 40 frases clínicas × 3 variantes
+
+
+def test_frase_clinica_quita_relleno_y_datos_personales() -> None:
+    relleno = "Derivación desde atención primaria."
+    textos = {f"D{i}": f"{relleno} Frase clínica {i}." for i in range(6)}
+    textos["P"] = f"{relleno} Paciente [NOMBRE]. Dolor lumbar."
+    clinica = frase_clinica(textos)
+    assert clinica["D0"] == "Frase clínica 0."
+    assert clinica["P"] == "Dolor lumbar."
 
 
 def test_salida_tiene_formato_exacto(tmp_path: Path, componentes_con: Callable[[Any], Componentes]) -> None:
