@@ -1,4 +1,4 @@
-"""Tablas markdown/CSV del reporte y actualización de los bloques automáticos del README."""
+"""Tablas markdown/CSV del reporte y actualización de los bloques automáticos (README, EVALUACION.md)."""
 
 from __future__ import annotations
 

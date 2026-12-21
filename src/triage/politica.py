@@ -32,9 +32,9 @@ def especialidad_final(
 ) -> Especialidad:
     """Ajuste opcional: si el LLM dice "Otra" y la regla encontró vocabulario de una especialidad, usarla.
 
-    Motivo (README §6): el LLM usa "Otra" como si fuera "ninguna" en controles y dolor musculoesquelético
-    crónico, mientras que la regla acierta la especialidad por vocabulario. Solo actúa sobre "Otra" y
-    nunca toca la urgencia.
+    Motivo (docs/EVALUACION.md §4): el LLM usaba "Otra" como si fuera "ninguna" en controles y dolor
+    musculoesquelético crónico, y la regla acierta la especialidad por vocabulario. Solo actúa sobre "Otra" y
+    nunca toca la urgencia. Desactivado: con el prompt v2 no aporta en datos nuevos.
     """
     if (
         cfg.especialidad_por_regla_si_otra

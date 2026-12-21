@@ -75,7 +75,7 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--audit", default=str(RAIZ / "audit" / "enviado_a_modelo.jsonl"))
     run.add_argument("--solo-cache", action="store_true", help="No llamar servicios; usar solo la caché")
     run.set_defaults(func=_cmd_run)
-    ev = sub.add_parser("eval", help="Evalúa contra las 40 etiquetadas y regenera reports/ y el README")
+    ev = sub.add_parser("eval", help="Evalúa contra las 40 etiquetadas y regenera reports/ y docs")
     ev.add_argument("--backends", nargs="+", default=["gemma-local", "qwen-local"])
     ev.add_argument("--solo-cache", action="store_true")
     ev.set_defaults(func=_cmd_eval)

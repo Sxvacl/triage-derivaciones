@@ -1,5 +1,5 @@
 # Parámetros del componente. Nada de esto vive en el código.
-version_prompt: v2   # v2 elegido con el set de validación nuevo (README §6); v1 se conserva para comparar
+version_prompt: v2   # v2 elegido con el set de validación nuevo (docs/EVALUACION.md §4); v1 se conserva para comparar
 
 precios_fuente: "https://platform.claude.com/docs/en/about-claude/pricing (consultado 2026-12-18)"
 
@@ -20,7 +20,7 @@ claude:
     precio: {entrada_usd_mtok: 0.10, salida_usd_mtok: 0.50}
 
 # Modelos abiertos locales (Ollama, GPU RTX 3080 Ti 12 GB).
-# "gemma-local" es el principal: se eligió con evidencia frente a Qwen3 (README §6).
+# "gemma-local" es el principal: se eligió con evidencia frente a Qwen3 (README §1).
 ollama:
   gemma-local:
     modelo: gemma3:12b
@@ -45,7 +45,7 @@ politica:
   confianza_regla: 0.50           # confianza informada cuando decide la regla (backend regla)
   confianza_respaldo: 0.30        # confianza informada cuando la IA no respondió
   min_palabras: 8                 # menos palabras útiles (sin datos enmascarados) → texto insuficiente
-  # Ajuste fino sin entrenar (README §6): si el LLM dice "Otra" y la regla simple encontró vocabulario de
+  # Ajuste fino sin entrenar (docs/EVALUACION.md §4): si el LLM dice "Otra" y la regla simple encontró vocabulario de
   # una especialidad, se usa esa especialidad. La urgencia no se toca.
   especialidad_por_regla_si_otra: false
 
@@ -54,7 +54,7 @@ explicacion:
   max_palabras_cita: 8
   max_citas: 2
 
-# Costo de cada tipo de resultado para el "costo ponderado de error" (justificación en README §5)
+# Costo de cada tipo de resultado para el "costo ponderado de error" (justificación en docs/EVALUACION.md §1)
 costos_error:
   urgente_a_regular: 10
   urgente_a_preferente: 3

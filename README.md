@@ -111,6 +111,7 @@ decidió una solución gratuita.
 detector de alarmas (señales de la guía, respetando negaciones) y la del modelo. La derivación pasa a **Revisión
 humana**, con el motivo en la explicación, si:
 - hay una alarma de nivel Urgente que el modelo no confirma;
+- el propio modelo reporta una señal de alarma, pero no propone Urgente;
 - P(Urgente) ≥ 0,20, aunque el modelo proponga otra cosa;
 - la confianza es baja (< 0,60; < 0,70 si la propuesta es Regular), o la especialidad es "Otra" con poca confianza;
 - el texto está vacío o es insuficiente, o trae instrucciones para el sistema.
