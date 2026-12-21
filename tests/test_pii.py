@@ -140,3 +140,16 @@ def test_guarda_impide_enviar_texto_sin_enmascarar() -> None:
     with pytest.raises(PIIError):
         verificar_sin_pii("Contacto del paciente: +56 9 5550 3612.")
     verificar_sin_pii("Contacto del paciente: [TELEFONO].")
+
+
+def test_comando_clasificar_no_muestra_datos_personales(capsys: pytest.CaptureFixture[str]) -> None:
+    """El comando de demo en vivo es otra salida: tampoco puede mostrar datos personales."""
+    from triage.__main__ import main
+
+    texto = "Paciente Catalina Muñoz Ortiz, fono +56 9 5550 1506. Dolor torácico opresivo con sudoración."
+    assert main(["clasificar", "--backend", "regla", texto]) == 0
+    salida = capsys.readouterr().out
+    _sin_datos(salida)
+    assert "[NOMBRE]" in salida
+    assert "[TELEFONO]" in salida
+    assert "Urgente" in salida

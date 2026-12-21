@@ -1,10 +1,11 @@
-"""CLI: python -m triage run|eval."""
+"""CLI: python -m triage run|eval|clasificar."""
 
 from __future__ import annotations
 
 import argparse
 import logging
 import sys
+import tempfile
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -14,7 +15,8 @@ from triage.config import RAIZ, cargar_config
 from triage.datos import escribir_detalle, escribir_salida, leer_derivaciones
 from triage.errores import TriageError
 from triage.evaluacion.ejecutar import evaluar
-from triage.pipeline import BACKENDS, construir, crear_clasificador, procesar_lote
+from triage.modelos import Derivacion
+from triage.pipeline import BACKENDS, construir, crear_clasificador, procesar, procesar_lote
 
 log = logging.getLogger("triage")
 
@@ -34,6 +36,26 @@ def _cmd_run(args: argparse.Namespace) -> int:
     )
     costo = sum(p.costo_usd for p in propuestas if not p.desde_cache)
     log.info("Salida escrita en %s · costo pagado en esta corrida: US$%.4f", salida, costo)
+    return 0
+
+
+def _cmd_clasificar(args: argparse.Namespace) -> int:
+    """Una derivación escrita en el momento (demo en vivo). Caché temporal: no toca cache/ ni audit/."""
+    config = cargar_config()
+    texto = sys.stdin.read() if args.texto == "-" else args.texto
+    with tempfile.TemporaryDirectory() as tmp:
+        clasificador = crear_clasificador(
+            config, args.backend, auditoria=Auditoria(None), dir_cache=Path(tmp)
+        )
+        r = procesar(Derivacion("ENTRADA", texto), construir(config, clasificador))
+    p = r.propuesta
+    # Es la salida del comando (no un log). Solo se muestra texto ya enmascarado.
+    print(f"Texto enmascarado : {r.texto_enmascarado}")
+    print(f"Señales de alarma : {', '.join(p.senales) or 'ninguna'}")
+    print(f"Modelo            : {p.urgencia_modelo or '—'} / {p.especialidad_modelo or '—'} ({p.backend})")
+    print(f"Urgencia          : {p.urgencia} (sugerida {p.urgencia_sugerida})")
+    print(f"Especialidad      : {p.especialidad} · confianza {p.confianza:.2f}")
+    print(f"Explicación       : {p.explicacion}")
     return 0
 
 
@@ -57,6 +79,10 @@ def _parser() -> argparse.ArgumentParser:
     ev.add_argument("--backends", nargs="+", default=["gemma-local", "qwen-local"])
     ev.add_argument("--solo-cache", action="store_true")
     ev.set_defaults(func=_cmd_eval)
+    cl = sub.add_parser("clasificar", help="Clasifica un texto escrito en el momento (demo en vivo)")
+    cl.add_argument("texto", help='Texto de la derivación, o "-" para leerlo de la entrada estándar')
+    cl.add_argument("--backend", choices=BACKENDS, default="gemma-local")
+    cl.set_defaults(func=_cmd_clasificar)
     return p
 
 
