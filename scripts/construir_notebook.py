@@ -59,7 +59,44 @@ display(Markdown(tabla(("Archivo", "Para qué sirve", "Bytes", "Líneas", "Fin d
     ),
     (
         "md",
-        """## 2. Los textos: la mayor parte es relleno
+        """## 2. Muestras de cada archivo
+
+De cada CSV, las primeras 5 filas y 5 al azar (semilla fija), con el texto ya enmascarado. Las etiquetas se muestran
+junto a la frase clínica de su derivación. Los tres archivos de texto son cortos y van completos: la guía es de donde
+salen las palabras clave de la regla simple (el baseline del demo).""",
+    ),
+    (
+        "code",
+        """import random
+
+azar = random.Random(42)
+
+
+def muestras(titulo: str, encabezado: tuple[str, ...], filas: list[tuple[str, ...]]) -> None:
+    al_azar = sorted(azar.sample(filas[5:], 5))
+    display(Markdown(f"**{titulo} · primeras 5**\\n\\n{tabla(encabezado, filas[:5])}"))
+    display(Markdown(f"**{titulo} · 5 al azar**\\n\\n{tabla(encabezado, al_azar)}"))
+
+
+muestras(
+    "derivaciones.csv",
+    ("derivacion_id", "edad_rango", "texto (enmascarado)"),
+    [(d.id, d.edad_rango, textos[d.id]) for d in derivaciones],
+)
+muestras(
+    "etiquetas.csv",
+    ("derivacion_id", "especialidad", "urgencia", "senal_de_alarma", "frase clínica (de derivaciones.csv)"),
+    [(e.id, e.especialidad, e.urgencia, "si" if e.senal_de_alarma else "no", clinica[e.id]) for e in etiquetas.values()],
+)""",
+    ),
+    (
+        "code",
+        """for nombre in ("guia_urgencia.md", "formato_salida.md", "LEEME.txt"):
+    print(f"━━━ {nombre} ━━━\\n{(DATA / nombre).read_text(encoding='utf-8').strip()}\\n")""",
+    ),
+    (
+        "md",
+        """## 3. Los textos: la mayor parte es relleno
 
 Cada derivación mezcla oraciones administrativas, que se repiten en muchas derivaciones, con una frase clínica.""",
     ),
@@ -74,7 +111,7 @@ print(f"\\nDER-006 completo:\\n{textos['DER-006']}\\n\\nDER-006 sin relleno:\\n{
     ),
     (
         "md",
-        """## 3. 40 frases clínicas × 3 variantes
+        """## 4. 40 frases clínicas × 3 variantes
 
 Las derivaciones se agrupan por su frase clínica sin mirar las etiquetas; después se cuenta cuántas etiquetadas caen
 en cada grupo.""",
@@ -89,7 +126,7 @@ for i in next(g for g in grupos if "DER-006" in g):
     ),
     (
         "md",
-        """## 4. Etiquetas
+        """## 5. Etiquetas
 
 Qué hay que predecir, y una columna que no significa lo que parece.""",
     ),
@@ -108,7 +145,7 @@ print(f"{rara} (Regular con senal_de_alarma = si): {clinica[rara]}")""",
     ),
     (
         "md",
-        """## 5. Datos personales
+        """## 6. Datos personales
 
 El LEEME avisa que 10 textos traen datos inventados a propósito. Se cuentan sin mostrarlos.""",
     ),
@@ -132,7 +169,7 @@ for d in derivaciones:
     ),
     (
         "md",
-        """## 6. `edad_rango`
+        """## 7. `edad_rango`
 
 La guía no menciona la edad. ¿Es confiable la columna?""",
     ),
@@ -150,7 +187,7 @@ for d in derivaciones:
     ),
     (
         "md",
-        """## 7. Hallazgos → decisiones
+        """## 8. Hallazgos → decisiones
 
 | Hallazgo | Decisión en el componente |
 |---|---|
