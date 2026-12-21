@@ -2,6 +2,19 @@
 
 Formato: decisión · por qué · quién la tomó (P = persona, IA = propuesta de Claude Code aceptada por la persona).
 
+## Cronología
+
+| Fecha | Hito |
+|---|---|
+| 18-dic | Research del enunciado y los datos; la persona revisa el plan y el `CLAUDE.md` antes de que se escriba código |
+| 18-dic | Primera versión completa (enmascarado, alarmas, regla, política, evaluación y tests) con Qwen3 14B local; la persona decide no pagar Claude |
+| 18-dic | Selección de modelo: Gemma 3 12B queda como principal, con evidencia frente a Qwen3 14B |
+| 18-dic | La persona cuestiona los porcentajes: la tabla pasa a conteos y acierto completo |
+| 18-dic | Mejora sin entrenar: set de validación nuevo versionado antes de evaluar; se adopta el prompt v2 y se descarta combinar con la regla |
+| 18-dic | Tiempos por etapa, a pedido de la persona |
+| 21-dic | Revisión final con el criterio "pulir, no agregar": CI, números honestos, comando `clasificar`, errores por tipo repuestos tras auditar contra el enunciado, EDA |
+| 21-dic | Revisión de la salida contra las etiquetas (dos límites nuevos), README centrado en decisiones y `CLAUDE.md` sintetizado |
+
 ## Paso 0 (antes de escribir código)
 
 | # | Pregunta | Decisión | Por qué | Quién |

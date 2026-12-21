@@ -89,8 +89,7 @@ texto → `pii` → `alarmas` + `regla_simple` + clasificador LLM → `politica`
 | `README.md` | Decisiones técnicas y uso de IA (los 3 puntos del formulario) más dónde encontrar cada cosa; no toda la evaluación |
 | `docs/EVALUACION.md` | Métrica, ablación, umbrales, ajuste del prompt, errores por tipo y explicados, robustez, tiempos, producción |
 | `reports/resultados.md` | Tablas caso a caso (generado) |
-| `docs/DECISIONES.md` | Quién decidió qué; las correcciones de la persona se registran aquí |
-| `reports/` | Tablas y gráficos generados por `make eval` |
+| `docs/DECISIONES.md` | Cronología y quién decidió qué; las correcciones de la persona se registran aquí |
 | `notebooks/eda.ipynb` | Los datos y las decisiones que generaron |
 | `notebooks/demo.ipynb` | El componente; solo presenta, con texto enmascarado |
 

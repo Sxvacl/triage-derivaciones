@@ -24,7 +24,7 @@ local: **cuesta US$0 y ningún texto sale del equipo**.
 | Criterios de aceptación CA1–CA4 | `tests/test_seguridad.py`, `test_pii.py`, `test_explicacion.py`, `test_respaldo.py` (corren en el CI) |
 | Los datos entregados | [`notebooks/eda.ipynb`](notebooks/eda.ipynb): qué trae cada archivo y qué decisión generó |
 | Demo | [`notebooks/demo.ipynb`](notebooks/demo.ipynb) · en vivo: `clasificar "<texto>"` |
-| Uso de IA | [§3](#3-herramientas-de-ia-y-qué-se-corrigió-a-mano) · [`CLAUDE.md`](CLAUDE.md) · historia en [`docs/DECISIONES.md`](docs/DECISIONES.md) |
+| Uso de IA | [§3](#3-herramientas-de-ia-y-qué-se-corrigió-a-mano) · [`CLAUDE.md`](CLAUDE.md) · quién decidió qué y cronología en [`docs/DECISIONES.md`](docs/DECISIONES.md) |
 
 ## Resultados
 
@@ -62,7 +62,7 @@ make test     # CA1–CA4, casos borde y unitarios (sin llamadas reales)
 make eval     # regenera reports/, docs/EVALUACION.md y la tabla de arriba desde cache/ (sin GPU ni internet)
 make run      # out/salida.csv con el modelo principal (usa la caché si existe)
 
-uv run python -m triage run --backend regla      # sin ningún modelo: regla + alarmas + política
+uv run python -m triage run --backend regla --out out/salida_regla.csv   # sin modelo: regla + alarmas + política
 uv run python -m triage clasificar "Paciente con deposiciones negras y mareos desde ayer."   # una derivación
 ```
 
@@ -170,28 +170,24 @@ derivación con Opus 5.5 o ≈ US$0,0003 con Haiku 5.5 (precios con fuente en `c
 
 ## 3. Herramientas de IA y qué se corrigió a mano
 
-El trabajo se hizo con **Claude Code** (Claude Opus 5.5) como asistente de programación, dirigido por la persona que
-entrega. [`CLAUDE.md`](CLAUDE.md) contiene las instrucciones con que se guió al asistente.
+Claude Code (Claude Opus 5.5) fue el ejecutor: escribió código, tests y documentación bajo las reglas fijadas en
+[`CLAUDE.md`](CLAUDE.md). La persona que entrega dirigió el proyecto y auditó cada resultado:
 
-- **Qué hizo la IA:**
-  - el research del enunciado y de los datos: detectó las 40 frases × 3 variantes, el DV inválido de los RUT, los
-    nombres y la inconsistencia de DER-058;
-  - la propuesta de arquitectura;
-  - el código, los tests, la evaluación y la documentación.
-- **Qué decidió o corrigió la persona:**
-  - revisó el plan y el `CLAUDE.md` antes de que se escribiera código;
-  - descartó Jev (no había acceso) y pidió una IA gratuita; propuso usar su GPU para modelos locales;
-  - con los primeros resultados, decidió **no pagar Claude** y comparar dos modelos locales;
-  - cuestionó cómo se presentaban los porcentajes, lo que llevó a reportar conteos y el acierto completo;
-  - pidió mejorar sin agrandar el repo y medir los tiempos;
-  - definió el alcance (sin API ni Docker) y publicar el repo con los datos ficticios;
-  - en la revisión final fijó el criterio "pulir, no agregar código" y un README centrado en decisiones.
+- **Definió el método** (research → plan → su revisión → ejecución) y aprobó el plan antes de la primera línea de
+  código.
+- **Tomó las decisiones de fondo:** modelos locales en su GPU en vez de APIs pagadas (US$0, ningún dato sale del
+  equipo), sin API ni Docker, y repo público con los datos ficticios.
+- **Cuestionó los números.** Los porcentajes inducían a error y se pasó a conteos y acierto completo. Pidió mejorar la
+  precisión sin agrandar el repo: se validó con datos nuevos y se descartó una "mejora" que solo funcionaba en las 40
+  etiquetadas.
+- **Auditó el repo contra el enunciado:** apareció un entregable que la IA había eliminado (errores por tipo de
+  derivación).
+- **Exigió revisar la salida del modelo caso a caso:** aparecieron dos límites que no estaban declarados.
+- **Corrigió a la IA** cuando defendía un README largo, y fijó el criterio final: pulir, no agregar código.
 
-  Detalle en [`docs/DECISIONES.md`](docs/DECISIONES.md).
-- **Controles sobre el trabajo de la IA:**
-  - tests de los criterios de aceptación que no dependen del modelo;
-  - `ruff` y `mypy --strict` limpios;
-  - una evaluación reproducible desde la caché, verificada por el CI en cada push.
+**Controles sobre el trabajo de la IA:** tests de aceptación que no dependen del modelo, `ruff` y `mypy --strict`
+limpios, y una evaluación reproducible que el CI verifica en cada push. Quién decidió qué, con la cronología:
+[`docs/DECISIONES.md`](docs/DECISIONES.md).
 
 ## Límites
 

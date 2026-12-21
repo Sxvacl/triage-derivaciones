@@ -10,3 +10,4 @@ build/
 *.egg-info/
 .env
 *.zip
+out/salida_regla*.csv
