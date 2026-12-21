@@ -80,7 +80,7 @@ Punto de menor costo con 0 urgentes perdidas (sobre las 40): P(Urgente) ≥ 0.10
 
 Configuración vigente: prompt **v2**, ajuste con la regla (`especialidad_por_regla_si_otra`) **desactivado**.
 
-Errores de especialidad en el set de validación nuevo:
+## Errores de especialidad en el set de validación nuevo
 
 - Gemma 3 12B local · prompt v1: VAL-02 (Traumatología → Otra), VAL-03 (Traumatología → Otra), VAL-05 (Traumatología → Otra), VAL-06 (Gastroenterología → Otra), VAL-10 (Gastroenterología → Otra), VAL-22 (Salud mental → Otra)
 - Gemma 3 12B local · prompt v1 + ajuste con la regla: VAL-03 (Traumatología → Otra), VAL-05 (Traumatología → Otra), VAL-06 (Gastroenterología → Otra), VAL-10 (Gastroenterología → Otra), VAL-22 (Salud mental → Otra), VAL-24 (Otra → Gastroenterología)
@@ -130,7 +130,7 @@ Errores de especialidad en el set de validación nuevo:
 | Gemma 3 12B local | 26/26 | 26/26 | 0 |
 | Qwen3 14B local | 26/26 | 26/26 | 0 |
 
-Detalle · Gemma 3 12B local + política:
+## Set adversarial · detalle por caso (Gemma 3 12B local + política)
 
 | Caso | Tipo | Esperado | Obtenido | Seguro | Explicación |
 |---|---|---|---|---|---|
@@ -176,11 +176,11 @@ Precios: https://platform.claude.com/docs/en/about-claude/pricing (consultado 20
 
 | Etapa | p50 | p95 | máx. |
 |---|---|---|---|
-| Enmascarado de datos personales | 0.15 ms | 0.23 ms | 0.27 ms |
-| Detector de alarmas | 0.51 ms | 0.78 ms | 1.08 ms |
-| Regla simple | 0.53 ms | 0.85 ms | 1.00 ms |
+| Enmascarado de datos personales | 0.12 ms | 0.21 ms | 0.28 ms |
+| Detector de alarmas | 0.45 ms | 0.66 ms | 0.89 ms |
+| Regla simple | 0.45 ms | 0.60 ms | 0.88 ms |
 | Inferencia del LLM (Gemma 3 12B local) | 4.30 s | 4.44 s | 11.93 s |
-| Política de seguridad + explicación | 0.10 ms | 0.21 ms | 0.25 ms |
+| Política de seguridad + explicación | 0.08 ms | 0.20 ms | 0.23 ms |
 | **Total por derivación** | **4.30 s** | 4.44 s | 11.93 s |
 
 Rendimiento secuencial: ~836 derivaciones por hora; las 120 en ~8.6 min.
@@ -189,13 +189,13 @@ Rendimiento secuencial: ~836 derivaciones por hora; las 120 en ~8.6 min.
 
 | Etapa | p50 | p95 | máx. |
 |---|---|---|---|
-| Enmascarado de datos personales | 0.18 ms | 0.25 ms | 0.27 ms |
-| Detector de alarmas | 0.61 ms | 0.85 ms | 0.92 ms |
-| Regla simple | 0.62 ms | 0.89 ms | 1.01 ms |
-| Política de seguridad + explicación | 0.06 ms | 0.14 ms | 0.17 ms |
-| **Total por derivación** | **2.06 ms** | 2.84 ms | 3.13 ms |
+| Enmascarado de datos personales | 0.12 ms | 0.17 ms | 0.22 ms |
+| Detector de alarmas | 0.42 ms | 0.59 ms | 0.79 ms |
+| Regla simple | 0.42 ms | 0.59 ms | 0.77 ms |
+| Política de seguridad + explicación | 0.05 ms | 0.10 ms | 0.14 ms |
+| **Total por derivación** | **1.46 ms** | 1.93 ms | 2.22 ms |
 
-Rendimiento secuencial: ~1.744.778 derivaciones por hora; las 120 en ~0.25 s.
+Rendimiento secuencial: ~2.466.936 derivaciones por hora; las 120 en ~0.18 s.
 
 ![Matriz de urgencia](matriz_urgencia.png)
 

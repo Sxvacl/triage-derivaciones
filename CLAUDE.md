@@ -13,9 +13,15 @@ Plazo de entrega: **22-dic-2026 23:59 (Chile)**. Trabajo esperado: 4–6 h.
 3. **Honestidad en la evaluación.** Reglas y prompt se escriben desde `guia_urgencia.md` y R2, NO desde las 40
    etiquetas (que son para medir). El desarrollador sí vio los 120 textos: se declara en el README y por eso se
    mide generalización con un set adversarial propio de paráfrasis nuevas. Umbrales calibrados con etiquetas →
-   validación cruzada y se dice.
+   validación cruzada y se dice. Todo cambio de prompt o de política se elige con un set de validación **nuevo y
+   versionado antes de evaluar** (`eval/validacion_especialidad.csv`); las 40 ya sirvieron para diagnosticar el v2,
+   así que su número es optimista y el honesto es el de validación. Ese set lo escribió el asistente conociendo los
+   errores del v1: no es ciego, y se declara. Un v3 necesitaría otro set nuevo.
 4. **Reproducible con un comando y sin pagar.** `--backend regla` funciona sin servicios; las respuestas de los
    LLM se guardan en `cache/` (texto ya enmascarado) y se versionan, así `make eval` reproduce los números sin key.
+   El CI (GitHub Actions) lo verifica en cada push.
+5. **Pulir, no agregar.** Lo que se evalúa es la calidad de las decisiones, no el volumen de código. No sumar
+   modelos, interfaces ni infraestructura; cada cambio nuevo tiene que justificar su lugar con evidencia.
 
 ## Decisiones del Paso 0 (detalle en `docs/DECISIONES.md`)
 - **Formato de salida** (`data/formato_salida.md` manda): `derivacion_id,especialidad,urgencia,explicacion,confianza`.
@@ -34,11 +40,13 @@ Plazo de entrega: **22-dic-2026 23:59 (Chile)**. Trabajo esperado: 4–6 h.
 ## Backends (interfaz `Classifier`, un archivo por backend)
 | nombre CLI      | qué es                                                    | costo                  |
 |-----------------|-----------------------------------------------------------|------------------------|
-| `local`         | **Qwen3 14B vía Ollama en GPU local (RTX 3080 Ti) — principal** | US$0, nada sale del PC |
-| `local-gemma`   | Gemma 3 12B vía Ollama — comparación (selección de modelo) | US$0                   |
+| `gemma-local`   | **Gemma 3 12B vía Ollama en GPU local (RTX 3080 Ti) — principal** | US$0, nada sale del PC |
+| `qwen-local`    | Qwen3 14B vía Ollama — comparación (selección de modelo)  | US$0                   |
 | `claude-opus`   | Claude Opus 5.5 (`claude-opus-5-5`) — opcional, requiere key | ver config           |
 | `claude-haiku`  | Claude Haiku 5.5 (`claude-haiku-5-5`) — opcional, requiere key | ver config         |
 | `regla`         | regla simple + detector de alarmas (sin IA)               | US$0                   |
+- **Gemma 3 12B es el principal por evidencia** (con la política: 1/40 a revisión vs 3/40, ambas correctas 37/40 vs
+  31/40, especialidad en validación 30/30 vs 25/30, mejor calibrada). Qwen3 fue el principal hasta esa comparación.
 - **Decisión de la persona: solución 100 % gratuita.** Claude queda implementado y probado con clientes simulados,
   pero no se evalúa con datos reales (no se cargó crédito). El README informa su costo estimado por derivación.
 - Jev (TypeSafe) se descartó: no hay key y R6 acepta modelo local; agregarlo = un archivo nuevo.
@@ -65,13 +73,15 @@ aceptación, sin llamadas reales (clientes mockeados); excepciones propias (`Fal
 **Notebook**: `notebooks/demo.ipynb` solo presenta (importa de `src/triage`), se ejecuta completo antes de entregar.
 Orden: problema → privacidad → regla simple → LLM → política → resultados → errores → conclusiones.
 **Git**: commits chicos (conventional commits). README y resultados se regeneran desde el código.
+**CI**: `.github/workflows/ci.yml` corre `make lint`, `make test` y verifica que `out/salida.csv` y `reports/*.csv` se
+reproducen idénticos desde `cache/` (sin GPU). Los detalles largos van a `reports/resultados.md`; el README solo resume.
 **Windows**: todo corre con `uv run ...`; el `Makefile` funciona con GNU make (instalado) y en Linux/Mac.
 
 ## Arquitectura
 ```
 texto ─► pii.enmascarar ─► alarmas (señales guía + negaciones + inyección) ─┐
                         ├─► regla simple (palabras clave, sin negaciones) ───┤
-                        └─► clasificador LLM (local | local-gemma | claude-opus | claude-haiku)
+                        └─► clasificador LLM (gemma-local | qwen-local | claude-opus | claude-haiku)
                                 │ timeout/error/rechazo ─► respaldo = regla simple ─┴─► política ─► explicación ─► salida.csv
 ```
 
@@ -94,7 +104,7 @@ src/triage/
   auditoria.py           audit/enviado_a_modelo.jsonl: exactamente lo enviado (+ origen api|cache)
   politica.py            política de seguridad (combiner)
   explicacion.py         ≤30 palabras con citas literales del texto enmascarado
-  pipeline.py · __main__.py   CLI: python -m triage run|eval
+  pipeline.py · __main__.py   CLI: python -m triage run|eval|clasificar ("clasificar" = un texto, demo en vivo)
   evaluacion/            métricas, sistemas, barrido, calibración, consistencia, adversarial, reporte
 eval/adversarial.csv     set propio (no oficial): typos, abreviaturas, negaciones, vacío, solo PII, inyección
 eval/validacion_especialidad.csv  30 derivaciones nuevas para validar cambios de especialidad (versionado ANTES de evaluar)
@@ -103,9 +113,11 @@ tests/                   test_pii (CA2), test_seguridad (CA1), test_explicacion 
 config/                  settings.yaml, regla_simple.yaml, alarmas.yaml, prompts/clasificador_v1.md y v2.md
 notebooks/demo.ipynb · reports/ · out/salida.csv (+ salida_detallada.csv) · audit/ · cache/
 docs/DECISIONES.md · README.md · Makefile · pyproject.toml · .pre-commit-config.yaml · .env.example
+.github/workflows/ci.yml  lint + tipos + tests + reproducción de out/salida.csv y reports/*.csv desde cache/
 ```
-Tests de privacidad: el fixture con los 10 datos reales del dataset (8 + 2 nombres) se escribe A MANO; además un
-barrido amplio independiente de las regex del enmascarador (cualquier `@`, ≥7 dígitos con separadores, forma RUT).
+Tests de privacidad: el fixture con los datos reales del dataset (10 derivaciones, 12 datos: 5 teléfonos, 3 correos,
+2 RUT, 2 nombres) se escribe A MANO; además un barrido amplio independiente de las regex del enmascarador (cualquier
+`@`, ≥7 dígitos con separadores, forma RUT).
 
 ## Política de seguridad (`politica.py`)
 - Urgencia sugerida = la MÁS ALTA entre el detector de alarmas y el clasificador. Nunca se baja.
@@ -124,7 +136,7 @@ Citas: fragmentos de señales detectadas, evidencia del LLM verificada literalme
 Validador: ≤30 palabras, ≥1 cita literal del texto enmascarado, sin `[RUT]/[TELEFONO]/[CORREO]/[NOMBRE]`.
 
 ## Evaluación (R5, CA5)
-Sistemas sobre las 40: regla simple · regla+alarmas (respaldo) · Qwen3 solo/+política · Gemma 3 solo/+política
+Sistemas sobre las 40: regla simple · regla+alarmas (respaldo) · Gemma 3 solo/+política (principal) · Qwen3 solo/+política
 (y Claude solo/+política si alguien corre con key). Métrica principal (R3): **urgentes perdidas = 0** (restricción dura) y **sensibilidad segura**
 = (Urgente o revisión)/8, reportada junto a la **tasa de revisión** (carga del médico). Secundarias: recall del
 detector vs `senal_de_alarma` (2 definiciones), costo ponderado (U→R=10, U→P=3, P→R=2, sobre-triage=1, revisión=0,5),
@@ -140,7 +152,7 @@ matrices · 7 tres errores · 8 privacidad (CA2, audit) · 9 respaldo (CA4) y co
 
 ## Criterios de aceptación → prueba
 CA1 `tests/test_seguridad.py` + tabla · CA2 `tests/test_pii.py` (salida + audit) · CA3 `tests/test_explicacion.py` ·
-CA4 `tests/test_respaldo.py` · CA5 README §1, §6, §7.
+CA4 `tests/test_respaldo.py` · CA5 README §1, §6, §7. Todo corre en el CI en cada push.
 
 ## Entrega (formulario UC)
 - URL del repo GitHub (público) — obligatorio repo, demo o ZIP. ZIP opcional ≤50 MB **sin** `.venv`, `.git`,
@@ -154,3 +166,5 @@ CA4 `tests/test_respaldo.py` · CA5 README §1, §6, §7.
 
 ## Error analizado
 Tener elegida una derivación donde el componente se equivoca: texto, salida, por qué falló y el cambio concreto.
+Elegida: **DER-046** (soplo nuevo, Preferente → Regular), README §7. Demo en vivo:
+`uv run python -m triage clasificar "<texto>"` (con Ollama encendido; sin él muestra el respaldo).

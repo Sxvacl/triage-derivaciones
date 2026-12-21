@@ -64,7 +64,7 @@ def _resultados_version(
     return procesar_lote(derivs, comp), procesar_lote(val_derivs, comp)
 
 
-def _bloque_ajuste(corridas: list[Corrida], etiquetas: dict[str, Etiqueta], config: Config) -> str:
+def _bloque_ajuste(corridas: list[Corrida], etiquetas: dict[str, Etiqueta], config: Config) -> dict[str, str]:
     """Prompt v1/v2 × ajuste de especialidad, en las 40 (a posteriori) y en el set nuevo (honesto)."""
     pol, costos = config.settings.politica, config.settings.costos_error
     _, et_val = leer_validacion(RAIZ / "eval" / "validacion_especialidad.csv")
@@ -91,13 +91,12 @@ def _bloque_ajuste(corridas: list[Corrida], etiquetas: dict[str, Etiqueta], conf
                 fallos = val.fallos_especialidad(an.casos_con_politica(res_val, et_val, p))
                 detalle.append(f"- {nombre}: {', '.join(fallos) or 'ninguno'}")
     estado = "activado" if pol.especialidad_por_regla_si_otra else "desactivado"
-    return (
-        val.tabla_ajuste(filas)
+    return {
+        "AJUSTE": val.tabla_ajuste(filas)
         + f"\n\nConfiguración vigente: prompt **{config.settings.version_prompt}**, ajuste con la regla "
-        + f"(`especialidad_por_regla_si_otra`) **{estado}**.\n\n"
-        + "Errores de especialidad en el set de validación nuevo:\n\n"
-        + "\n".join(detalle)
-    )
+        + f"(`especialidad_por_regla_si_otra`) **{estado}**.",
+        "AJUSTE_ERRORES": "\n".join(detalle),
+    }
 
 
 def _tabla_principal(corridas: list[Corrida], etiquetas: dict[str, Etiqueta], config: Config) -> str:
@@ -272,7 +271,7 @@ def evaluar(backends: list[str], solo_cache: bool) -> None:
     bloques = {
         "TLDR": _tabla_principal(corridas, etiquetas, config),
         **_bloque_principal(principal, etiquetas, config),
-        "AJUSTE": _bloque_ajuste(corridas, etiquetas, config),
+        **_bloque_ajuste(corridas, etiquetas, config),
         "CALIBRACION": reporte.tabla_calibracion(calib) if calib else "_Sin backends LLM evaluados._",
         "ALARMAS": reporte.tabla_alarmas(an.recall_alarmas(corridas[0].resultados, etiquetas)),
         "CONSISTENCIA": (
@@ -281,12 +280,9 @@ def evaluar(backends: list[str], solo_cache: bool) -> None:
                 {c.nombre: an.consistencia(c.resultados, etiquetas, grupos) for c in corridas}
             )
         ),
-        "ADVERSARIAL": (
-            reporte.tabla_adversarial_resumen(adv)
-            + f"\n\nDetalle · {principal.nombre} + política:\n\n"
-            + reporte.tabla_adversarial(
-                adv[principal.nombre if principal.backend != "regla" else "Regla + alarmas"]
-            )
+        "ADVERSARIAL": reporte.tabla_adversarial_resumen(adv),
+        "ADVERSARIAL_DETALLE": reporte.tabla_adversarial(
+            adv[principal.nombre if principal.backend != "regla" else "Regla + alarmas"]
         ),
         "OPERACION": reporte.tabla_operacion(
             {c.nombre: an.operacion(c.resultados) for c in llm}, config.settings.precios_fuente
@@ -316,8 +312,10 @@ def _escribir_reporte(bloques: dict[str, str], principal: str) -> None:
         "CONSISTENCIA": "Consistencia en las 80 sin etiqueta",
         "ERRORES": f"Errores por tipo · {principal} + política",
         "ADVERSARIAL": "Set adversarial propio",
+        "ADVERSARIAL_DETALLE": f"Set adversarial · detalle por caso ({principal} + política)",
         "OPERACION": "Latencia y costo",
         "AJUSTE": "Ajuste fino sin entrenar: especialidad (40 etiquetadas vs validación nueva)",
+        "AJUSTE_ERRORES": "Errores de especialidad en el set de validación nuevo",
         "TIEMPOS": "Tiempos por etapa y rendimiento",
     }
     partes = ["# Resultados (generado por `make eval`, no editar a mano)\n"]
