@@ -71,7 +71,8 @@ aceptación, sin llamadas reales (clientes mockeados); excepciones propias (`Fal
 `except:` vacío; `logging` (no `print`) y jamás se loguea texto sin enmascarar; salidas determinísticas.
 **Secretos**: `ANTHROPIC_API_KEY` solo en `.env` (ignorado); `.env.example` versionado.
 **Notebook**: `notebooks/demo.ipynb` solo presenta (importa de `src/triage`), se ejecuta completo antes de entregar.
-Orden: problema → privacidad → regla simple → LLM → política → resultados → errores → conclusiones.
+Orden: problema → privacidad → regla simple → alarmas → LLM + política → casos límite (vacíos, ambiguos, inyección)
+→ caída del servicio → resultados (conteos) → errores por tipo → conclusiones. Texto mínimo: el detalle va en el README.
 **Git**: commits chicos (conventional commits). README y resultados se regeneran desde el código.
 **CI**: `.github/workflows/ci.yml` corre `make lint`, `make test` y verifica que `out/salida.csv` y `reports/*.csv` se
 reproducen idénticos desde `cache/` (sin GPU). Los detalles largos van a `reports/resultados.md`; el README solo resume.
@@ -147,7 +148,7 @@ explicados.
 
 ## README (orden)
 1 TL;DR tabla · 2 cómo correrlo · 3 arquitectura (mermaid) · 4 decisiones · 5 métrica · 6 resultados, barrido,
-matrices · 7 tres errores · 8 privacidad (CA2, audit) · 9 respaldo (CA4) y costo (R6) · 10 límites y robustez ·
+matrices · 7 errores por tipo de derivación (comparando sistemas) + tres explicados · 8 privacidad (CA2, audit) · 9 respaldo (CA4) y costo (R6) · 10 límites y robustez ·
 11 producción en AWS · 12 uso de IA (Claude Code) y qué corrigió la persona.
 
 ## Criterios de aceptación → prueba

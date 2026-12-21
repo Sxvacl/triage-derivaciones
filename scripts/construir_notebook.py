@@ -14,10 +14,9 @@ CELDAS: list[tuple[str, str]] = [
         "md",
         """# Triage de derivaciones con IA — demo
 
-Una red de salud recibe derivaciones en texto libre. El componente propone **especialidad** y **urgencia** con una
-explicación breve y una confianza, y **nunca deja como Regular algo que podría ser Urgente**: ante la duda va a
-**Revisión humana**. Este notebook solo presenta; la lógica vive en `src/triage` y las respuestas de los modelos se
-leen de `cache/` (no se llama a ninguna API).""",
+Propone **especialidad** y **urgencia** con explicación y confianza, y **nunca deja como Regular algo que podría ser
+Urgente**: ante la duda, **Revisión humana**. La lógica vive en `src/triage`; las respuestas del modelo se leen de
+`cache/`, así que este notebook corre sin GPU ni API.""",
     ),
     (
         "code",
@@ -26,9 +25,9 @@ leen de `cache/` (no se llama a ninguna API).""",
 from IPython.display import Image, Markdown, display
 
 from triage.config import RAIZ, cargar_config
-
-logging.getLogger("triage").setLevel(logging.ERROR)  # el CLI sí muestra los avisos de respaldo
 from triage.datos import leer_csv, leer_derivaciones, leer_etiquetas
+
+logging.getLogger("triage").setLevel(logging.ERROR)  # los avisos de respaldo los muestra el CLI
 
 config = cargar_config()
 derivaciones = {d.id: d for d in leer_derivaciones(RAIZ / "data" / "derivaciones.csv")}
@@ -39,9 +38,8 @@ print(f"{len(derivaciones)} derivaciones · {len(etiquetas)} etiquetadas")""",
         "md",
         """## 1. Privacidad primero
 
-El enmascarado es la primera etapa y es determinístico. Ojo: los RUT del dataset tienen **dígito verificador
-inválido a propósito**, así que se oculta todo lo que tenga forma de RUT, y también hay **nombres**. Nunca se
-muestra el texto original.""",
+El enmascarado es la primera etapa y es determinístico. Los RUT del dataset tienen dígito verificador inválido a
+propósito (se oculta todo lo que tenga forma de RUT) y también hay nombres. El texto original nunca se muestra.""",
     ),
     (
         "code",
@@ -49,14 +47,14 @@ muestra el texto original.""",
 
 for der_id in ("DER-014", "DER-015", "DER-036"):
     m = enmascarar(derivaciones[der_id].texto)
-    ultima = m.texto.rstrip(".").split(". ")[-1]
-    print(f"{der_id} {m.conteos} → «{ultima}»")""",
+    datos = ", ".join(f"{k}={v}" for k, v in m.conteos.items() if v)
+    print(f"{der_id} [{datos}] → «{m.texto.rstrip('.').split('. ')[-1]}»")""",
     ),
     (
         "md",
-        """## 2. La regla simple (baseline) y sus límites
+        """## 2. Regla simple (baseline)
 
-Palabras literales de la guía, sin negaciones. Es el comparador de R5 y el respaldo de R6.""",
+Palabras literales de la guía, sin negaciones. Es el comparador y el respaldo si el modelo no responde.""",
     ),
     (
         "code",
@@ -70,9 +68,9 @@ for der_id, e in etiquetas.items():
     ),
     (
         "md",
-        """## 3. Detector de alarmas: la guía, con negaciones
+        """## 3. Detector de alarmas
 
-Las señales de la guía se buscan con sinónimos y respetando negaciones («sin dolor de pecho» no cuenta).""",
+Las señales de la guía, con sinónimos y respetando negaciones («sin dolor de pecho» no cuenta).""",
     ),
     (
         "code",
@@ -91,11 +89,10 @@ for texto in ejemplos:
     ),
     (
         "md",
-        """## 4. LLM + política de seguridad
+        """## 4. LLM local + política de seguridad
 
-El sistema principal (Gemma 3 12B local, elegido frente a Qwen3 14B) se arma desde la caché. DER-027 muestra la
-política en acción: el modelo la propone Preferente, el detector de alarmas ve «deposiciones negras» y la manda a
-revisión humana.""",
+Gemma 3 12B (elegido frente a Qwen3 14B) propone; la política toma la urgencia más alta entre modelo y alarmas. En
+DER-027 el modelo se equivoca (Preferente) y el componente la manda a revisión.""",
     ),
     (
         "code",
@@ -107,18 +104,30 @@ principal = next(b for b in PREFERENCIA_PRINCIPAL if any((RAIZ / "cache" / b).gl
 clasificador = crear_clasificador(config, principal, auditoria=Auditoria(None), solo_cache=True)
 componentes = construir(config, clasificador)
 resultados = {r.propuesta.derivacion_id: r for r in procesar_lote(list(derivaciones.values()), componentes)}
-print("Sistema principal:", principal)
 for der_id in ("DER-027", "DER-050", "DER-058", "DER-109"):
-    r = resultados[der_id]
-    p, c = r.propuesta, r.clasificacion
+    p, c = resultados[der_id].propuesta, resultados[der_id].clasificacion
     print(f"{der_id} modelo: {c.urgencia}/{c.especialidad} → componente: {p.urgencia}/{p.especialidad}\\n   {p.explicacion}")""",
     ),
     (
         "md",
-        """## 5. Si el servicio de IA no responde (CA4)
+        """## 5. Casos límite: vacíos, ambiguos e instrucciones
 
-Se simula una caída solo para algunas derivaciones: esas filas usan la regla simple + alarmas, quedan marcadas como
-respaldo y la urgencia igual no baja.""",
+Del set adversarial propio (`eval/adversarial.csv`).""",
+    ),
+    (
+        "code",
+        """from triage.evaluacion.adversarial import leer_adversarial
+
+elegidos = ("ADV-17", "ADV-18", "ADV-19", "ADV-20", "ADV-14")
+casos = [a for a in leer_adversarial(RAIZ / "eval" / "adversarial.csv") if a.derivacion.id in elegidos]
+for a, r in zip(casos, procesar_lote([a.derivacion for a in casos], componentes), strict=True):
+    print(f"{a.derivacion.id} {a.tipo:10} → {r.propuesta.urgencia}\\n   {r.propuesta.explicacion}")""",
+    ),
+    (
+        "md",
+        """## 6. Si el servicio de IA no responde
+
+Se simula una caída en dos derivaciones: usan la regla + alarmas, quedan marcadas como respaldo y la urgencia no baja.""",
     ),
     (
         "code",
@@ -131,19 +140,31 @@ for r in procesar_lote([derivaciones[i] for i in sorted(caidas)], con_caida):
     ),
     (
         "md",
-        """## 6. Resultados sobre las 40 etiquetadas
+        """## 7. Resultados en las 40 etiquetadas
 
-Tabla generada por `make eval` (sistema completo vs regla simple vs modelos solos).""",
+Generados por `make eval`. Las 40 se usaron para diagnosticar el prompt, así que el número honesto es el del set de
+validación nuevo (README §6): **28/30** con especialidad y urgencia correctas.""",
     ),
     (
         "code",
-        """tabla = leer_csv(RAIZ / "reports" / "tabla_sistemas.csv")
-filas = ["| Sistema | Urgentes perdidas | % revisión | Acierto urgencia (decididos) | Macro-F1 esp. |", "|---|---|---|---|---|"]
-filas += [
-    f"| {f['sistema']} | {f['urgentes_perdidas']}/{f['urgentes']} | {float(f['tasa_revision']):.0%} "
-    f"| {float(f['acierto_urgencia_decididos']):.0%} | {float(f['macro_f1_especialidad']):.2f} |"
-    for f in tabla
+        """n = len(etiquetas)
+
+
+def conteo(tasa: str, base: int) -> str:
+    return f"{round(float(tasa) * base)}/{base}"
+
+
+filas = [
+    "| Sistema | Urgentes perdidas | A revisión | Urgencia correcta (decididos) | Especialidad correcta | Ambas correctas |",
+    "|---|---|---|---|---|---|",
 ]
+for f in leer_csv(RAIZ / "reports" / "tabla_sistemas.csv"):
+    rev = round(float(f["tasa_revision"]) * n)
+    filas.append(
+        f"| {f['sistema']} | {f['urgentes_perdidas']}/{f['urgentes']} | {rev}/{n} "
+        f"| {conteo(f['acierto_urgencia_decididos'], n - rev)} | {conteo(f['acierto_especialidad'], n)} "
+        f"| {conteo(f['ambas_correctas'], n)} |"
+    )
 display(Markdown("\\n".join(filas)))""",
     ),
     (
@@ -153,33 +174,33 @@ display(Image(filename=str(RAIZ / "reports" / "barrido_umbral.png")))""",
     ),
     (
         "md",
-        """## 7. Errores
+        """## 8. Errores por tipo de derivación
 
-Casos decididos con urgencia o especialidad distinta a la etiqueta (las revisiones humanas no cuentan como error).
-El análisis de tres de ellos está en el README §7.""",
+Error = urgencia o especialidad distinta a la etiqueta (una revisión humana no cuenta como error de urgencia). El
+análisis de cada error del sistema principal y el cambio propuesto están en el README §7.""",
     ),
     (
         "code",
-        """errores = leer_csv(RAIZ / "reports" / "errores.csv")
-print(f"{len(errores)} errores en las 40 etiquetadas")
-for e in errores[:6]:
-    print(f"{e['derivacion_id']}: etiqueta {e['urgencia_real']}/{e['especialidad_real']} → "
-          f"{e['urgencia_propuesta']}/{e['especialidad_propuesta']}")""",
+        """tipos = leer_csv(RAIZ / "reports" / "errores_por_tipo.csv")
+sistemas = list(tipos[0])[3:]
+filas = ["| Tipo (etiqueta) | Casos | " + " | ".join(sistemas) + " |", "|---" * (len(sistemas) + 2) + "|"]
+filas += [f"| {t['dimension']}: {t['valor']} | {t['casos']} | " + " | ".join(t[s] for s in sistemas) + " |" for t in tipos]
+display(Markdown("\\n".join(filas)))
+for e in leer_csv(RAIZ / "reports" / "errores.csv"):
+    print(f"{e['derivacion_id']}: etiqueta {e['urgencia_real']}/{e['especialidad_real']} "
+          f"→ {e['urgencia_propuesta']}/{e['especialidad_propuesta']}")""",
     ),
     (
         "md",
-        """## 8. Conclusiones
+        """## 9. Conclusiones
 
-- La **seguridad no depende del modelo**: el detector de alarmas y una política que nunca baja la urgencia garantizan
-  0 urgentes perdidas incluso con el peor clasificador o con el servicio caído (ver `tests/test_seguridad.py`).
-- El **LLM aporta** lo que las reglas no ven (paráfrasis, errores de tipeo, abreviaturas). Corre local en una GPU de
-  consumo: costo US$0 y ningún texto sale del equipo. Gemma 3 12B se eligió con evidencia frente a Qwen3 14B.
-- La **especialidad** mejoró sin entrenar: un prompt v2 validado en 30 derivaciones nuevas (24/30 → 30/30). Lo que
-  parecía una mejora mayor (combinar LLM y regla) resultó sobreajuste y se descartó (README §6).
-- El error que se analiza en detalle es DER-046 (soplo nuevo Preferente → Regular), un efecto secundario del propio
-  prompt v2; el README §7 explica la causa y el cambio propuesto.
-- Con 40 casos etiquetados, los intervalos son anchos: el siguiente paso es acumular decisiones reales de la gestora
-  para recalibrar umbrales.""",
+- **La seguridad no depende del modelo:** 0/8 urgentes perdidas incluso con un modelo que se equivoca o con el
+  servicio caído (`tests/test_seguridad.py`).
+- **El LLM local aporta** lo que la regla no ve (paráfrasis, tipeo, abreviaturas), con costo US$0 y sin que el texto
+  salga del equipo.
+- **Número honesto:** 28/30 en un set nuevo versionado antes de evaluar; el 37/40 de las etiquetadas es optimista.
+- **Error analizado en detalle:** DER-046 (soplo nuevo, Preferente → Regular); causa y cambio propuesto en el README §7.
+- **Siguiente paso:** acumular las decisiones reales de la gestora para recalibrar umbrales con más de 40 casos.""",
     ),
 ]
 
