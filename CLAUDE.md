@@ -73,10 +73,11 @@ aceptación, sin llamadas reales (clientes mockeados); excepciones propias (`Fal
 **Notebooks**: `notebooks/eda.ipynb` (los datos de UC CHRISTUS: hallazgo → decisión) y `notebooks/demo.ipynb` solo
 presentan (importan de `src/triage`, solo muestran texto enmascarado) y se ejecutan completos antes de entregar.
 Orden del demo: problema → privacidad → regla simple → alarmas → LLM + política → casos límite (vacíos, ambiguos, inyección)
-→ caída del servicio → resultados (conteos) → errores por tipo → conclusiones. Texto mínimo: el detalle va en el README.
+→ caída del servicio → resultados (conteos) → errores por tipo → conclusiones. Texto mínimo: el detalle va en `docs/EVALUACION.md`.
 **Git**: commits chicos (conventional commits). README y resultados se regeneran desde el código.
 **CI**: `.github/workflows/ci.yml` corre `make lint`, `make test` y verifica que `out/salida.csv` y `reports/*.csv` se
-reproducen idénticos desde `cache/` (sin GPU). Los detalles largos van a `reports/resultados.md`; el README solo resume.
+reproducen idénticos desde `cache/` (sin GPU). El README cubre decisiones técnicas y uso de IA; la evaluación
+completa va a `docs/EVALUACION.md` y el detalle caso a caso a `reports/resultados.md` (tablas regeneradas por `make eval`).
 **Windows**: todo corre con `uv run ...`; el `Makefile` funciona con GNU make (instalado) y en Linux/Mac.
 
 ## Arquitectura
@@ -114,7 +115,7 @@ tests/                   test_pii (CA2), test_seguridad (CA1), test_explicacion 
                          test_casos_borde, + unitarios por módulo
 config/                  settings.yaml, regla_simple.yaml, alarmas.yaml, prompts/clasificador_v1.md y v2.md
 notebooks/eda.ipynb + demo.ipynb · reports/ · out/salida.csv (+ salida_detallada.csv) · audit/ · cache/
-docs/DECISIONES.md · README.md · Makefile · pyproject.toml · .pre-commit-config.yaml · .env.example
+docs/DECISIONES.md · docs/EVALUACION.md · README.md · Makefile · pyproject.toml · .pre-commit-config.yaml · .env.example
 .github/workflows/ci.yml  lint + tipos + tests + reproducción de out/salida.csv y reports/*.csv desde cache/
 ```
 Tests de privacidad: el fixture con los datos reales del dataset (10 derivaciones, 12 datos: 5 teléfonos, 3 correos,
@@ -130,7 +131,7 @@ Tests de privacidad: el fixture con los datos reales del dataset (10 derivacione
   - especialidad Otra con baja confianza; texto vacío/insuficiente; posible instrucción incrustada (inyección).
 - Respaldo por derivación: si el LLM falla en una fila, solo esa fila va con la regla simple + alarmas, marcada
   respaldo; el resumen informa cuántas. CA1 se cumple también en respaldo.
-- Umbrales elegidos con barrido + validación cruzada sobre las 40 y declarados en el README.
+- Umbrales elegidos con barrido + validación cruzada sobre las 40 y declarados en `docs/EVALUACION.md`.
 
 ## Explicación (`explicacion.py`)
 `<Urgencia>/<Especialidad>: menciona "<cita 1>"[, "<cita 2>"].` · revisión: `Revisión humana (sugerida X, Esp): <motivo>; menciona "..."`.
@@ -147,14 +148,18 @@ calibración por tramo de confianza, consistencia en las 80 (agrupadas por frase
 latencia p50/p95 y costo por derivación, set adversarial, análisis por especialidad × urgencia y 3 errores
 explicados.
 
-## README (orden)
-1 TL;DR tabla · 2 cómo correrlo · 3 arquitectura (mermaid) · 4 decisiones · 5 métrica · 6 resultados, barrido,
-matrices · 7 errores por tipo de derivación (comparando sistemas) + tres explicados · 8 privacidad (CA2, audit) · 9 respaldo (CA4) y costo (R6) · 10 límites y robustez ·
-11 producción en AWS · 12 uso de IA (Claude Code) y qué corrigió la persona.
+## README (orden) — decisiones técnicas y uso de IA, no toda la evaluación
+Dónde encontrar cada cosa (tabla: lo que pide el enunciado → archivo) · Resultados (tabla TLDR + 4 puntos) · Cómo
+correrlo · 1 Arquitectura y modelo de priorización (mermaid, modelo, política, métrica, decisiones, privacidad, costo)
+· 2 Cómo se validaron los casos límite · 3 Herramientas de IA y qué se corrigió a mano · Límites.
+Los tres números son los tres puntos del campo "README" del formulario.
+`docs/EVALUACION.md`: 1 métrica y dataset · 2 ablación y alarmas · 3 umbrales y calibración · 4 ajuste fino sin
+entrenar · 5 errores por tipo + tres explicados + DER-027 · 6 adversarial, casos borde y consistencia · 7 tiempos y
+costo · 8 producción en AWS.
 
 ## Criterios de aceptación → prueba
 CA1 `tests/test_seguridad.py` + tabla · CA2 `tests/test_pii.py` (salida + audit) · CA3 `tests/test_explicacion.py` ·
-CA4 `tests/test_respaldo.py` · CA5 README §1, §6, §7. Todo corre en el CI en cada push.
+CA4 `tests/test_respaldo.py` · CA5 README "Resultados" y `docs/EVALUACION.md`. Todo corre en el CI en cada push.
 
 ## Entrega (formulario UC)
 - URL del repo GitHub (público) — obligatorio repo, demo o ZIP. ZIP opcional ≤50 MB **sin** `.venv`, `.git`,
@@ -168,5 +173,5 @@ CA4 `tests/test_respaldo.py` · CA5 README §1, §6, §7. Todo corre en el CI en
 
 ## Error analizado
 Tener elegida una derivación donde el componente se equivoca: texto, salida, por qué falló y el cambio concreto.
-Elegida: **DER-046** (soplo nuevo, Preferente → Regular), README §7. Demo en vivo:
+Elegida: **DER-046** (soplo nuevo, Preferente → Regular), `docs/EVALUACION.md` §5. Demo en vivo:
 `uv run python -m triage clasificar "<texto>"` (con Ollama encendido; sin él muestra el respaldo).

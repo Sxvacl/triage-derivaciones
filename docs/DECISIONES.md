@@ -52,6 +52,7 @@ Formato: decisión · por qué · quién la tomó (P = persona, IA = propuesta d
 | Sin FastAPI ni Docker | Docker no está instalado en el equipo: no se podría probar | P |
 | Repo público con `data/` y `CLAUDE.md` | Reproducibilidad y transparencia sobre el uso de IA | P |
 | **Revisión final: "pulir, no agregar código"** → corregir `CLAUDE.md`, CI, números honestos, comando `clasificar` para la demo, README más corto | Lo que se evalúa es la calidad de las decisiones, no el volumen; el repo ya parecía grande para 4–6 h | P (criterio) / IA (lista) |
+| **README centrado en decisiones técnicas y uso de IA** (los 3 puntos del formulario + tabla "dónde encontrar cada cosa"); la evaluación completa pasa a `docs/EVALUACION.md` | El formulario pide decisiones y uso de IA, no toda la evaluación; 520 → ~210 líneas | P (corrigió a la IA, que proponía no cortar más) |
 | Reportar primero 28/30 (validación) y no 37/40 | Las 40 se usaron para diagnosticar el v1: su número es optimista. El set de validación tampoco es ciego (lo escribió la IA conociendo los errores) y se declara | IA, aceptado por P |
 | No corregir DER-046 | Sin otro set nuevo no se podría medir el arreglo con honestidad; queda analizado con el cambio propuesto | IA, aceptado por P |
 

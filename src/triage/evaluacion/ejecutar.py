@@ -1,4 +1,4 @@
-"""Orquesta la evaluación: corre cada backend, calcula análisis y escribe reports/ y el README."""
+"""Orquesta la evaluación: corre cada backend, calcula análisis y escribe reports/ y la documentación."""
 
 from __future__ import annotations
 
@@ -265,7 +265,7 @@ def _bloque_errores_por_tipo(regla: Corrida, llm: list[Corrida], etiquetas: dict
 
 
 def evaluar(backends: list[str], solo_cache: bool) -> None:
-    """Corre regla + backends pedidos, escribe reports/resultados.md y actualiza el README."""
+    """Corre regla + backends, escribe reports/resultados.md y actualiza README y docs/EVALUACION.md."""
     config = cargar_config()
     etiquetas = leer_etiquetas(RAIZ / "data" / "etiquetas.csv")
     adv_casos = leer_adversarial(RAIZ / "eval" / "adversarial.csv")
@@ -313,8 +313,9 @@ def evaluar(backends: list[str], solo_cache: bool) -> None:
         ),
     }
     _escribir_reporte(bloques, principal.nombre)
-    actualizados = reporte.actualizar_bloques(RAIZ / "README.md", bloques)
-    log.info("Reporte en reports/resultados.md · README actualizado: %s", ", ".join(actualizados) or "nada")
+    for ruta in (RAIZ / "README.md", RAIZ / "docs" / "EVALUACION.md"):
+        actualizados = reporte.actualizar_bloques(ruta, bloques)
+        log.info("%s actualizado: %s", ruta.name, ", ".join(actualizados) or "nada")
 
 
 def _escribir_reporte(bloques: dict[str, str], principal: str) -> None:

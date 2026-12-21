@@ -336,7 +336,7 @@ for r in procesar_lote([derivaciones[i] for i in sorted(caidas)], con_caida):
         """## 7. Resultados en las 40 etiquetadas
 
 Generados por `make eval`. Las 40 se usaron para diagnosticar el prompt, así que el número honesto es el del set de
-validación nuevo (README §6): **28/30** con especialidad y urgencia correctas.""",
+validación nuevo (`docs/EVALUACION.md` §4): **28/30** con especialidad y urgencia correctas.""",
     ),
     (
         "code",
@@ -370,7 +370,7 @@ display(Image(filename=str(RAIZ / "reports" / "barrido_umbral.png")))""",
         """## 8. Errores por tipo de derivación
 
 Error = urgencia o especialidad distinta a la etiqueta (una revisión humana no cuenta como error de urgencia). El
-análisis de cada error del sistema principal y el cambio propuesto están en el README §7.""",
+análisis de cada error del sistema principal y el cambio propuesto están en `docs/EVALUACION.md` §5.""",
     ),
     (
         "code",
@@ -392,7 +392,7 @@ for e in leer_csv(RAIZ / "reports" / "errores.csv"):
 - **El LLM local aporta** lo que la regla no ve (paráfrasis, tipeo, abreviaturas), con costo US$0 y sin que el texto
   salga del equipo.
 - **Número honesto:** 28/30 en un set nuevo versionado antes de evaluar; el 37/40 de las etiquetadas es optimista.
-- **Error analizado en detalle:** DER-046 (soplo nuevo, Preferente → Regular); causa y cambio propuesto en el README §7.
+- **Error analizado en detalle:** DER-046 (soplo nuevo, Preferente → Regular); causa y cambio propuesto en `docs/EVALUACION.md` §5.
 - **Siguiente paso:** acumular las decisiones reales de la gestora para recalibrar umbrales con más de 40 casos.""",
     ),
 ]
